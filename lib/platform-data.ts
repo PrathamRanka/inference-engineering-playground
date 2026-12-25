@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
-import { chapters, type LearningNode } from '@/lib/book-data';
+import { chapters, type LearningNode } from './book-data';
 
 const root = path.join(process.cwd(), 'content/book-intelligence');
 function yaml<T>(file: string): T { return parse(fs.readFileSync(path.join(root, file), 'utf8')) as T; }
