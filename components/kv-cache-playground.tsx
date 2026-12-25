@@ -11,7 +11,7 @@ const presets = {
 const formats = { FP16: 2, BF16: 2, FP8: 1, INT8: 1 };
 
 export function KVCachePlayground() {
-  const [model, setModel] = useState<keyof typeof presets>('Llama 3.1 8B');
+  const [model, setModel] = useState<string>('Llama 3.1 8B');
   const [layers, setLayers] = useState(32);
   const [kvHeads, setKvHeads] = useState(8);
   const [headDim, setHeadDim] = useState(128);
@@ -35,7 +35,7 @@ export function KVCachePlayground() {
       <div className="kv-controls">
         <div className="kv-control-heading"><span>CONFIGURE YOUR MODEL</span><span>01 / INPUTS</span></div>
         <label className="kv-field">MODEL PRESET
-          <select value={model} onChange={(event) => chooseModel(event.target.value as keyof typeof presets)}>
+          <select value={model} onChange={(event) => event.target.value === 'Custom' ? setModel('Custom') : chooseModel(event.target.value as keyof typeof presets)}>
             {Object.keys(presets).map((name) => <option key={name}>{name}</option>)}
             <option value="Custom">Custom</option>
           </select>
