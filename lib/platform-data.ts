@@ -25,7 +25,7 @@ export const references = yaml<{ resources: Array<{category:string;title:string;
 
 export function findTopic(id: string) { return allTopics.find(topic => topic.id === id); }
 export function chapterForTopic(id: string) { return allTopics.find(topic => topic.id === id)?.chapterSlug; }
-export function topicHref(id: string) { return '/topics/' + encodeURIComponent(id); }
+export function topicHref(id: string) { const chapter = chapters.find(item => item.number === id.padStart(2, '0')); return chapter ? '/chapters/' + chapter.slug : id === 'P' ? '/chapters/inference' : '/topics/' + encodeURIComponent(id); }
 export const searchItems = [
   ...allTopics.map(item => ({ type:'Topic', title:item.title, detail:'Chapter ' + item.chapterNumber + ' · pp. ' + item.pages, href:topicHref(item.id), keywords:item.id })),
   ...glossary.map(item => ({ type:'Glossary', title:item.term, detail:item.summary, href:'/glossary#' + encodeURIComponent(item.term), keywords:item.linked_topic ?? '' })),
