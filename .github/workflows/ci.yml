@@ -18,6 +18,8 @@ jobs:
       - run: npm test
       - run: npm run test:systems
       - run: npm run test:inference-labs
+      - run: npm run test:interactive-labs
+      - run: npm run test:platform
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
