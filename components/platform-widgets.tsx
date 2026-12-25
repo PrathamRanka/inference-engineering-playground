@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Check, Search, Waypoints, ChevronDown } from 'lucide-react';
 import type { Equation } from '@/lib/platform-data';
 
-type SearchItem = { type:string; title:string; detail:string; href:string; keywords:string };
+const topicPath = (id:string) => ({'0':'/chapters/inference','1':'/chapters/prerequisites','2':'/chapters/models','3':'/chapters/hardware','4':'/chapters/software','5':'/chapters/techniques','6':'/chapters/modalities','7':'/chapters/production'} as Record<string,string>)[id] ?? '/topics/' + id;\n\ntype SearchItem = { type:string; title:string; detail:string; href:string; keywords:string };
 export function SearchExperience({ items }: { items: SearchItem[] }) {
   const [query,setQuery]=useState('');
   const [kind,setKind]=useState('All');
@@ -34,7 +34,7 @@ const paths=[
 export function LearningPaths(){
  const [completed,setCompleted]=useState<string[]>([]);
  useEffect(()=>{try{setCompleted(JSON.parse(localStorage.getItem('inference-progress-v1')||'[]'));}catch{setCompleted([]);}},[]);
- return <div className="learning-path-grid">{paths.map(path=>{const count=path.topics.filter(id=>completed.includes(id)).length;return <article className="learning-path-card" key={path.id}><small>{path.level}</small><h2>{path.name}</h2><p>{path.description}</p><div className="path-progress"><span style={{width:(count/path.topics.length*100)+'%'}}/></div><div className="path-count">{count} / {path.topics.length} topics completed</div><div className="path-topic-links">{path.topics.slice(0,5).map(id=><Link key={id} href={'/topics/'+id}>Topic {id}</Link>)}</div><Link className="path-open" href={'/topics/'+path.topics[0]}>START PATH <ArrowUpRight size={14}/></Link></article>;})}</div>;
+ return <div className="learning-path-grid">{paths.map(path=>{const count=path.topics.filter(id=>completed.includes(id)).length;return <article className="learning-path-card" key={path.id}><small>{path.level}</small><h2>{path.name}</h2><p>{path.description}</p><div className="path-progress"><span style={{width:(count/path.topics.length*100)+'%'}}/></div><div className="path-count">{count} / {path.topics.length} topics completed</div><div className="path-topic-links">{path.topics.slice(0,5).map(id=><Link key={id} href={topicPath(id)}>Topic {id}</Link>)}</div><Link className="path-open" href={topicPath(path.topics[0])}>START PATH <ArrowUpRight size={14}/></Link></article>;})}</div>;
 }
 
 type Edge={source:string;relationship:string;target:string;explanation:string;source_refs?:Array<{section:string;page:number}>;basis?:string};
