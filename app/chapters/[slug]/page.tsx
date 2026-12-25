@@ -32,7 +32,15 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
   return <main><SiteHeader/><div className="reading-shell">
     <div className="reading-topline"><Link href="/#chapters"><ArrowLeft size={14}/> ALL CHAPTERS</Link><span>CHAPTER {chapter.number} <i/> PP. {chapter.pages}</span></div>
     <div className="reading-progress"><span style={{ width: `${((index + 1) / chapters.length) * 100}%` }}/></div>
-    <article className="lesson">
+    <div className="lesson-grid">
+      <aside className="chapter-sidebar" aria-label="Chapter navigation">
+        <div className="sidebar-label">YOUR LEARNING PATH</div>
+        {chapters.map((item) => <Link key={item.slug} href={`/chapters/${item.slug}`} className={item.slug === chapter.slug ? 'sidebar-chapter active' : 'sidebar-chapter'}><span>{item.number}</span>{item.title}</Link>)}
+        <div className="sidebar-divider"/>
+        <div className="sidebar-label">IN THIS CHAPTER</div>
+        {chapter.topics.map((topic) => <a key={topic.id} className="sidebar-topic" href={`#${topic.id.replaceAll('.', '-')}`}><span>{topic.id}</span>{topic.title}</a>)}
+      </aside>
+      <article className="lesson">
       <div className="lesson-kicker">CHAPTER {chapter.number} <span/> {chapter.pages}</div>
       <h1>{chapter.title}</h1><p className="lesson-deck">{chapter.subtitle}</p>
       <div className="lesson-art"><div className="lesson-art-grid"/><div className="lesson-art-center"><BookOpen size={31}/><span>INFERENCE ENGINEERING</span><b>{chapter.number}</b></div><div className="lesson-art-caption">CHAPTER OVERVIEW <span>CHAPTER {chapter.number}</span></div></div>
@@ -43,6 +51,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
       {chapter.topics.map((topic) => <TopicBlock key={topic.id} topic={topic} chapterNumber={chapter.number}/>)}
       <div className="lesson-note"><span className="note-mark">i</span><p>Content is loaded from the structured book-intelligence dataset. Source page references are retained. Figure artwork and code listings remain subject to the dataset's visual verification status.</p></div>
       <div className="lesson-pagination">{previous ? <Link href={`/chapters/${previous.slug}`}><span><ArrowLeft size={14}/> PREVIOUS CHAPTER</span><b>{previous.title}</b></Link> : <span/>}{next ? <Link href={`/chapters/${next.slug}`} className="next-chapter"><span>NEXT CHAPTER <ArrowRight size={14}/></span><b>{next.title}</b></Link> : <Link href="/#chapters">BACK TO CHAPTERS <ArrowUpRight size={14}/></Link>}</div>
-    </article>
+      </article>
+    </div>
   </div><footer className="site-footer shell"><Link href="/" className="brand"><span className="brand-mark"><BookOpen size={16}/></span><span>Inference Engineering</span></Link><span>AN OPEN LEARNING PROJECT · 2026</span><Link href="/#chapters">ALL CHAPTERS <ArrowUpRight size={12}/></Link></footer></main>;
 }
