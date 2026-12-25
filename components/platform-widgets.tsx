@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Check, Search, Waypoints } from 'lucide-react';
+import { ArrowUpRight, Check, Search, Waypoints, ChevronDown } from 'lucide-react';
 import type { Equation } from '@/lib/platform-data';
 
 type SearchItem = { type:string; title:string; detail:string; href:string; keywords:string };
@@ -15,7 +15,8 @@ export function SearchExperience({ items }: { items: SearchItem[] }) {
 }
 
 export function EquationCard({ equation }: { equation: Equation }) {
-  return <div className="equation-card"><small>{equation.provenance.replaceAll('_',' ').toUpperCase()} · P. {equation.source_page}</small><h2>{equation.name}</h2><div className="equation-formula"><code>{equation.latex}</code></div><p><b>Variables and units</b>{equation.variables_and_units}</p>{equation.conditions && <p><b>Conditions</b>{equation.conditions}</p>}{equation.example && <p><b>Example</b>{String(equation.example)}</p>}</div>;
+  const [expanded,setExpanded]=useState(false);
+  return <div className="equation-card"><small>{equation.provenance.replaceAll('_',' ').toUpperCase()} · P. {equation.source_page}</small><h2>{equation.name}</h2><div className="equation-formula"><code>{equation.latex}</code></div><p><b>Variables and units</b>{equation.variables_and_units}</p><button className="equation-expand" onClick={()=>setExpanded(!expanded)}>{expanded?'HIDE DETAILS':'EXPLORE VARIABLES + EXAMPLE'} <ChevronDown size={13}/></button>{expanded && <div className="equation-details"><p><b>Variables and units</b>{equation.variables_and_units}</p>{equation.conditions && <p><b>Conditions</b>{equation.conditions}</p>}{equation.example && <p><b>Example</b>{String(equation.example)}</p>}</div>}</div>;
 }
 
 export function TopicProgressButton({ topicId }: { topicId:string }) {
