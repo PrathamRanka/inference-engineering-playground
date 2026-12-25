@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { calculateKvCacheBytes } from '@/lib/kv-cache';
 
 const presets = {
   'Llama 3.1 8B': { layers: 32, kvHeads: 8, headDim: 128 },
@@ -19,7 +20,7 @@ export function KVCachePlayground() {
   const [sequenceLength, setSequenceLength] = useState(8192);
   const [format, setFormat] = useState<keyof typeof formats>('FP16');
 
-  const bytes = 2 * layers * batchSize * sequenceLength * kvHeads * headDim * formats[format];
+  const bytes = calculateKvCacheBytes({ layers, batchSize, sequenceLength, kvHeads, headDim, bytesPerElement: formats[format] });
   const gib = bytes / 1024 ** 3;
   const tokensPerBatch = batchSize * sequenceLength;
 
