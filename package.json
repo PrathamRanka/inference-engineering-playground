@@ -11,8 +11,9 @@
     "test": "node --experimental-strip-types --test scripts/kv-cache.test.ts",
     "test:systems": "node --experimental-strip-types --test scripts/systems-lab.test.ts",
     "test:inference-labs": "node --experimental-strip-types --test scripts/inference-labs.test.ts",
+    "test:interactive-labs": "node --experimental-strip-types --test scripts/interactive-labs.test.ts",
     "validate:content": "node --experimental-strip-types scripts/validate-content.ts",
-    "verify": "npm run validate:content && npm test && npm run test:systems && npm run test:inference-labs && npm run lint && npm run typecheck && npm run build"
+    "verify": "npm run validate:content && npm test && npm run test:systems && npm run test:inference-labs && npm run test:interactive-labs && npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
     "@mdx-js/react": "^3.1.1",
