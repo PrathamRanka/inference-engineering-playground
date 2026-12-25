@@ -7,8 +7,8 @@ import { LABS, runLab, type LabId } from '@/lib/interactive-labs';
 
 const priorityOrder = ['P0', 'P1', 'P2'] as const;
 
-export function InteractiveLabsHub() {
-  const [selected, setSelected] = useState<LabId>('roofline');
+export function InteractiveLabsHub({ initialLab }: { initialLab?: string }) {
+  const [selected, setSelected] = useState<LabId>(() => LABS.some(item => item.id === initialLab) ? initialLab as LabId : 'roofline');
   const [values, setValues] = useState<Record<string, number>>({});
   const [query, setQuery] = useState('');
   const lab = LABS.find(item => item.id === selected) ?? LABS[0];

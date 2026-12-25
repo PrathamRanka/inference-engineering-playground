@@ -13,7 +13,8 @@
     "test:inference-labs": "node --experimental-strip-types --test scripts/inference-labs.test.ts",
     "test:interactive-labs": "node --experimental-strip-types --test scripts/interactive-labs.test.ts",
     "validate:content": "node --experimental-strip-types scripts/validate-content.ts",
-    "verify": "npm run validate:content && npm test && npm run test:systems && npm run test:inference-labs && npm run test:interactive-labs && npm run lint && npm run typecheck && npm run build"
+    "verify": "npm run validate:content && npm test && npm run test:systems && npm run test:inference-labs && npm run test:interactive-labs && npm run test:platform && npm run lint && npm run typecheck && npm run build",
+    "test:platform": "node --experimental-strip-types --test scripts/platform.test.ts"
   },
   "dependencies": {
     "@mdx-js/react": "^3.1.1",
