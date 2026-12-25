@@ -1,0 +1,1047 @@
+appendix: A
+title: Inference Glossary
+source_pages:
+  start: 209
+  end: 230
+note: Own-word short notes; definitions are not copied.
+entries:
+- term: Activation function
+  glossary_page: 211
+  summary: Nonlinear, mostly differentiable function between linear layers
+  summary_origin: chapter_note
+  linked_topic: 2.1.2
+- term: Active–active
+  glossary_page: 211
+  summary: Several regions serve live traffic
+  summary_origin: chapter_note
+  linked_topic: 7.3.3
+- term: Active–passive
+  glossary_page: 211
+  summary: Idle hot standby takes over
+  summary_origin: chapter_note
+  linked_topic: 7.3.3
+- term: Ada Lovelace (architecture)
+  glossary_page: 211
+  summary: Graphics-oriented generation (L4, L40) released alongside Hopper
+  summary_origin: chapter_note
+  linked_topic: 3.2.2
+- term: Agent
+  glossary_page: 211
+  summary: AI app that acts via tools, usually over many model calls
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: AI‑native application
+  glossary_page: 211
+  summary: Product whose core experience depends on generative models
+  summary_origin: chapter_note
+  linked_topic: 1.2.1
+- term: Ampere (architecture)
+  glossary_page: 211
+  summary: Older NVIDIA generation still seen in legacy use
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Application Programming Interface (API)
+  glossary_page: 211
+  summary: Structured request/response interface
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Arithmetic intensity
+  glossary_page: 211
+  summary: Work divided by memory traffic for an algorithm
+  summary_origin: chapter_note
+  linked_topic: 2.4.1
+- term: Attention
+  glossary_page: 211
+  summary: Relates a token to other tokens in the sequence
+  summary_origin: chapter_note
+  linked_topic: 2.2.3
+- term: Automatic Speech Recognition (ASR)
+  glossary_page: 212
+  summary: Audio in, text out
+  summary_origin: chapter_note
+  linked_topic: '6.3'
+- term: Autoregressive token generation
+  glossary_page: 212
+  summary: Predict the next token from the sequence so far
+  summary_origin: chapter_note
+  linked_topic: '2'
+- term: Autoscaling
+  glossary_page: 212
+  summary: Adjusting replica count to demand
+  summary_origin: chapter_note
+  linked_topic: '7.2'
+- term: Autoscaling window
+  glossary_page: 212
+  summary: Sliding measurement period
+  summary_origin: chapter_note
+  linked_topic: '7.2'
+- term: B200
+  glossary_page: 212
+  summary: Blackwell datacenter GPU, 192 GB
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: B300
+  glossary_page: 212
+  summary: Blackwell datacenter GPU, 288 GB
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Bandwidth
+  glossary_page: 212
+  summary: Data moved per second
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Baselines
+  glossary_page: 212
+  summary: Pre-optimization measurements
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Basic Linear Algebra Subprograms (BLAS)
+  glossary_page: 212
+  summary: Standard linear algebra operations specification
+  summary_origin: chapter_note
+  linked_topic: 4.1.1
+- term: Batch
+  glossary_page: 212
+  summary: Inputs processed together
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Batch sizing
+  glossary_page: 212
+  summary: Latency versus throughput lever
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Benchmark (intelligence)
+  glossary_page: 213
+  summary: Latency and throughput under a defined workload
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Benchmark (performance)
+  glossary_page: 213
+  summary: Latency and throughput under a defined workload
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: BF16
+  glossary_page: 213
+  summary: 16-bit brain floating point
+  summary_origin: chapter_note
+  linked_topic: 5.1.1
+- term: Bin packing (multi‑cloud)
+  glossary_page: 213
+  summary: Scheduling all GPU pools as one
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Blackwell (architecture)
+  glossary_page: 213
+  summary: Late-2024 generation (B200, B300) with FP4 and microscaling formats
+  summary_origin: chapter_note
+  linked_topic: 3.2.3
+- term: Blue‑green deployment
+  glossary_page: 213
+  summary: Two full environments with cutover
+  summary_origin: chapter_note
+  linked_topic: 7.4.1
+- term: Cache‑aware routing
+  glossary_page: 213
+  summary: Send requests to the replica holding the prefix
+  summary_origin: chapter_note
+  linked_topic: 5.3.3
+- term: Canary deployment
+  glossary_page: 213
+  summary: Gradual traffic shift with monitoring
+  summary_origin: chapter_note
+  linked_topic: 7.4.1
+- term: Causal language model (CLM)
+  glossary_page: 213
+  summary: Predicts the next token from previous ones only
+  summary_origin: chapter_note
+  linked_topic: 2.2.1
+- term: Central Processing Unit (CPU)
+  glossary_page: 213
+  summary: Sequential general-purpose processor
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Chat template
+  glossary_page: 214
+  summary: Model-specific serialization of messages and tools into one sequence
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: Chunked prefill
+  glossary_page: 214
+  summary: Splitting long inputs
+  summary_origin: chapter_note
+  linked_topic: 4.3.3
+- term: Classifier-free guidance
+  glossary_page: 214
+  summary: Weighs prompted against unprompted denoising passes
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: CLIP (text encoder)
+  glossary_page: 214
+  summary: Turns the prompt into conditioning
+  summary_origin: chapter_note
+  linked_topic: '2.3'
+- term: Closed model
+  glossary_page: 214
+  summary: Proprietary model whose weights are not public
+  summary_origin: chapter_note
+  linked_topic: P
+- term: Cold start
+  glossary_page: 214
+  summary: Time to bring up a new replica
+  summary_origin: chapter_note
+  linked_topic: 7.2.2
+- term: ComfyUI
+  glossary_page: 214
+  summary: Image pipeline workflow tool
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Compute‑bound
+  glossary_page: 214
+  summary: Limited by FLOPS
+  summary_origin: chapter_note
+  linked_topic: '2.4'
+- term: Context Parallelism (CP)
+  glossary_page: 214
+  summary: Split the attention context
+  summary_origin: chapter_note
+  linked_topic: '5.4'
+- term: Context window
+  glossary_page: 214
+  summary: Maximum tokens across input, reasoning and output per request
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: Continuous batching (in‑flight)
+  glossary_page: 214
+  summary: Token-level batching built into all three engines
+  summary_origin: chapter_note
+  linked_topic: '4.3'
+- term: Control plane (multi‑cloud)
+  glossary_page: 215
+  summary: Deployment and global scaling decisions
+  summary_origin: chapter_note
+  linked_topic: '7.3'
+- term: Core (CUDA)
+  glossary_page: 215
+  summary: NVIDIA's parallel computing platform and programming model
+  summary_origin: chapter_note
+  linked_topic: '4.1'
+- term: Core (Tensor)
+  glossary_page: 215
+  summary: Matrix multiply-accumulate hardware unit
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Cross‑attention
+  glossary_page: 215
+  summary: Q from a different sequence than K and V
+  summary_origin: chapter_note
+  linked_topic: 2.2.3
+- term: CUDA
+  glossary_page: 215
+  summary: NVIDIA's parallel computing platform and programming model
+  summary_origin: chapter_note
+  linked_topic: '4.1'
+- term: CUDA driver
+  glossary_page: 215
+  summary: Low-level application–GPU interface
+  summary_origin: chapter_note
+  linked_topic: '4.1'
+- term: CUDA graph
+  glossary_page: 215
+  summary: DAG of kernels and GPU operations for repeated workflows
+  summary_origin: chapter_note
+  linked_topic: '4.1'
+- term: CUDA kernel
+  glossary_page: 215
+  summary: User-defined parallel function on the GPU
+  summary_origin: chapter_note
+  linked_topic: '4.1'
+- term: CUDA runtime
+  glossary_page: 215
+  summary: Developer API for launching kernels and managing memory
+  summary_origin: chapter_note
+  linked_topic: '4.1'
+- term: CuTe
+  glossary_page: 215
+  summary: Tiled tensor operation abstractions
+  summary_origin: chapter_note
+  linked_topic: 4.1.1
+- term: CUTLASS
+  glossary_page: 215
+  summary: C++ templates for high-performance kernels
+  summary_origin: chapter_note
+  linked_topic: 4.1.1
+- term: Data sovereignty
+  glossary_page: 216
+  summary: Whether user data may be processed in the GPU's geography
+  summary_origin: chapter_note
+  linked_topic: 1.2.3
+- term: Decode
+  glossary_page: 216
+  summary: Generate tokens autoregressively by forward passes
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: DeepGEMM
+  glossary_page: 216
+  summary: DeepSeek FP8 GEMM kernels for Hopper, later Blackwell
+  summary_origin: chapter_note
+  linked_topic: 4.1.2
+- term: Denoising model
+  glossary_page: 216
+  summary: Iterates from noise to image
+  summary_origin: chapter_note
+  linked_topic: '2.3'
+- term: Diarization
+  glossary_page: 216
+  summary: Who speaks when
+  summary_origin: chapter_note
+  linked_topic: 6.3.3
+- term: Diffusers (library)
+  glossary_page: 216
+  summary: Hugging Face reference image/video pipelines
+  summary_origin: chapter_note
+  linked_topic: 4.2.4
+- term: Disaggregation
+  glossary_page: 216
+  summary: Running prefill and decode on independently scaling workers
+  summary_origin: chapter_note
+  linked_topic: '0'
+- term: Distillation
+  glossary_page: 216
+  summary: Training a small student on a large teacher's probability distributions
+  summary_origin: chapter_note
+  linked_topic: 1.3.3
+- term: Docker
+  glossary_page: 216
+  summary: Containerization tool
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Dockerfile
+  glossary_page: 216
+  summary: Build instructions
+  summary_origin: chapter_note
+  linked_topic: '7.1'
+- term: Dynamic batching
+  glossary_page: 216
+  summary: Start when full or timer expires
+  summary_origin: chapter_note
+  linked_topic: 7.2.1
+- term: Dynamic range (quantization)
+  glossary_page: 216
+  summary: Span between smallest and largest representable values
+  summary_origin: chapter_note
+  linked_topic: 5.1.1
+- term: EAGLE (speculation)
+  glossary_page: 217
+  summary: Purpose-built draft model fed the target's hidden states
+  summary_origin: chapter_note
+  linked_topic: 5.2.3
+- term: Elo (quality meta‑metric)
+  glossary_page: 217
+  summary: Head-to-head comparison score
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Embedding model
+  glossary_page: 217
+  summary: Turns variable-length input into a fixed-length semantic vector
+  summary_origin: chapter_note
+  linked_topic: '6.2'
+- term: Encoder
+  glossary_page: 217
+  summary: Turns input into an internal representation
+  summary_origin: chapter_note
+  linked_topic: '2.1'
+- term: Evals
+  glossary_page: 217
+  summary: Systematic product-specific measurement of model intelligence
+  summary_origin: chapter_note
+  linked_topic: 1.3.1
+- term: Expert Parallelism (EP)
+  glossary_page: 217
+  summary: Spreading experts across GPUs
+  summary_origin: chapter_note
+  linked_topic: 2.2.4
+- term: Few‑step image generation
+  glossary_page: 217
+  summary: Images in eight or fewer steps
+  summary_origin: chapter_note
+  linked_topic: 2.3.2
+- term: Feynman (architecture)
+  glossary_page: 217
+  summary: Generation expected 2028
+  summary_origin: chapter_note
+  linked_topic: 3.2.4
+- term: Fine‑tuning
+  glossary_page: 217
+  summary: Adapting a pretrained model with new data; weights change, architecture does not
+  summary_origin: chapter_note
+  linked_topic: 1.3.2
+- term: FlashAttention
+  glossary_page: 217
+  summary: Hand-fused kernels cutting memory reads and writes
+  summary_origin: chapter_note
+  linked_topic: '2.5'
+- term: Floating-point data formats
+  glossary_page: 217
+  summary: Exponent-mantissa types
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: FLOPS
+  glossary_page: 218
+  summary: Floating-point operations per second
+  summary_origin: chapter_note
+  linked_topic: 3.1.1
+- term: Foundation model
+  glossary_page: 218
+  summary: Pretrained general model used as a base
+  summary_origin: chapter_note
+  linked_topic: 1.3.2
+- term: Function calling
+  glossary_page: 218
+  summary: Model returns a chosen function and arguments
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: GB200
+  glossary_page: 218
+  summary: Grace CPU plus Blackwell GPU superchip
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: General matrix-matrix multiplication (GEMM)
+  glossary_page: 218
+  summary: General matrix-matrix multiplication; most used in inference
+  summary_origin: chapter_note
+  linked_topic: 4.1.1
+- term: Generative AI
+  glossary_page: 218
+  summary: Models that create new content
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Generative Pretrained Transformer (GPT)
+  glossary_page: 218
+  summary: OpenAI LLM family
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: GH200
+  glossary_page: 218
+  summary: Grace CPU plus H200 superchip
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Goodhart’s Law
+  glossary_page: 218
+  summary: A measure used as a target stops measuring well
+  summary_origin: chapter_note
+  linked_topic: 1.3.1
+- term: GPU node
+  glossary_page: 218
+  summary: Eight interconnected GPUs
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Grace CPU
+  glossary_page: 218
+  summary: NVIDIA Arm CPU paired with GPUs in GH200/GB200
+  summary_origin: chapter_note
+  linked_topic: 3.2.5
+- term: Graphics Processing Unit (GPU)
+  glossary_page: 219
+  summary: Throughput machine for uniform, massively parallel work
+  summary_origin: chapter_note
+  linked_topic: '3.1'
+- term: Head (attention)
+  glossary_page: 219
+  summary: Relates a token to other tokens in the sequence
+  summary_origin: chapter_note
+  linked_topic: 2.2.3
+- term: High-Bandwidth Memory (HBM)
+  glossary_page: 219
+  summary: VRAM technology on datacenter GPUs
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Hopper (architecture)
+  glossary_page: 219
+  summary: 2022 generation (H100, H200) introducing FP8
+  summary_origin: chapter_note
+  linked_topic: 3.2.1
+- term: Hyperscaler
+  glossary_page: 219
+  summary: Large general cloud provider
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Image generation pipeline
+  glossary_page: 219
+  summary: Text encoder, denoiser and VAE
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Inference
+  glossary_page: 219
+  summary: Serving generative models in production; second lifecycle phase
+  summary_origin: chapter_note
+  linked_topic: '0'
+- term: Inference engine
+  glossary_page: 219
+  summary: Configurable high-performance serving runtime
+  summary_origin: chapter_note
+  linked_topic: '4.3'
+- term: InfiniBand
+  glossary_page: 219
+  summary: Node-to-node link, up to 400 Gb/s per NIC
+  summary_origin: chapter_note
+  linked_topic: 3.3.1
+- term: Input sequence
+  glossary_page: 219
+  summary: Tokens sent with a request
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Input Sequence Length (ISL)
+  glossary_page: 219
+  summary: Input token count
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Instance (cloud)
+  glossary_page: 219
+  summary: VM with GPUs, CPU, host memory, storage, network and interconnect
+  summary_origin: chapter_note
+  linked_topic: '3.3'
+- term: Integer data formats
+  glossary_page: 220
+  summary: Low dynamic range integer types
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Inter‑token latency (ITL)
+  glossary_page: 220
+  summary: Time between successive tokens
+  summary_origin: chapter_note
+  linked_topic: '1.4'
+- term: In‑flight batching
+  glossary_page: 220
+  summary: NVIDIA's name for continuous batching
+  summary_origin: chapter_note
+  linked_topic: 4.3.3
+- term: Iterative denoising (diffusion)
+  glossary_page: 220
+  summary: Refine random noise toward an output via diffusion
+  summary_origin: chapter_note
+  linked_topic: '2'
+- term: Jitter traffic (bench)
+  glossary_page: 220
+  summary: Randomised arrivals in tests
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Kernel fusion
+  glossary_page: 220
+  summary: Re-implementing several kernels as one to avoid memory round trips
+  summary_origin: chapter_note
+  linked_topic: 4.1.3
+- term: KV cache
+  glossary_page: 220
+  summary: Stored keys and values of previous tokens
+  summary_origin: chapter_note
+  linked_topic: 2.2.3
+- term: L0/L1/L2 caches (GPU)
+  glossary_page: 220
+  summary: Instruction cache; shared memory per SM; global cache
+  summary_origin: chapter_note
+  linked_topic: 3.1.2
+- term: Large Language Model (LLM)
+  glossary_page: 220
+  summary: Text-in, text-out generative model
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Latency percentiles
+  glossary_page: 220
+  summary: Latency threshold below which a given share of requests complete
+  summary_origin: chapter_note
+  linked_topic: 1.4.1
+- term: Latent consistency
+  glossary_page: 220
+  summary: Predict the target latent directly, repeated 2–4 times
+  summary_origin: chapter_note
+  linked_topic: 2.3.2
+- term: Latent space (images/videos)
+  glossary_page: 221
+  summary: Low-dimensional representation where denoising happens
+  summary_origin: chapter_note
+  linked_topic: '2.3'
+- term: LLM
+  glossary_page: 221
+  summary: Large language model
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Load testing
+  glossary_page: 221
+  summary: High-volume scale test
+  summary_origin: chapter_note
+  linked_topic: '7.4'
+- term: Local (edge) inference
+  glossary_page: 221
+  summary: Running models on the end user's device
+  summary_origin: chapter_note
+  linked_topic: '3.5'
+- term: Logit biasing
+  glossary_page: 221
+  summary: Constrains logits to enforce structured output
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: Logits
+  glossary_page: 221
+  summary: One unnormalised score per vocabulary entry
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: Lookahead decoding
+  glossary_page: 221
+  summary: Builds n-grams during inference
+  summary_origin: chapter_note
+  linked_topic: 5.2.4
+- term: LoRA
+  glossary_page: 221
+  summary: 'Low-rank adaptation: changes behaviour, not architecture'
+  summary_origin: chapter_note
+  linked_topic: 2.2.1
+- term: Machine learning (ML)
+  glossary_page: 221
+  summary: Predictive modelling
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Matmul
+  glossary_page: 221
+  summary: Matrix multiplication; the core neural network operation
+  summary_origin: chapter_note
+  linked_topic: 2.1.1
+- term: Matryoshka representations (embeddings)
+  glossary_page: 221
+  summary: Truncatable vectors retaining quality
+  summary_origin: chapter_note
+  linked_topic: 6.2.1
+- term: Medusa (speculation)
+  glossary_page: 221
+  summary: Extra decoder heads on the target model produce drafts
+  summary_origin: chapter_note
+  linked_topic: 5.2.2
+- term: Microscaling formats
+  glossary_page: 221
+  summary: MXFP8, MXFP4, NVFP4 with block scale factors
+  summary_origin: chapter_note
+  linked_topic: 3.2.3
+- term: Mixture of Experts (MoE)
+  glossary_page: 222
+  summary: Linear layers split into many experts, few activated per input
+  summary_origin: chapter_note
+  linked_topic: 2.2.4
+- term: Model parallelism (overview)
+  glossary_page: 222
+  summary: Splitting a model across GPUs
+  summary_origin: chapter_note
+  linked_topic: '5.4'
+- term: Multi‑cloud capacity management
+  glossary_page: 222
+  summary: Global bin packing across providers and regions
+  summary_origin: chapter_note
+  linked_topic: '7.3'
+- term: Multi‑Instance GPU (MIG)
+  glossary_page: 222
+  summary: Hardware partitioning of A100/H100/H200/B200 into up to seven instances
+  summary_origin: chapter_note
+  linked_topic: 3.3.2
+- term: Multi‑node inference
+  glossary_page: 222
+  summary: Serving across more than eight GPUs over InfiniBand
+  summary_origin: chapter_note
+  linked_topic: 5.4.3
+- term: Neocloud
+  glossary_page: 222
+  summary: GPU-focused cloud provider
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Neural audio codec
+  glossary_page: 222
+  summary: Learned audio-to-token encoder and decoder
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: NIM
+  glossary_page: 222
+  summary: 'NVIDIA pre-built inference container: multi-LLM or LLM-specific'
+  summary_origin: chapter_note
+  linked_topic: 7.1.2
+- term: Node
+  glossary_page: 222
+  summary: Multiplies input by weights, adds bias, returns result
+  summary_origin: chapter_note
+  linked_topic: '2.1'
+- term: NVFP4
+  glossary_page: 222
+  summary: Block size 16 plus a 32-bit global scale
+  summary_origin: chapter_note
+  linked_topic: 5.1.1
+- term: NVIDIA Dynamo
+  glossary_page: 222
+  summary: Distributed serving layer over vLLM, SGLang or TensorRT-LLM (March 2025)
+  summary_origin: chapter_note
+  linked_topic: '4.4'
+- term: NVL72
+  glossary_page: 223
+  summary: Rack of 72 Blackwell GPUs and 36 Grace CPUs
+  summary_origin: chapter_note
+  linked_topic: 3.3.1
+- term: NVLink
+  glossary_page: 223
+  summary: Lovelace GPUs lack NVLink
+  summary_origin: chapter_note
+  linked_topic: 3.2.2
+- term: NVSwitch
+  glossary_page: 223
+  summary: All-to-all layer over NVLink within a node
+  summary_origin: chapter_note
+  linked_topic: 3.3.1
+- term: N‑gram speculation
+  glossary_page: 223
+  summary: Draft from sequences seen in the input, no model
+  summary_origin: chapter_note
+  linked_topic: 5.2.4
+- term: Offline inference
+  glossary_page: 223
+  summary: Batch jobs; optimize throughput and cost
+  summary_origin: chapter_note
+  linked_topic: 1.2.2
+- term: Omni‑modal
+  glossary_page: 223
+  summary: Many input and output modalities
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Online inference
+  glossary_page: 223
+  summary: Real-time serving for a waiting user; optimize latency
+  summary_origin: chapter_note
+  linked_topic: 1.2.2
+- term: ONNX
+  glossary_page: 223
+  summary: Stores weights together with the execution graph
+  summary_origin: chapter_note
+  linked_topic: 4.2.2
+- term: Open model
+  glossary_page: 223
+  summary: Model with publicly available weights; licence terms still need checking
+  summary_origin: chapter_note
+  linked_topic: P
+- term: Output sequence
+  glossary_page: 223
+  summary: Tokens generated in decode
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Output Sequence Length (OSL)
+  glossary_page: 223
+  summary: Output token count
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Out‑of‑memory error (OOM)
+  glossary_page: 223
+  summary: Weights or runtime state do not fit
+  summary_origin: chapter_note
+  linked_topic: 3.1.2
+- term: PagedAttention
+  glossary_page: 224
+  summary: KV cache split into pages with a lookup table
+  summary_origin: chapter_note
+  linked_topic: '2.5'
+- term: PCIe (GPU form factor)
+  glossary_page: 224
+  summary: Slot-based GPU form factor
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Perceived TPS
+  glossary_page: 224
+  summary: Per-user rate after the first token
+  summary_origin: chapter_note
+  linked_topic: '1.4'
+- term: Pipeline Parallelism (PP)
+  glossary_page: 224
+  summary: The inefficient fallback for multi-GPU on Lovelace
+  summary_origin: chapter_note
+  linked_topic: 3.2.2
+- term: Prefill
+  glossary_page: 224
+  summary: Process the input and build the KV cache
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: Prefix caching
+  glossary_page: 224
+  summary: Re-use KV for the shared start of prompts to skip prefill
+  summary_origin: chapter_note
+  linked_topic: 5.3.1
+- term: Pretraining
+  glossary_page: 224
+  summary: Large-scale training of a base model
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Prompt
+  glossary_page: 224
+  summary: Instruction given to a model
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: PyTorch compile (torch.compile)
+  glossary_page: 224
+  summary: Targets a GPU and applies kernel selection and fusion
+  summary_origin: chapter_note
+  linked_topic: 4.2.1
+- term: PyTorch Profiler
+  glossary_page: 224
+  summary: Step-level CPU, GPU time and memory
+  summary_origin: chapter_note
+  linked_topic: 4.5.3
+- term: Quantization (post‑training)
+  glossary_page: 224
+  summary: Lowering precision of selected model parts
+  summary_origin: chapter_note
+  linked_topic: '0'
+- term: Quantization‑aware training
+  glossary_page: 225
+  summary: Train weights and scales together for a target precision
+  summary_origin: chapter_note
+  linked_topic: 5.1.2
+- term: Queue (request)
+  glossary_page: 225
+  summary: Holds excess requests
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Real‑time factor (RTF)
+  glossary_page: 225
+  summary: Audio duration divided by processing time
+  summary_origin: chapter_note
+  linked_topic: 6.3.2
+- term: Retrieval‑augmented generation (RAG)
+  glossary_page: 225
+  summary: Retrieval-augmented generation
+  summary_origin: chapter_note
+  linked_topic: '6.2'
+- term: Ring attention
+  glossary_page: 225
+  summary: GPUs pass partial results in a ring
+  summary_origin: chapter_note
+  linked_topic: 6.6.2
+- term: Roofline model
+  glossary_page: 225
+  summary: Plot of performance against bandwidth and compute ceilings
+  summary_origin: chapter_note
+  linked_topic: 2.4.1
+- term: Rotary positional embeddings (RoPE)
+  glossary_page: 225
+  summary: Scaling technique for longer context windows
+  summary_origin: chapter_note
+  linked_topic: 5.3.4
+- term: Routing (inference)
+  glossary_page: 225
+  summary: Serving generative models in production; second lifecycle phase
+  summary_origin: chapter_note
+  linked_topic: '0'
+- term: Rubin (architecture)
+  glossary_page: 225
+  summary: Next generation due 2026, with HBM4
+  summary_origin: chapter_note
+  linked_topic: 3.2.4
+- term: Sampling (decode)
+  glossary_page: 225
+  summary: Generate tokens autoregressively by forward passes
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: Scale factor (quantization)
+  glossary_page: 225
+  summary: Multiplier mapping low precision back to higher
+  summary_origin: chapter_note
+  linked_topic: 5.1.1
+- term: Scale to zero
+  glossary_page: 226
+  summary: No replicas when idle
+  summary_origin: chapter_note
+  linked_topic: 7.2.4
+- term: SDXL
+  glossary_page: 226
+  summary: Older base-plus-refiner diffusion pipeline
+  summary_origin: chapter_note
+  linked_topic: 2.3.1
+- term: Service Level Agreement (SLA)
+  glossary_page: 226
+  summary: Contractual performance promise
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Service Level Objective (SLO)
+  glossary_page: 226
+  summary: Internal target guarding an SLA
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: SGLang
+  glossary_page: 226
+  summary: Fast backend with flexible frontend; strong for MoE
+  summary_origin: chapter_note
+  linked_topic: 4.3.2
+- term: Shadow traffic
+  glossary_page: 226
+  summary: Copied live traffic
+  summary_origin: chapter_note
+  linked_topic: '7.4'
+- term: SNAC (audio decoder)
+  glossary_page: 226
+  summary: Compiled audio decoder used with TTS
+  summary_origin: chapter_note
+  linked_topic: 6.4.1
+- term: Softmax
+  glossary_page: 226
+  summary: Turns scores into probabilities
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Sparsity (FLOPS)
+  glossary_page: 226
+  summary: Floating-point operations per second
+  summary_origin: chapter_note
+  linked_topic: 3.1.1
+- term: Special Function Unit (SFU)
+  glossary_page: 226
+  summary: Accelerates sin, cos, log and similar
+  summary_origin: chapter_note
+  linked_topic: 3.1.1
+- term: Speculative decoding
+  glossary_page: 226
+  summary: Validate drafted tokens so one target pass yields several
+  summary_origin: chapter_note
+  linked_topic: '5.2'
+- term: Streaming Multiprocessor (SM)
+  glossary_page: 226
+  summary: GPU unit containing multiple cores
+  summary_origin: chapter_note
+  linked_topic: 3.1.1
+- term: Structured output
+  glossary_page: 227
+  summary: Output constrained to a schema
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: SXM (GPU form factor)
+  glossary_page: 227
+  summary: Socketed higher-bandwidth GPU form factor
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Temperature
+  glossary_page: 227
+  summary: Rescales logits before normalisation
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: Tensor Parallelism (TP)
+  glossary_page: 227
+  summary: Split tensors within layers
+  summary_origin: chapter_note
+  linked_topic: '5.4'
+- term: TensorRT
+  glossary_page: 227
+  summary: NVIDIA compiler/runtime, NVIDIA only
+  summary_origin: chapter_note
+  linked_topic: 4.2.3
+- term: TensorRT-LLM
+  glossary_page: 227
+  summary: NVIDIA engine with highest performance and steeper learning curve
+  summary_origin: chapter_note
+  linked_topic: 4.3.3
+- term: Thread
+  glossary_page: 227
+  summary: Concurrent execution unit; tens to hundreds of thousands per GPU
+  summary_origin: chapter_note
+  linked_topic: 3.1.1
+- term: Throughput
+  glossary_page: 227
+  summary: Work per unit time
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Time to first byte (TTFB)
+  glossary_page: 227
+  summary: Time to first byte, the TTFT analogue
+  summary_origin: chapter_note
+  linked_topic: '6.4'
+- term: Time to first token (TTFT)
+  glossary_page: 227
+  summary: Delay until the first streamed output token; tied to prefill
+  summary_origin: chapter_note
+  linked_topic: '1.4'
+- term: Token
+  glossary_page: 227
+  summary: Integer standing for a chunk of text
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: Tokenizer
+  glossary_page: 227
+  summary: Mapping between strings and token ids; no neural network
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: Tokens per second (TPS)
+  glossary_page: 228
+  summary: Token rate, per user (latency) or for the whole service (throughput)
+  summary_origin: chapter_note
+  linked_topic: '1.4'
+- term: Training
+  glossary_page: 228
+  summary: Learning model weights from data
+  summary_origin: chapter_note
+  linked_topic: '0'
+- term: Transformer
+  glossary_page: 228
+  summary: Neural network using attention to relate parts of a sequence
+  summary_origin: chapter_note
+  linked_topic: '2'
+- term: Transformers (library)
+  glossary_page: 228
+  summary: Hugging Face reference implementations of transformer models
+  summary_origin: chapter_note
+  linked_topic: 4.2.4
+- term: Triton Inference Server
+  glossary_page: 228
+  summary: NVIDIA multi-backend serving framework
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: VAE (variational autoencoder)
+  glossary_page: 228
+  summary: Converts latent space to pixels
+  summary_origin: chapter_note
+  linked_topic: '2.3'
+- term: Vector database
+  glossary_page: 228
+  summary: Stores vectors for retrieval
+  summary_origin: chapter_note
+  linked_topic: '6.2'
+- term: Vector similarity
+  glossary_page: 228
+  summary: Closeness of two vectors
+  summary_origin: glossary_paraphrase
+  linked_topic: null
+- term: Vera CPU
+  glossary_page: 228
+  summary: Grace successor for Rubin
+  summary_origin: chapter_note
+  linked_topic: 3.2.5
+- term: Vision‑language model (VLM)
+  glossary_page: 228
+  summary: Images/video plus prompt in, text out
+  summary_origin: chapter_note
+  linked_topic: '6.1'
+- term: Vocabulary
+  glossary_page: 228
+  summary: Full token-string mapping, usually over 100,000 entries
+  summary_origin: chapter_note
+  linked_topic: '2.2'
+- term: Voice activity detection (VAD)
+  glossary_page: 229
+  summary: Segments a stream into speech chunks
+  summary_origin: chapter_note
+  linked_topic: 6.3.1
+- term: VRAM (device memory)
+  glossary_page: 229
+  summary: On-board GPU memory
+  summary_origin: chapter_note
+  linked_topic: 3.1.2
+- term: WebSocket
+  glossary_page: 229
+  summary: Bidirectional stream for unstructured data
+  summary_origin: chapter_note
+  linked_topic: 7.5.3
+- term: Weights‑only quantization
+  glossary_page: 229
+  summary: Quantize weights, keep KV and attention
+  summary_origin: chapter_note
+  linked_topic: 5.1.2
+- term: Workload plane (multi‑cloud)
+  glossary_page: 229
+  summary: Cluster serving traffic and scaling locally
+  summary_origin: chapter_note
+  linked_topic: '7.3'

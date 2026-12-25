@@ -1,0 +1,1340 @@
+chapter:
+  id: '07'
+  number: 7
+  title: Production
+  source_pages:
+    start: 177
+    end: 208
+  introduction:
+    id: '7'
+    title: Production
+    source_pages:
+      start: 177
+      end: 208
+    concepts:
+    - id: c-production-inference
+      name: Production inference
+      category: overview
+      definition_summary: Scaling reliable inference under real traffic
+      original_definition_excerpt: ''
+      source_page: 179
+      related_concepts: []
+    theory:
+      mechanisms:
+      - Evaluate server, network and client end to end
+      why_it_matters: Model optimization only pays off in production
+      limitations_and_assumptions:
+      - A single instance will always be overwhelmed eventually
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites:
+    - '1.4'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - List production concerns beyond the GPU
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+  sections:
+  - id: '7.1'
+    title: Containerization
+    source_pages:
+      start: 179
+      end: 183
+    concepts:
+    - id: c-containerization
+      name: Containerization
+      category: devops
+      definition_summary: Packaging an app with dependencies
+      original_definition_excerpt: ''
+      source_page: 179
+      related_concepts:
+      - Container
+      - Image
+      - Dockerfile
+      - Registry
+    - id: c-container
+      name: Container
+      category: devops
+      definition_summary: Running isolated environment
+      original_definition_excerpt: ''
+      source_page: 180
+      related_concepts:
+      - Containerization
+      - Image
+      - Dockerfile
+      - Registry
+    - id: c-image
+      name: Image
+      category: devops
+      definition_summary: Executable package
+      original_definition_excerpt: ''
+      source_page: 180
+      related_concepts:
+      - Containerization
+      - Container
+      - Dockerfile
+      - Registry
+    - id: c-dockerfile
+      name: Dockerfile
+      category: devops
+      definition_summary: Build instructions
+      original_definition_excerpt: ''
+      source_page: 180
+      related_concepts:
+      - Containerization
+      - Container
+      - Image
+      - Registry
+    - id: c-registry
+      name: Registry
+      category: devops
+      definition_summary: Image repository
+      original_definition_excerpt: ''
+      source_page: 180
+      related_concepts:
+      - Containerization
+      - Container
+      - Image
+      - Dockerfile
+    - id: c-image-layers
+      name: Image layers
+      category: devops
+      definition_summary: Base, additional and ephemeral container layers
+      original_definition_excerpt: ''
+      source_page: 180
+      related_concepts:
+      - Containerization
+      - Container
+      - Image
+      - Dockerfile
+    theory:
+      mechanisms:
+      - Containers share the host Linux kernel; start from official engine images
+      why_it_matters: Reproducible deployment
+      limitations_and_assumptions:
+      - Container-layer changes vanish on termination
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures:
+    - fig-07-001
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Explain image layering
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 7.1.1
+      title: Dependency Management
+      source_pages:
+        start: 181
+        end: 183
+      concepts:
+      - id: c-version-pinning
+        name: Version pinning
+        category: devops
+        definition_summary: Exact dependency versions for reproducible builds
+        original_definition_excerpt: ''
+        source_page: 182
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Fix CUDA/cuDNN/drivers, Python packages, engine and system packages; keep images small
+        why_it_matters: Inference dependency chains are fragile
+        limitations_and_assumptions:
+        - Day-zero support often relies on unstable nightly builds
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures:
+      - fig-07-002
+      tables: []
+      prerequisites:
+      - '7.1'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Write a pinned inference image spec
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 7.1.2
+      title: NIMs
+      source_pages:
+        start: 183
+        end: 183
+      concepts:
+      - id: c-nim
+        name: NIM
+        category: container
+        definition_summary: 'NVIDIA pre-built inference container: multi-LLM or LLM-specific'
+        original_definition_excerpt: ''
+        source_page: 183
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Use as service, starting point or reference
+        why_it_matters: Portable ready-made serving
+        limitations_and_assumptions:
+        - For maximum control build from a less opinionated base
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '7.1'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Decide NIM versus custom image
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '7.2'
+    title: Autoscaling
+    source_pages:
+      start: 183
+      end: 193
+    concepts:
+    - id: c-autoscaling
+      name: Autoscaling
+      category: infrastructure
+      definition_summary: Adjusting replica count to demand
+      original_definition_excerpt: ''
+      source_page: 185
+      related_concepts:
+      - Kubernetes
+      - Utilization-based scaling
+      - Traffic-based scaling
+      - Min / max replicas
+    - id: c-kubernetes
+      name: Kubernetes
+      category: orchestrator
+      definition_summary: Container orchestration with control and worker planes
+      original_definition_excerpt: ''
+      source_page: 184
+      related_concepts:
+      - Autoscaling
+      - Utilization-based scaling
+      - Traffic-based scaling
+      - Min / max replicas
+    - id: c-utilization-based-scaling
+      name: Utilization-based scaling
+      category: scaling
+      definition_summary: Uses GPU signals; lagging
+      original_definition_excerpt: ''
+      source_page: 185
+      related_concepts:
+      - Autoscaling
+      - Kubernetes
+      - Traffic-based scaling
+      - Min / max replicas
+    - id: c-traffic-based-scaling
+      name: Traffic-based scaling
+      category: scaling
+      definition_summary: Uses request counts; proactive
+      original_definition_excerpt: ''
+      source_page: 186
+      related_concepts:
+      - Autoscaling
+      - Kubernetes
+      - Utilization-based scaling
+      - Min / max replicas
+    - id: c-min-max-replicas
+      name: Min / max replicas
+      category: parameter
+      definition_summary: Floor and ceiling
+      original_definition_excerpt: ''
+      source_page: 186
+      related_concepts:
+      - Autoscaling
+      - Kubernetes
+      - Utilization-based scaling
+      - Traffic-based scaling
+    - id: c-autoscaling-window
+      name: Autoscaling window
+      category: parameter
+      definition_summary: Sliding measurement period
+      original_definition_excerpt: ''
+      source_page: 186
+      related_concepts:
+      - Autoscaling
+      - Kubernetes
+      - Utilization-based scaling
+      - Traffic-based scaling
+    - id: c-scale-down-delay
+      name: Scale-down delay
+      category: parameter
+      definition_summary: Wait before removing replicas
+      original_definition_excerpt: ''
+      source_page: 186
+      related_concepts:
+      - Autoscaling
+      - Kubernetes
+      - Utilization-based scaling
+      - Traffic-based scaling
+    - id: c-concurrency-target
+      name: Concurrency target
+      category: parameter
+      definition_summary: Requests per replica
+      original_definition_excerpt: ''
+      source_page: 186
+      related_concepts:
+      - Autoscaling
+      - Kubernetes
+      - Utilization-based scaling
+      - Traffic-based scaling
+    theory:
+      mechanisms:
+      - Combine traffic and utilization signals
+      why_it_matters: Meet SLAs without idle GPUs
+      limitations_and_assumptions:
+      - Longer scale-down delay absorbs spikes but may waste money
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples:
+    - description: A few huge uncached prompts versus many small cached ones
+      concept: Signals diverge
+      numerical_inputs:
+      - hundreds of thousands of input tokens
+      outcome: Request count understates load
+      source_page: 185
+    figures:
+    - fig-07-003
+    - fig-07-004
+    - fig-07-005
+    tables: []
+    prerequisites:
+    - '7.1'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Configure the five autoscaling parameters
+    playground_opportunities:
+    - pg-autoscale
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 7.2.1
+      title: Concurrency and Batch Sizing
+      source_pages:
+        start: 186
+        end: 188
+      concepts:
+      - id: c-static-batching
+        name: Static batching
+        category: batching
+        definition_summary: Wait until batch is full
+        original_definition_excerpt: ''
+        source_page: 186
+        related_concepts:
+        - Dynamic batching
+        - Continuous batching
+        - Batch size
+      - id: c-dynamic-batching
+        name: Dynamic batching
+        category: batching
+        definition_summary: Start when full or timer expires
+        original_definition_excerpt: ''
+        source_page: 186
+        related_concepts:
+        - Static batching
+        - Continuous batching
+        - Batch size
+      - id: c-continuous-batching
+        name: Continuous batching
+        category: batching
+        definition_summary: Swap requests in at token level
+        original_definition_excerpt: ''
+        source_page: 186
+        related_concepts:
+        - Static batching
+        - Dynamic batching
+        - Batch size
+      - id: c-batch-size
+        name: Batch size
+        category: parameter
+        definition_summary: Requests processed together; match concurrency target
+        original_definition_excerpt: ''
+        source_page: 188
+        related_concepts:
+        - Static batching
+        - Dynamic batching
+        - Continuous batching
+      theory:
+        mechanisms:
+        - When replicas hit max concurrency add more; when batches run half full scale down
+        why_it_matters: Instance capacity drives scaling
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - 'Bigger batches: more throughput, worse per-user latency'
+        - Continuous batching lowers latency versus static
+      formulas: []
+      examples: []
+      figures:
+      - fig-07-006
+      - fig-07-007
+      - fig-07-008
+      tables: []
+      prerequisites:
+      - '7.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Compare batching strategies
+      playground_opportunities:
+      - pg-batching
+      extraction_status: text_complete_visuals_pending
+    - id: 7.2.2
+      title: Cold Starts
+      source_pages:
+        start: 188
+        end: 190
+      concepts:
+      - id: c-cold-start
+        name: Cold start
+        category: infrastructure
+        definition_summary: Time to bring up a new replica
+        original_definition_excerpt: ''
+        source_page: 188
+        related_concepts:
+        - Warm pool
+        - Engine cache
+      - id: c-warm-pool
+        name: Warm pool
+        category: infrastructure
+        definition_summary: Pre-provisioned nodes flexed between models
+        original_definition_excerpt: ''
+        source_page: 189
+        related_concepts:
+        - Cold start
+        - Engine cache
+      - id: c-engine-cache
+        name: Engine cache
+        category: cold_start
+        definition_summary: Reuse compiled engines
+        original_definition_excerpt: ''
+        source_page: 190
+        related_concepts:
+        - Cold start
+        - Warm pool
+      theory:
+        mechanisms:
+        - 'Stages: GPU procurement, image load, model load, engine startup'
+        - Shrink artifacts or raise bandwidth; load weights separately from a nearby in-datacenter cache
+        why_it_matters: Slow starts force over-provisioning
+        limitations_and_assumptions:
+        - Cached engines require identical GPU, CUDA and dependencies
+        - Third-party egress and object-store latency
+        performance_implications:
+        - Compilation takes minutes; large weights need GB/s
+      formulas: []
+      examples: []
+      figures:
+      - fig-07-009
+      tables: []
+      prerequisites:
+      - '7.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Break down and reduce cold start time
+      playground_opportunities:
+      - pg-coldstart
+      extraction_status: text_complete_visuals_pending
+    - id: 7.2.3
+      title: Routing, Load Balancing, and Queueing
+      source_pages:
+        start: 190
+        end: 192
+      concepts:
+      - id: c-router
+        name: Router
+        category: networking
+        definition_summary: Chooses where a request should go
+        original_definition_excerpt: ''
+        source_page: 190
+        related_concepts:
+        - Load balancer
+        - LoRA-aware routing
+        - Queue / priority queue
+      - id: c-load-balancer
+        name: Load balancer
+        category: networking
+        definition_summary: Evens requests across options
+        original_definition_excerpt: ''
+        source_page: 190
+        related_concepts:
+        - Router
+        - LoRA-aware routing
+        - Queue / priority queue
+      - id: c-lora-aware-routing
+        name: LoRA-aware routing
+        category: routing
+        definition_summary: Send to replica with the LoRA loaded
+        original_definition_excerpt: ''
+        source_page: 191
+        related_concepts:
+        - Router
+        - Load balancer
+        - Queue / priority queue
+      - id: c-queue-priority-queue
+        name: Queue / priority queue
+        category: infrastructure
+        definition_summary: Holds excess requests, optionally by priority
+        original_definition_excerpt: ''
+        source_page: 191
+        related_concepts:
+        - Router
+        - Load balancer
+        - LoRA-aware routing
+      theory:
+        mechanisms:
+        - Route on sequence length, prefix and LoRA using engine and orchestrator data
+        - New replicas should immediately drain the queue up to their limit
+        why_it_matters: Equal request counts are not equal load
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: Mostly 100-token requests with one of 10,000
+        concept: Imbalance
+        numerical_inputs:
+        - 100 tokens
+        - 10,000 tokens
+        outcome: Naive round-robin unbalances
+        source_page: 191
+      figures: []
+      tables: []
+      prerequisites:
+      - 7.2.1
+      - 5.3.3
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Design a routing policy
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 7.2.4
+      title: Scale to Zero
+      source_pages:
+        start: 192
+        end: 192
+      concepts:
+      - id: c-scale-to-zero
+        name: Scale to zero
+        category: scaling
+        definition_summary: No replicas when idle
+        original_definition_excerpt: ''
+        source_page: 192
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Requires fast cold starts and robust queueing
+        why_it_matters: Saves cost for development or periodic traffic
+        limitations_and_assumptions:
+        - Poor for light unscheduled latency-sensitive traffic; use per-token APIs
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - 7.2.2
+      - 7.2.3
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Judge suitability
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 7.2.5
+      title: Independent Component Scaling
+      source_pages:
+        start: 192
+        end: 193
+      concepts:
+      - id: c-compound-ai-workload
+        name: Compound AI workload
+        category: architecture
+        definition_summary: Multi-model, multi-stage pipeline
+        original_definition_excerpt: ''
+        source_page: 192
+        related_concepts:
+        - Independent component scaling
+      - id: c-independent-component-scaling
+        name: Independent component scaling
+        category: scaling
+        definition_summary: Each stage sized and scaled separately
+        original_definition_excerpt: ''
+        source_page: 192
+        related_concepts:
+        - Compound AI workload
+      theory:
+        mechanisms:
+        - Keep all stages in one cluster
+        why_it_matters: Stages differ in hardware and load
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Cross-cluster hops add latency
+      formulas: []
+      examples:
+      - description: Five-step pipeline, 10 ms in-cluster versus 50 ms cross-cluster
+        concept: Network budget
+        numerical_inputs:
+        - 40 ms extra x 5
+        - 1 s SLA
+        outcome: 200 ms, 20% of budget
+        source_page: 193
+      figures:
+      - fig-07-010
+      tables: []
+      prerequisites:
+      - '7.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Decompose pipeline scaling
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '7.3'
+    title: Multi-Cloud Capacity Management
+    source_pages:
+      start: 193
+      end: 199
+    concepts:
+    - id: c-multi-cloud-capacity-management
+      name: Multi-cloud capacity management
+      category: infrastructure
+      definition_summary: Global bin packing across providers and regions
+      original_definition_excerpt: ''
+      source_page: 193
+      related_concepts:
+      - Control plane (global)
+      - Workload plane
+    - id: c-control-plane-global
+      name: Control plane (global)
+      category: infrastructure
+      definition_summary: Deployment and global scaling decisions
+      original_definition_excerpt: ''
+      source_page: 194
+      related_concepts:
+      - Multi-cloud capacity management
+      - Workload plane
+    - id: c-workload-plane
+      name: Workload plane
+      category: infrastructure
+      definition_summary: Cluster serving traffic and scaling locally
+      original_definition_excerpt: ''
+      source_page: 195
+      related_concepts:
+      - Multi-cloud capacity management
+      - Control plane (global)
+    theory:
+      mechanisms:
+      - Workload planes keep serving if the control plane fails
+      why_it_matters: Capacity, redundancy, latency and compliance
+      limitations_and_assumptions:
+      - Siloed clusters waste capacity
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures:
+    - fig-07-011
+    tables: []
+    prerequisites:
+    - '7.2'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Sketch a multi-cluster architecture
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 7.3.1
+      title: GPU Procurement
+      source_pages:
+        start: 195
+        end: 196
+      concepts:
+      - id: c-hyperscaler-neocloud-reseller
+        name: Hyperscaler / neocloud / reseller
+        category: provider
+        definition_summary: GPU provider classes
+        original_definition_excerpt: ''
+        source_page: 195
+        related_concepts:
+        - Reserved / on-demand / spot
+      - id: c-reserved-on-demand-spot
+        name: Reserved / on-demand / spot
+        category: procurement
+        definition_summary: GPU purchase models
+        original_definition_excerpt: ''
+        source_page: 195
+        related_concepts:
+        - Hyperscaler / neocloud / reseller
+      theory:
+        mechanisms:
+        - Reserved baseline plus on-demand and spot for peaks, spread worldwide
+        why_it_matters: Capacity is scarce
+        limitations_and_assumptions:
+        - Trade-offs in price, SLA, support, region and cluster size; spot can be pre-empted
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '7.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Compose a capacity mix
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 7.3.2
+      title: Geo-Aware Load Balancing
+      source_pages:
+        start: 196
+        end: 196
+      concepts:
+      - id: c-geo-aware-load-balancing
+        name: Geo-aware load balancing
+        category: networking
+        definition_summary: Global routing by proximity and spare capacity
+        original_definition_excerpt: ''
+        source_page: 196
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Avoid both local queueing with spare capacity elsewhere and long-haul routing
+        why_it_matters: Latency budgets are small
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: New York to San Francisco
+        concept: Network latency
+        numerical_inputs:
+        - ~5 ms per time zone
+        outcome: About 15 ms one way
+        source_page: 196
+      figures: []
+      tables: []
+      prerequisites:
+      - '7.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Estimate geographic latency
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 7.3.3
+      title: Building for Reliability
+      source_pages:
+        start: 196
+        end: 198
+      concepts:
+      - id: c-hardware-failure-rate
+        name: Hardware failure rate
+        category: reliability
+        definition_summary: GPUs fail often in production
+        original_definition_excerpt: ''
+        source_page: 196
+        related_concepts:
+        - Cordoning
+        - Active-active
+        - Active-passive
+      - id: c-cordoning
+        name: Cordoning
+        category: operations
+        definition_summary: Removing unhealthy nodes from scheduling
+        original_definition_excerpt: ''
+        source_page: 197
+        related_concepts:
+        - Hardware failure rate
+        - Active-active
+        - Active-passive
+      - id: c-active-active
+        name: Active-active
+        category: reliability
+        definition_summary: Several regions serve live traffic
+        original_definition_excerpt: ''
+        source_page: 197
+        related_concepts:
+        - Hardware failure rate
+        - Cordoning
+        - Active-passive
+      - id: c-active-passive
+        name: Active-passive
+        category: reliability
+        definition_summary: Idle hot standby takes over
+        original_definition_excerpt: ''
+        source_page: 197
+        related_concepts:
+        - Hardware failure rate
+        - Cordoning
+        - Active-active
+      theory:
+        mechanisms:
+        - Watch node health, cordon and cycle; fail over across clusters or clouds
+        why_it_matters: Failure is expected
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas:
+      - eq-fail-rate
+      examples:
+      - description: Llama 3 training interruptions
+        concept: Failure rate
+        numerical_inputs:
+        - 16,000 GPUs
+        - 54 days
+        - 419 interruptions
+        outcome: About one per 50,000 GPU-hours
+        source_page: 196
+      - description: One 8-GPU node for a year
+        concept: Exposure
+        numerical_inputs:
+        - 8 GPUs
+        - 1 year
+        outcome: Over 70,000 GPU-hours
+        source_page: 196
+      figures:
+      - fig-07-012
+      tables: []
+      prerequisites:
+      - '7.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Estimate expected failures
+      playground_opportunities:
+      - pg-multicloud
+      extraction_status: text_complete_visuals_pending
+    - id: 7.3.4
+      title: Security and Compliance
+      source_pages:
+        start: 198
+        end: 199
+      concepts:
+      - id: c-data-residency
+        name: Data residency
+        category: compliance
+        definition_summary: Data must be processed in-country
+        original_definition_excerpt: ''
+        source_page: 198
+        related_concepts:
+        - SOC 2 Type II / HIPAA
+      - id: c-soc-2-type-ii-hipaa
+        name: SOC 2 Type II / HIPAA
+        category: compliance
+        definition_summary: Certification and regulation examples
+        original_definition_excerpt: ''
+        source_page: 198
+        related_concepts:
+        - Data residency
+      theory:
+        mechanisms:
+        - Protect user data, weights and infrastructure; not retaining data shrinks attack surface
+        - Encryption, container security, access control, isolation, penetration testing
+        why_it_matters: Mission-critical use requires it
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: Clusters near Toronto and New York
+        concept: Residency
+        numerical_inputs: []
+        outcome: Data stays in-country with low latency
+        source_page: 199
+      figures: []
+      tables: []
+      prerequisites:
+      - '7.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Threat-model an inference service
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '7.4'
+    title: Testing and Deployment
+    source_pages:
+      start: 199
+      end: 204
+    concepts:
+    - id: c-manual-testing
+      name: Manual testing
+      category: testing
+      definition_summary: Scripted synthetic traffic
+      original_definition_excerpt: ''
+      source_page: 199
+      related_concepts:
+      - Load testing
+      - Shadow traffic
+    - id: c-load-testing
+      name: Load testing
+      category: testing
+      definition_summary: High-volume scale test
+      original_definition_excerpt: ''
+      source_page: 199
+      related_concepts:
+      - Manual testing
+      - Shadow traffic
+    - id: c-shadow-traffic
+      name: Shadow traffic
+      category: testing
+      definition_summary: Copied live traffic
+      original_definition_excerpt: ''
+      source_page: 199
+      related_concepts:
+      - Manual testing
+      - Load testing
+    theory:
+      mechanisms:
+      - Test end to end; sample shadow traffic then short load tests; mind daily and weekly cycles
+      why_it_matters: Catch problems before release
+      limitations_and_assumptions:
+      - GPU test capacity is expensive
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites:
+    - '4.5'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Plan pre-release tests
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 7.4.1
+      title: Zero-Downtime Deployment
+      source_pages:
+        start: 200
+        end: 201
+      concepts:
+      - id: c-blue-green-deployment
+        name: Blue-green deployment
+        category: deployment
+        definition_summary: Two full environments with cutover
+        original_definition_excerpt: ''
+        source_page: 200
+        related_concepts:
+        - Canary deployment
+      - id: c-canary-deployment
+        name: Canary deployment
+        category: deployment
+        definition_summary: Gradual traffic shift with monitoring
+        original_definition_excerpt: ''
+        source_page: 200
+        related_concepts:
+        - Blue-green deployment
+      theory:
+        mechanisms:
+        - 'Canary: build, send small share, monitor and revert if needed, ramp to 100%'
+        why_it_matters: Avoid downtime at acceptable GPU cost
+        limitations_and_assumptions:
+        - Blue-green doubles GPUs
+        - Under-provisioned canary replicas cause queueing latency
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: 100-GPU blue deployment
+        concept: Blue-green cost
+        numerical_inputs:
+        - 100 GPUs
+        outcome: Another 100 needed
+        source_page: 200
+      figures:
+      - fig-07-013
+      tables: []
+      prerequisites:
+      - '7.4'
+      - '7.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Plan a canary rollout
+      playground_opportunities:
+      - pg-canary
+      extraction_status: text_complete_visuals_pending
+    - id: 7.4.2
+      title: Cost Estimation
+      source_pages:
+        start: 201
+        end: 203
+      concepts:
+      - id: c-token-based-cost
+        name: Token-based cost
+        category: cost
+        definition_summary: Linear price per million tokens
+        original_definition_excerpt: ''
+        source_page: 201
+        related_concepts:
+        - Dedicated cost
+        - Total cost of ownership (TCO)
+      - id: c-dedicated-cost
+        name: Dedicated cost
+        category: cost
+        definition_summary: Function of batch size, traffic and sequence lengths
+        original_definition_excerpt: ''
+        source_page: 201
+        related_concepts:
+        - Token-based cost
+        - Total cost of ownership (TCO)
+      - id: c-total-cost-of-ownership-tco
+        name: Total cost of ownership (TCO)
+        category: cost
+        definition_summary: GPU plus engineering cost
+        original_definition_excerpt: ''
+        source_page: 203
+        related_concepts:
+        - Token-based cost
+        - Dedicated cost
+      theory:
+        mechanisms:
+        - Compare total API cost with total dedicated cost, not derived per-token prices; use at least
+          a week of data
+        why_it_matters: Core to unit economics
+        limitations_and_assumptions:
+        - Many interacting variables
+        performance_implications:
+        - not_explicitly_covered
+      formulas:
+      - eq-api-cost
+      - eq-dedicated-cost
+      examples: []
+      figures:
+      - fig-07-014
+      - fig-07-015
+      tables: []
+      prerequisites:
+      - '1.1'
+      - 7.2.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Estimate break-even
+      playground_opportunities:
+      - pg-cost
+      extraction_status: text_complete_visuals_pending
+    - id: 7.4.3
+      title: Observability
+      source_pages:
+        start: 203
+        end: 204
+      concepts:
+      - id: c-observability
+        name: Observability
+        category: operations
+        definition_summary: Metrics, logs and alerting
+        original_definition_excerpt: ''
+        source_page: 203
+        related_concepts:
+        - Response codes
+        - Queue depth
+        - Audit log
+      - id: c-response-codes
+        name: Response codes
+        category: metric
+        definition_summary: 2XX/4XX/5XX counts
+        original_definition_excerpt: ''
+        source_page: 203
+        related_concepts:
+        - Observability
+        - Queue depth
+        - Audit log
+      - id: c-queue-depth
+        name: Queue depth
+        category: metric
+        definition_summary: Waiting requests
+        original_definition_excerpt: ''
+        source_page: 203
+        related_concepts:
+        - Observability
+        - Response codes
+        - Audit log
+      - id: c-audit-log
+        name: Audit log
+        category: operations
+        definition_summary: Record of service changes
+        original_definition_excerpt: ''
+        source_page: 204
+        related_concepts:
+        - Observability
+        - Response codes
+        - Queue depth
+      theory:
+        mechanisms:
+        - Track volume, sizes, codes, latency percentiles, replicas, utilization, queue depth; integrate
+          with Grafana, Datadog, PagerDuty, Sentry
+        why_it_matters: Metrics are interdependent and explain each other
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - 1.4.1
+      - '7.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Design an inference dashboard
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '7.5'
+    title: Client Code
+    source_pages:
+      start: 204
+      end: 208
+    concepts:
+    - id: c-client
+      name: Client
+      category: networking
+      definition_summary: Caller of the inference service
+      original_definition_excerpt: ''
+      source_page: 204
+      related_concepts:
+      - OpenAI SDK
+    - id: c-openai-sdk
+      name: OpenAI SDK
+      category: library
+      definition_summary: De facto client standard
+      original_definition_excerpt: ''
+      source_page: 204
+      related_concepts:
+      - Client
+    theory:
+      mechanisms:
+      - LangChain, Vercel AI SDK, LiteLLM, LlamaIndex can also act as clients
+      why_it_matters: Client code adds latency and throughput limits
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - On-server time is only part of end-to-end latency
+    formulas: []
+    examples: []
+    figures:
+    - fig-07-016
+    tables: []
+    prerequisites:
+    - 1.4.2
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Locate client-side overhead
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 7.5.1
+      title: Client Latency Overhead
+      source_pages:
+        start: 205
+        end: 205
+      concepts:
+      - id: c-session-re-use
+        name: Session re-use
+        category: networking
+        definition_summary: Reuse connections to avoid handshakes
+        original_definition_excerpt: ''
+        source_page: 205
+        related_concepts:
+        - TLS handshake
+      - id: c-tls-handshake
+        name: TLS handshake
+        category: networking
+        definition_summary: Session setup cost of tens of milliseconds
+        original_definition_excerpt: ''
+        source_page: 205
+        related_concepts:
+        - Session re-use
+      theory:
+        mechanisms:
+        - SDKs reuse sessions; custom clients must
+        why_it_matters: Setup eats the latency budget
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: 300 ms P95 SLA
+        concept: Handshake budget
+        numerical_inputs:
+        - 300 ms
+        outcome: At least 10% spent on TLS
+        source_page: 205
+      figures: []
+      tables: []
+      prerequisites:
+      - '7.5'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Quantify handshake cost
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 7.5.2
+      title: Asynchronous inference
+      source_pages:
+        start: 205
+        end: 205
+      concepts:
+      - id: c-asynchronous-inference
+        name: Asynchronous inference
+        category: serving
+        definition_summary: Acknowledge now, deliver to a webhook later
+        original_definition_excerpt: ''
+        source_page: 205
+        related_concepts:
+        - Webhook
+      - id: c-webhook
+        name: Webhook
+        category: networking
+        definition_summary: Callback endpoint for results
+        original_definition_excerpt: ''
+        source_page: 205
+        related_concepts:
+        - Asynchronous inference
+      theory:
+        mechanisms:
+        - Pair with server-side queues
+        why_it_matters: Avoids synchronous timeouts for throughput jobs
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Time limits of hours rather than minutes
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - 1.2.2
+      - 7.2.3
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Choose sync or async
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 7.5.3
+      title: Streaming and Protocol Support
+      source_pages:
+        start: 205
+        end: 208
+      concepts:
+      - id: c-streaming
+        name: Streaming
+        category: serving
+        definition_summary: Incremental delivery of input or output
+        original_definition_excerpt: ''
+        source_page: 205
+        related_concepts:
+        - WebSocket
+        - gRPC
+      - id: c-websocket
+        name: WebSocket
+        category: protocol
+        definition_summary: Bidirectional stream for unstructured data
+        original_definition_excerpt: ''
+        source_page: 206
+        related_concepts:
+        - Streaming
+        - gRPC
+      - id: c-grpc
+        name: gRPC
+        category: protocol
+        definition_summary: Bidirectional schema-based stream
+        original_definition_excerpt: ''
+        source_page: 206
+        related_concepts:
+        - Streaming
+        - WebSocket
+      theory:
+        mechanisms:
+        - HTTP streaming suffices for text; voice and video need bidirectional protocols
+        why_it_matters: Makes applications feel instant
+        limitations_and_assumptions:
+        - WebSocket server concurrency is capped
+        - gRPC validation makes it slightly slower
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures:
+      - fig-07-017
+      - fig-07-018
+      - fig-07-019
+      tables: []
+      prerequisites:
+      - '7.5'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Choose a protocol
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '7.6'
+    title: Production Inference with Baseten
+    source_pages:
+      start: 208
+      end: 208
+    concepts:
+    - id: c-baseten
+      name: Baseten
+      category: vendor
+      definition_summary: The author's inference infrastructure company (founded 2019)
+      original_definition_excerpt: ''
+      source_page: 208
+      related_concepts: []
+    theory:
+      mechanisms:
+      - 'Four stated pillars: performance, infrastructure, tooling, applied expertise'
+      why_it_matters: Vendor section; promotional, so likely low priority for an independent platform
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items: []
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics: []

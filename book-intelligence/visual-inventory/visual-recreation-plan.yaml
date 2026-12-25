@@ -1,0 +1,381 @@
+priority_basis: A = core mechanisms (ch2, ch5); C = code, screenshots, analogies
+plan:
+- id: fig-02-005
+  priority: A
+  brief: Sentence with coloured token chips (use a real tokenizer). Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-02-006
+  priority: A
+  brief: Vector of logits to softmax to probability bars to sample. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-02-007
+  priority: A
+  brief: Single block with residual paths; verify ordering against the book and the 2017 paper. Original
+    artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-008
+  priority: A
+  brief: Typeset equation with hoverable terms. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-009
+  priority: A
+  brief: Router on every GPU, experts partitioned. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-012
+  priority: A
+  brief: 'Fraction: operations / bytes. Original artwork; dark, minimal editorial style.'
+  blocked_on: compare with PDF original
+- id: fig-02-013
+  priority: A
+  brief: Interactive roofline, log-log, H100 preset. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-014
+  priority: A
+  brief: 'Original pseudocode: scores, softmax, output. Original artwork; dark, minimal editorial style.'
+  blocked_on: compare with PDF original
+- id: fig-02-015
+  priority: A
+  brief: Three-row table computed live from N and d. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-016
+  priority: A
+  brief: Summation derived from the table. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-017
+  priority: A
+  brief: Summation derived from the table. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-018
+  priority: A
+  brief: Ratio with result compared to ops:byte. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-001
+  priority: A
+  brief: Toggleable bit fields FP32 to FP4. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-002
+  priority: A
+  brief: Risk ladder. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-003
+  priority: A
+  brief: Step-through with accept/reject. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-004
+  priority: A
+  brief: Model trunk with fan of heads. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-005
+  priority: A
+  brief: Target layers tapping into small model. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-006
+  priority: A
+  brief: Live dictionary built from a code snippet. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-007
+  priority: A
+  brief: Token rows with matched chips lit. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-008
+  priority: A
+  brief: Same widget, zero hit. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-009
+  priority: A
+  brief: Our own snippet plus memory bar; verify option name. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-05-010
+  priority: A
+  brief: Requests animating to matching replica. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-011
+  priority: A
+  brief: Stacked VRAM bar against 1/2/4/8 GPU marks. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-012
+  priority: A
+  brief: Layer sliced across GPUs. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-013
+  priority: A
+  brief: Expert tiles striped across GPUs. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-014
+  priority: A
+  brief: Expert tiles grouped per GPU. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-015
+  priority: A
+  brief: Two-stage layer view. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-016
+  priority: A
+  brief: Node pair with TP inside, PP or EP across. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-05-017
+  priority: A
+  brief: Swimlane with conditional-routing branch. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-pre-001
+  priority: B
+  brief: Growth line with 2M+ and 25x-in-five-years callouts; needs real data, do not estimate points.
+    Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-pre-002
+  priority: B
+  brief: Two rising curves against horizontal capability lines; label as conceptual, no invented scale.
+    Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-00-001
+  priority: B
+  brief: 'Stacked layers: runtime (engine, kernels, techniques) under infrastructure (scaling, multi-cloud);
+    tooling as a side rail (our addition). Original artwork; dark, minimal editorial style.'
+  blocked_on: compare with PDF original
+- id: fig-00-002
+  priority: B
+  brief: Token strip showing draft, verify, accept. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-00-003
+  priority: B
+  brief: Several cloud boxes feeding one global pool with router. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-01-002
+  priority: B
+  brief: Identical network outlines with recoloured weights. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-01-003
+  priority: B
+  brief: Large to small model with a distribution bar chart passed between them. Original artwork; dark,
+    minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-01-004
+  priority: B
+  brief: Timeline with TTFT span and evenly ticked token stream. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-01-005
+  priority: B
+  brief: Right-skewed histogram with P50, mean, P90, P99 markers. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-02-001
+  priority: B
+  brief: Node-and-edge network with a highlighted hidden state vector. Original artwork; dark, minimal
+    editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-002
+  priority: B
+  brief: Animated matrix-vector multiply with shapes labelled. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-02-003
+  priority: B
+  brief: W2(W1x) morphing into (W2W1)x. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-004
+  priority: B
+  brief: Small multiples of ReLU, SiLU/Swish, SwiGLU note. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-010
+  priority: B
+  brief: Step slider from noise to image (own assets). Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-02-011
+  priority: B
+  brief: Left-to-right pipeline with latent vs pixel space shading. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-03-001a
+  priority: B
+  brief: Animated MMA on small matrices. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-03-002
+  priority: B
+  brief: GPU die map with zoomable SM. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-03-001b
+  priority: B
+  brief: Timeline Volta-to-Feynman style; verify every name and year externally, only post-2017 names
+    in text are confirmed. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-03-003
+  priority: B
+  brief: Two pipes of different width (900 GB/s vs PCIe). Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-03-004
+  priority: B
+  brief: Two 8-GPU nodes with line thickness by bandwidth. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-03-005
+  priority: B
+  brief: Drag-to-allocate slice grid. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-04-002
+  priority: B
+  brief: Before/after bouncing-data animation. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-001
+  priority: B
+  brief: Encoder to tokens to LLM. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-002
+  priority: B
+  brief: 2D vector-space toy. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-003
+  priority: B
+  brief: Pipeline with queue. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-004
+  priority: B
+  brief: Waveform to spectrogram to tokens. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-005
+  priority: B
+  brief: Chunk fan-out across GPUs with RTF readout. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-006
+  priority: B
+  brief: LLM to audio tokens to decoder to waveform. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-007
+  priority: B
+  brief: Latency-budget waterfall. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-008
+  priority: B
+  brief: Inputs merging into denoiser. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-010
+  priority: B
+  brief: Input chips into video pipeline. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-011
+  priority: B
+  brief: GPU ring passing partial results. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-001
+  priority: B
+  brief: Expandable layer stack. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-003
+  priority: B
+  brief: Demand curve against flat capacity with shaded areas. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-07-004
+  priority: B
+  brief: Same chart with replica steps. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-005
+  priority: B
+  brief: Cluster diagram. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-006
+  priority: B
+  brief: Request Gantt. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-007
+  priority: B
+  brief: Request Gantt with deadline. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-008
+  priority: B
+  brief: Request Gantt with per-token cells. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-009
+  priority: B
+  brief: Adjustable-duration waterfall. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-010
+  priority: B
+  brief: Pipeline with per-stage replica stacks. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-011
+  priority: B
+  brief: World map with control links. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-012
+  priority: B
+  brief: Recreate only from the cited Llama 3 paper data, with attribution. Original artwork; dark, minimal
+    editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-013
+  priority: B
+  brief: Traffic split slider over time. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-014
+  priority: B
+  brief: Cost formula (figure unreadable; rebuild from p.201 prose). Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-07-015
+  priority: B
+  brief: Figure unreadable; verify terms in the PDF before drawing. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-07-016
+  priority: B
+  brief: Latency waterfall. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-017
+  priority: B
+  brief: Sequence diagram. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-018
+  priority: B
+  brief: Sequence diagram. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-019
+  priority: B
+  brief: Sequence diagram with schema check. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-pre-003
+  priority: C
+  brief: 'Flow: base open model to fine-tune to product, with three control dials. Original artwork; dark,
+    minimal editorial style.'
+  blocked_on: compare with PDF original
+- id: fig-01-001
+  priority: C
+  brief: Three workload profile cards (chat, batch, code completion) replacing the athlete analogy. Original
+    artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-04-001
+  priority: C
+  brief: Write our own minimal kernel with thread highlighting. Original artwork; dark, minimal editorial
+    style.
+  blocked_on: compare with PDF original
+- id: fig-04-003
+  priority: C
+  brief: Our own small module. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-04-004
+  priority: C
+  brief: Annotated command from current vLLM docs. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-04-005
+  priority: C
+  brief: Annotated command from current SGLang docs. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-04-006
+  priority: C
+  brief: Annotated command and config from current docs. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-04-007
+  priority: C
+  brief: Capture our own profiler trace. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-06-009
+  priority: C
+  brief: Step strip from our own generated images. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original
+- id: fig-07-002
+  priority: C
+  brief: Our own requirements file. Original artwork; dark, minimal editorial style.
+  blocked_on: compare with PDF original

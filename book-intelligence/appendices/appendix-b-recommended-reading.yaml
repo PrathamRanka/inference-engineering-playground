@@ -1,0 +1,731 @@
+appendix: B
+source_pages:
+  start: 231
+  end: 256
+next_books:
+- title: 'AI Engineering: Building Applications with Foundation Models'
+  author: Chip Huyen
+  publisher: O'Reilly
+  year: 2025
+- title: Build a Large Language Model (From Scratch)
+  author: Sebastian Raschka
+  publisher: Manning
+  year: 2024
+- title: AI Systems Performance Engineering
+  author: Chris Fregly
+  publisher: O'Reilly
+  year: 2025
+blog: https://www.baseten.com/blog
+resources:
+- category: Architecture
+  title: Attention is All You Need
+  citation: “Attention is All You Need,” by Ashish Vaswani et al. (Neural Information Processing Systems,
+    2017)
+  url: https://arxiv.org/abs/1706.03762
+  page: 234
+  url_verified: false
+- category: Architecture
+  title: 'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding'
+  citation: '“BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,” by Jacob
+    Devlin et al. (North American Chapter of the Association for Computational Linguistics, 2019)'
+  url: https://arxiv.org/abs/1810.04805
+  page: 234
+  url_verified: false
+- category: Architecture
+  title: 'BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language
+    Models'
+  citation: '“BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language
+    Models,” by Junnan Li et al. (International Conference on Machine Learning, 2023)'
+  url: https://arxiv.org/abs/2301.12597
+  page: 234
+  url_verified: false
+- category: Architecture
+  title: Deep Learning
+  citation: Deep Learning, by Ian Goodfellow, Yoshua Bengio, and Aaron Courville (The MIT Press, 2016)
+  url: https://www.deeplearningbook.org/
+  page: 234
+  url_verified: false
+- category: Architecture
+  title: Deep Learning with Python (2nd Edition)
+  citation: Deep Learning with Python (2nd Edition), by François Chollet (Manning, 2021)
+  url: https://www.manning.com/books/deep-learning-with-python-second-edition
+  page: 234
+  url_verified: false
+- category: Architecture
+  title: Denoising Diffusion Probabilistic Models
+  citation: “Denoising Diffusion Probabilistic Models,” by Jonathan Ho et al. (ArXiv abs/2006.11239, 2020)
+  url: https://arxiv.org/abs/2006.11239
+  page: 234
+  url_verified: false
+- category: Architecture
+  title: 'DiT: Scalable Diffusion Models with Transformers'
+  citation: '“DiT: Scalable Diffusion Models with Transformers,” by William Peebles and Saining Xie (International
+    Conference on Computer Vision (ICCV), 2022)'
+  url: https://arxiv.org/abs/2212.09748
+  page: 235
+  url_verified: false
+- category: Architecture
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO Awareness'
+  citation: '“FlashAttention: Fast and Memory-Efficient Exact Attention with IO Awareness,” by Tri Dao
+    et al. (ArXiv abs/2205.14135, 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  page: 235
+  url_verified: false
+- category: Architecture
+  title: 'FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning'
+  citation: '“FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning,” by Tri
+    Dao (ArXiv abs/2307.08691, 2023)'
+  url: https://arxiv.org/abs/2307.08691
+  page: 235
+  url_verified: false
+- category: Architecture
+  title: 'FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision'
+  citation: '“FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision,” by Jay
+    Shah et al. (ArXiv abs/2407.08608, 2024)'
+  url: https://arxiv.org/abs/2407.08608
+  page: 235
+  url_verified: false
+- category: Architecture
+  title: Flash-Attention-4
+  citation: Flash-Attention-4, by Tri Dao (Dao AI Research Lab, 2025)
+  url: https://github.com/Dao-AILab/flash-attention
+  page: 235
+  url_verified: false
+- category: Architecture
+  title: 'Imagen Video: High Definition Video Generation with Diffusion Models'
+  citation: '“Imagen Video: High Definition Video Generation with Diffusion Models,” by Jonathan Ho et
+    al. (ArXiv abs/2210.02303, 2022)'
+  url: https://arxiv.org/abs/2210.02303
+  page: 235
+  url_verified: false
+- category: Architecture
+  title: Language Models Are Few-Shot Learners
+  citation: “Language Models Are Few-Shot Learners,” by Tom Brown et al. (ArXiv abs/2005.14165)
+  url: https://arxiv.org/abs/2005.14165
+  page: 236
+  url_verified: false
+- category: Architecture
+  title: Learning Transferable Visual Models from Natural Language Supervision
+  citation: “Learning Transferable Visual Models from Natural Language Supervision,” by Alec Radford et
+    al. (International Conference on Machine Learning, 2021)
+  url: https://arxiv.org/abs/2103.00020
+  page: 236
+  url_verified: false
+- category: Architecture
+  title: 'Longformer: The Long-Document Transformer'
+  citation: '“Longformer: The Long-Document Transformer,” by Iz Beltagy et al. (ArXiv abs/2004.05150,
+    2020)'
+  url: https://arxiv.org/abs/2004.05150
+  page: 236
+  url_verified: false
+- category: Architecture
+  title: 'Mamba: Linear-Time Sequence Modeling with Selective State Spaces'
+  citation: '“Mamba: Linear-Time Sequence Modeling with Selective State Spaces,” by Albert Gu and Tri
+    Dao (ArXiv abs/2312.00752, 2023)'
+  url: https://arxiv.org/abs/2312.00752
+  page: 236
+  url_verified: false
+- category: Architecture
+  title: Matryoshka Representation Learning
+  citation: “Matryoshka Representation Learning,” by Aditya Kusupati et al. (Neural Information Processing
+    Systems, 2022)
+  url: https://arxiv.org/abs/2205.13147
+  page: 236
+  url_verified: false
+- category: Architecture
+  title: 'Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer'
+  citation: '“Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer,” by Noam
+    Shazeer et al. (ArXiv abs/1701.06538, 2017)'
+  url: https://arxiv.org/abs/1701.06538
+  page: 236
+  url_verified: false
+- category: Architecture
+  title: 'Reformer: The Efficient Transformer'
+  citation: '“Reformer: The Efficient Transformer,” by Nikita Kitaev et al. (ArXiv abs/2001.04451, 2020)'
+  url: https://arxiv.org/abs/2001.04451
+  page: 237
+  url_verified: false
+- category: Architecture
+  title: Robust Speech Recognition via Large-Scale Weak Supervision
+  citation: “Robust Speech Recognition via Large-Scale Weak Supervision,” by Alec Radford et al. (International
+    Conference on Machine Learning, 2022)
+  url: https://arxiv.org/abs/2212.04356
+  page: 237
+  url_verified: false
+- category: Architecture
+  title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding'
+  citation: '“RoFormer: Enhanced Transformer with Rotary Position Embedding,” by Jianlin Su et al. (ArXiv
+    abs/2104.09864, 2021)'
+  url: https://arxiv.org/abs/2104.09864
+  page: 237
+  url_verified: false
+- category: Architecture
+  title: "SDXL: Improving Latent Diffusion Models for High\x02Resolution Image Synthesis"
+  citation: "“SDXL: Improving Latent Diffusion Models for High\x02Resolution Image Synthesis,” by Dustin\
+    \ Podell et al. (ArXiv abs/2307.01952, 2023)"
+  url: https://arxiv.org/abs/2307.01952
+  page: 237
+  url_verified: false
+- category: Architecture
+  title: Segment Anything
+  citation: “Segment Anything,” by Alexander Kirillov et al. (2023 IEEE/CVF International Conference on
+    Computer Vision (ICCV), 2023)
+  url: https://arxiv.org/abs/2304.02643
+  page: 237
+  url_verified: false
+- category: Architecture
+  title: 'Sentence-BERT: Sentence Embeddings Using Siamese BERT-Networks'
+  citation: '“Sentence-BERT: Sentence Embeddings Using Siamese BERT-Networks,” by Nils Reimers and Iryna
+    Gurevych (ArXiv abs/1908.10084, 2019)'
+  url: https://arxiv.org/abs/1908.10084
+  page: 237
+  url_verified: false
+- category: Architecture
+  title: The Llama 3 Herd of Models
+  citation: “The Llama 3 Herd of Models,” by Aaron Grattafiori et al. (ArXiv 2407.21783, 2024)
+  url: https://arxiv.org/abs/2407.21783
+  page: 238
+  url_verified: false
+- category: Architecture
+  title: Video Diffusion Models
+  citation: “Video Diffusion Models,” by Jonathan Ho et al. (ArXiv abs/2204.03458, 2022)
+  url: https://arxiv.org/abs/2204.03458
+  page: 238
+  url_verified: false
+- category: Architecture
+  title: Visual Instruction Tuning
+  citation: “Visual Instruction Tuning,” by Haotian Liu et al. (ArXiv abs/2304.08485, 2023)
+  url: https://arxiv.org/abs/2304.08485
+  page: 238
+  url_verified: false
+- category: Developer Tools
+  title: BitsAndBytes
+  citation: BitsAndBytes by bitsandbytes-foundation
+  url: https://github.com/TimDettmers/bitsandbytes
+  page: 239
+  url_verified: false
+- category: Developer Tools
+  title: ComfyUI
+  citation: ComfyUI by comfyanonymous
+  url: https://github.com/comfyanonymous/ComfyUI
+  page: 239
+  url_verified: false
+- category: Developer Tools
+  title: 'CUDA by Example: An Introduction to General Purpose GPU Programming'
+  citation: '“CUDA by Example: An Introduction to General Purpose GPU Programming,” by Jason Sanders and
+    Edward Kandrot (NVIDIA developer, 2025)'
+  url: https://developer.nvidia.com/cuda-example
+  page: 239
+  url_verified: false
+- category: Developer Tools
+  title: CUDA C++ Programming Guide Release 13.0
+  citation: “CUDA C++ Programming Guide Release 13.0,” by NVIDIA (2025)
+  url: "https://docs.nvidia.com/cuda/cuda-c-programming\x02guide/"
+  page: 239
+  url_verified: false
+- category: Developer Tools
+  title: CUDA cuBLAS Release 13.0
+  citation: “CUDA cuBLAS Release 13.0,” by NVIDIA (2025)
+  url: https://docs.nvidia.com/cuda/cublas/
+  page: 239
+  url_verified: false
+- category: Developer Tools
+  title: CUTLASS
+  citation: CUTLASS by NVIDIA
+  url: https://github.com/NVIDIA/cutlass
+  page: 239
+  url_verified: false
+- category: Developer Tools
+  title: DeepGEMM
+  citation: DeepGEMM by DeepSeek-ai
+  url: https://github.com/deepseek-ai/DeepGEMM
+  page: 240
+  url_verified: false
+- category: Developer Tools
+  title: Hugging Face Diffusers
+  citation: Hugging Face Diffusers by Hugging Face
+  url: https://huggingface.co/docs/diffusers/index
+  page: 240
+  url_verified: false
+- category: Developer Tools
+  title: LMCache
+  citation: LMCache by LMCache Project
+  url: https://github.com/LMCache/LMCache
+  page: 240
+  url_verified: false
+- category: Developer Tools
+  title: NVIDIA Dynamo Documentation
+  citation: “NVIDIA Dynamo Documentation,” by NVIDIA (2025)
+  url: https://docs.nvidia.com/dynamo/latest/index.html
+  page: 240
+  url_verified: false
+- category: Developer Tools
+  title: NVIDIA Nsight Systems
+  citation: NVIDIA Nsight Systems by NVIDIA
+  url: https://developer.nvidia.com/nsight-systems
+  page: 240
+  url_verified: false
+- category: Developer Tools
+  title: NVIDIA Triton Inference Server
+  citation: NVIDIA Triton Inference Server by NVIDIA
+  url: https://github.com/triton-inference-server/server
+  page: 240
+  url_verified: false
+- category: Developer Tools
+  title: ONNX Runtime
+  citation: ONNX Runtime by Microsoft
+  url: https://onnxruntime.ai/
+  page: 241
+  url_verified: false
+- category: Developer Tools
+  title: PyTorch Performance Tuning Guide
+  citation: “PyTorch Performance Tuning Guide,” by Szymon Migacz (PyTorch Foundation, 2020)
+  url: https://pytorch.org/tutorials/recipes/recipes/tuning_guide.html
+  page: 241
+  url_verified: false
+- category: Developer Tools
+  title: PyTorch Profiler
+  citation: “PyTorch Profiler,” by Shivam Raikundalia (PyTorch Foundation, 2021)
+  url: https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
+  page: 241
+  url_verified: false
+- category: Developer Tools
+  title: SGLang Project
+  citation: SGLang Project by LMSYS Org
+  url: "https://github.com/sgl\x02project/sglang"
+  page: 241
+  url_verified: false
+- category: Developer Tools
+  title: TensorRT Documentation
+  citation: “TensorRT Documentation,” by NVIDIA (2025)
+  url: https://docs.nvidia.com/deeplearning/tensorrt/
+  page: 241
+  url_verified: false
+- category: Developer Tools
+  title: TensorRT-LLM
+  citation: TensorRT-LLM by NVIDIA
+  url: https://github.com/NVIDIA/TensorRT-LLM
+  page: 241
+  url_verified: false
+- category: Developer Tools
+  title: Transformers
+  citation: Transformers by Hugging Face
+  url: https://huggingface.co/docs/transformers/index
+  page: 242
+  url_verified: false
+- category: Developer Tools
+  title: vLLM Project
+  citation: vLLM Project by The Linux Foundation
+  url: https://github.com/vllm-project/vllm
+  page: 242
+  url_verified: false
+- category: Frontier Open Models
+  title: DeepSeek
+  citation: DeepSeek, by DeepSeek AI
+  url: https://huggingface.co/deepseek-ai
+  page: 243
+  url_verified: false
+- category: Frontier Open Models
+  title: FLUX
+  citation: FLUX, by Black Forest Labs
+  url: "https://huggingface.co/black\x02forest-labs"
+  page: 243
+  url_verified: false
+- category: Frontier Open Models
+  title: Gemma
+  citation: Gemma, by Google
+  url: https://huggingface.co/google
+  page: 243
+  url_verified: false
+- category: Frontier Open Models
+  title: GLM
+  citation: GLM, by Z.ai
+  url: https://huggingface.co/zai-org
+  page: 243
+  url_verified: false
+- category: Frontier Open Models
+  title: GPT OSS
+  citation: GPT OSS, by OpenAI
+  url: https://huggingface.co/openai
+  page: 243
+  url_verified: false
+- category: Frontier Open Models
+  title: Kimi
+  citation: Kimi, by Moonshot AI
+  url: https://huggingface.co/moonshotai
+  page: 243
+  url_verified: false
+- category: Frontier Open Models
+  title: Llama
+  citation: Llama, by Meta Llama
+  url: https://huggingface.co/meta-llama
+  page: 244
+  url_verified: false
+- category: Frontier Open Models
+  title: MiniMax
+  citation: MiniMax, by MiniMax AI
+  url: https://huggingface.co/MiniMaxAI
+  page: 244
+  url_verified: false
+- category: Frontier Open Models
+  title: Mistral
+  citation: Mistral, by Mistral AI
+  url: https://huggingface.co/mistralai
+  page: 244
+  url_verified: false
+- category: Frontier Open Models
+  title: Nemotron
+  citation: Nemotron, by NVIDIA
+  url: https://huggingface.co/nvidia
+  page: 244
+  url_verified: false
+- category: Frontier Open Models
+  title: Orpheus
+  citation: Orpheus, by Canopy Labs
+  url: https://huggingface.co/canopylabs
+  page: 244
+  url_verified: false
+- category: Frontier Open Models
+  title: Qwen
+  citation: Qwen, by Alibaba Qwen
+  url: https://huggingface.co/Qwen
+  page: 244
+  url_verified: false
+- category: Frontier Open Models
+  title: Wan
+  citation: Wan, by Wan-AI
+  url: https://huggingface.co/Wan-AI
+  page: 245
+  url_verified: false
+- category: Frontier Open Models
+  title: Whisper
+  citation: Whisper, by OpenAI
+  url: https://huggingface.co/openai
+  page: 245
+  url_verified: false
+- category: GPU Infrastructure
+  title: Designing Data-Intensive Applications
+  citation: Designing Data-Intensive Applications, by Martin Kleppmann (O’Reilly Media, 2017)
+  url: https://dataintensive.net/
+  page: 246
+  url_verified: false
+- category: GPU Infrastructure
+  title: Grace Hopper / Grace Blackwell Systems
+  citation: Grace Hopper / Grace Blackwell Systems by NVIDIA
+  url: https://www.nvidia.com/en-us/data-center/grace-cpu/
+  page: 246
+  url_verified: false
+- category: GPU Infrastructure
+  title: GPU Glossary
+  citation: GPU Glossary, by Frye et al. (Modal, 2025)
+  url: https://modal.com/gpu-glossary
+  page: 246
+  url_verified: false
+- category: GPU Infrastructure
+  title: InfiniBand
+  citation: InfiniBand, by NVIDIA
+  url: https://www.nvidia.com/en-us/networking/products/infiniband/
+  page: 246
+  url_verified: false
+- category: GPU Infrastructure
+  title: Kubernetes Documentation
+  citation: Kubernetes Documentation, by The Kubernetes Authors (The Linux Foundation, 2025)
+  url: https://kubernetes.io/docs/home/
+  page: 246
+  url_verified: false
+- category: GPU Infrastructure
+  title: 'NVIDIA Blackwell Architecture Technical Brief: Built for the Age of AI Reasoning'
+  citation: 'NVIDIA Blackwell Architecture Technical Brief: Built for the Age of AI Reasoning, (NVIDIA,
+    2025)'
+  url: https://resources.nvidia.com/en-us-blackwell-architecture?ncid=no-ncid
+  page: 247
+  url_verified: false
+- category: GPU Infrastructure
+  title: 'NVIDIA H100 Tensor Core GPU Architecture: Exceptional Performance, Scalability and Security
+    for the Data Center'
+  citation: 'NVIDIA H100 Tensor Core GPU Architecture: Exceptional Performance, Scalability and Security
+    for the Data Center, (NVIDIA, 2023)'
+  url: "https://resources.nvidia.com/en-us\x02hopper-architecture/nvidia-h100-tensor-c"
+  page: 247
+  url_verified: false
+- category: GPU Infrastructure
+  title: 'NVIDIA Tesla: A Unified Graphics and Computing Architecture'
+  citation: '“NVIDIA Tesla: A Unified Graphics and Computing Architecture," by E. Lindholm et al. (IEEE
+    Micro, March– April 2008)'
+  url: https://ieeexplore.ieee.org/document/4523358
+  page: 247
+  url_verified: false
+- category: GPU Infrastructure
+  title: NVLink / NVSwitch
+  citation: NVLink / NVSwitch, by NVIDIA
+  url: https://www.nvidia.com/en-us/data-center/nvlink/
+  page: 247
+  url_verified: false
+- category: GPU Infrastructure
+  title: 'Programming Massively Parallel Processors: A Hands-on Approach'
+  citation: 'Programming Massively Parallel Processors: A Hands-on Approach, by Wen-mei Hwu, David Kirk,
+    Izzat El Hajj (Morgan Kaufmann, 2022)'
+  url: "https://www.goodreads.com/work/editions/10244675-programming-massively-parallel\x02processors-a-hands-on-approach"
+  page: 247
+  url_verified: false
+- category: GPU Infrastructure
+  title: SemiAnalysis
+  citation: SemiAnalysis, by Dylan Patel (SemiAnalysis, 2025)
+  url: https://semianalysis.com/
+  page: 247
+  url_verified: false
+- category: GPU Infrastructure
+  title: 'Site Reliability Engineering: How Google Runs Production Services'
+  citation: 'Site Reliability Engineering: How Google Runs Production Services, edited by Betsy Beyer
+    et al. (O’Reilly Media, 2017)'
+  url: https://sre.google/books/
+  page: 248
+  url_verified: false
+- category: Inference Optimization Research
+  title: Adversarial Diffusion Distillation
+  citation: “Adversarial Diffusion Distillation,” by Axel Sauer et al. (European Conference on Computer
+    Vision, 2023)
+  url: https://arxiv.org/abs/2311.17042
+  page: 249
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation'
+  citation: '“Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation,”
+    by Ofir Press, Noah Smith, and Mike Lewis (ArXiv abs/2108.12409, 2021)'
+  url: https://arxiv.org/abs/2108.12409
+  page: 249
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration'
+  citation: '“AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration,” by Song
+    Han (MIT, 2024)'
+  url: https://github.com/mit-han-lab/llm-awq
+  page: 249
+  url_verified: false
+- category: Inference Optimization Research
+  title: Cache-DIT
+  citation: Cache-DIT by Vipshop
+  url: "https://github.com/vipshop/cache\x02dit"
+  page: 249
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion'
+  citation: '“CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion,” by
+    Jiayi Yao et al. (Proceedings of the Twentieth European Conference on Computer Systems, 2024)'
+  url: https://arxiv.org/abs/2405.16444
+  page: 249
+  url_verified: false
+- category: Inference Optimization Research
+  title: Adding Conditional Control to Text-to-Image Diffusion Models
+  citation: “Adding Conditional Control to Text-to-Image Diffusion Models,” by Lymin Zhang et al. (International
+    Conference on Computer Vision, 2023)
+  url: https://arxiv.org/abs/2302.05543
+  page: 250
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'Beyond the Buzz: A Pragmatic Take on Inference Disaggregation'
+  citation: '“Beyond the Buzz: A Pragmatic Take on Inference Disaggregation,” by Tiyasa Mitra et al. (ArXiv
+    abs/2506.05508, 2025)'
+  url: https://arxiv.org/abs/2506.05508
+  page: 250
+  url_verified: false
+- category: Inference Optimization Research
+  title: Break the Sequential Dependency of LLM Inference Using Lookahead Decoding
+  citation: “Break the Sequential Dependency of LLM Inference Using Lookahead Decoding,” by Yichao Fu
+    et al. (ArXiv abs/2402.02057, 2024)
+  url: https://arxiv.org/abs/2402.02057
+  page: 250
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty'
+  citation: '“EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty,” by Yuhui Li et al.
+    (ArXiv abs/2401.15077, 2024)'
+  url: https://arxiv.org/abs/2401.15077
+  page: 250
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees'
+  citation: '“EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees,” by Yuhui Li et al.
+    (Conference on Empirical Methods in Natural Language Processing, 2024)'
+  url: https://arxiv.org/abs/2406.16858
+  page: 250
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test'
+  citation: '“EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test,”
+    by Yuhui Li et al. (ArXiv abs/2503.01840, 2025)'
+  url: https://arxiv.org/abs/2503.01840
+  page: 250
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving'
+  citation: '“FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving,” by Ye
+    et al. (ArXiv abs/2501.01005, 2025)'
+  url: https://arxiv.org/abs/2501.01005
+  page: 251
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers'
+  citation: '“GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers,” by Elias
+    Frantar (ArXiv abs/2210.17323, 2022)'
+  url: https://arxiv.org/abs/2210.17323
+  page: 251
+  url_verified: false
+- category: Inference Optimization Research
+  title: High-Resolution Image Synthesis with Latent Diffusion Models
+  citation: “High-Resolution Image Synthesis with Latent Diffusion Models,” by Robin Rombach et al. (Conference
+    on Computer Vision and Pattern Recognition (CVPR), 2021)
+  url: https://arxiv.org/abs/2112.10752
+  page: 251
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'Latent Consistency Models: Synthesizing High-Resolution Images with Few-Step Inference'
+  citation: '“Latent Consistency Models: Synthesizing High-Resolution Images with Few-Step Inference,”
+    by Simian Luo (ArXiv abs/2310.04378, 2023)'
+  url: https://arxiv.org/abs/2310.04378
+  page: 251
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale'
+  citation: '“LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale,” by Tim Dettmers et al.
+    (ArXiv abs/2208.07339, 2022)'
+  url: https://arxiv.org/abs/2208.07339
+  page: 251
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads'
+  citation: '“Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads,” by Tianle
+    Cai et al. (ArXiv abs/2401.10774, 2024)'
+  url: https://arxiv.org/abs/2401.10774
+  page: 251
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism'
+  citation: '“Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism,”
+    by Mohammad Shoeybi et al. (ArXiv abs/1909.08053, 2019)'
+  url: https://arxiv.org/abs/1909.08053
+  page: 252
+  url_verified: false
+- category: Inference Optimization Research
+  title: Efficient Memory Management for Large Language Model Serving with PagedAttention
+  citation: “Efficient Memory Management for Large Language Model Serving with PagedAttention,” by Woosuk
+    Kwon et al. (Proceedings of the 29th Symposium on Operating Systems Principles, 2023)
+  url: https://arxiv.org/abs/2309.06180
+  page: 252
+  url_verified: false
+- category: Inference Optimization Research
+  title: Fast Inference from Transformers via Speculative Decoding
+  citation: “Fast Inference from Transformers via Speculative Decoding,” by Yaniv Leviathan et al. (International
+    Conference on Machine Learning, 2022)
+  url: https://arxiv.org/abs/2211.17192
+  page: 252
+  url_verified: false
+- category: Inference Optimization Research
+  title: "Ring Attention with Blockwise Transformers for Near\x02Infinite Context"
+  citation: "“Ring Attention with Blockwise Transformers for Near\x02Infinite Context,” by Hao Lin et\
+    \ al. (ArXiv abs/2310.01889, 2023)"
+  url: https://arxiv.org/abs/2310.01889
+  page: 252
+  url_verified: false
+- category: Inference Optimization Research
+  title: "SageAttention: Accurate 8-Bit Attention for Plug-and\x02play Inference Acceleration"
+  citation: "“SageAttention: Accurate 8-Bit Attention for Plug-and\x02play Inference Acceleration,” by\
+    \ Jintao Zhang et al. (ArXiv abs/2410.02367, 2024)"
+  url: https://arxiv.org/abs/2410.02367
+  page: 252
+  url_verified: false
+- category: Inference Optimization Research
+  title: Sequence/Context Parallelism
+  citation: Sequence/Context Parallelism, by Megatron-LM for NVIDIA
+  url: https://github.com/NVIDIA/Megatron-LM
+  page: 252
+  url_verified: false
+- category: Inference Optimization Research
+  title: SmoothQuant
+  citation: SmoothQuant by Song Han (MIT)
+  url: "https://github.com/mit\x02han-lab/smoothquant"
+  page: 253
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot'
+  citation: '“SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot,” by Elias Frantar
+    and Dan Alistarh, (ArXiv abs/2301.00774, 2023)'
+  url: https://arxiv.org/abs/2301.00774
+  page: 253
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'SpecVLM: Fast Speculative Decoding in Vision-Language Models'
+  citation: '“SpecVLM: Fast Speculative Decoding in Vision-Language Models,” Haiduo Huang et al. (ArXiv
+    abs/2509.11815, 2025)'
+  url: https://arxiv.org/abs/2509.11815
+  page: 253
+  url_verified: false
+- category: Inference Optimization Research
+  title: 'TeaCache: Efficient KV Cache Compression via Tensor Decomposition'
+  citation: '“TeaCache: Efficient KV Cache Compression via Tensor Decomposition,” by Feng Lu et al. (Alibaba
+    TongYi Vision Intelligence Lab, ArXiv abs/2411.19108, 2025)'
+  url: https://github.com/ali-vilab/TeaCache
+  page: 253
+  url_verified: false
+- category: Intelligence Evaluation
+  title: ARC AGI Prize
+  citation: ARC AGI Prize by Greg Kamradt (2025)
+  url: https://arcprize.org/
+  page: 254
+  url_verified: false
+- category: Intelligence Evaluation
+  title: 'Evals for AI Engineers: Systematically Measuring and Improving AI Applications'
+  citation: 'Evals for AI Engineers: Systematically Measuring and Improving AI Applications, by Shreya
+    Shankar and Hamel Husain (O’Reilly Media, forthcoming 2026)'
+  url: https://www.oreilly.com/library/view/evals-for-ai/9798341660717/
+  page: 254
+  url_verified: false
+- category: Intelligence Evaluation
+  title: 'Grade School Math: Training Verifiers to Solve Math Word Problems'
+  citation: 'Grade School Math: Training Verifiers to Solve Math Word Problems, by Karl Cobbe and Vineet
+    Kosaraju (ArXiv abs/2110.14168, 2021)'
+  url: "https://github.com/openai/grade\x02school-math"
+  page: 254
+  url_verified: false
+- category: Intelligence Evaluation
+  title: How to Fine-Tune Qwen3 to GPT-4o Level Performance
+  citation: “How to Fine-Tune Qwen3 to GPT-4o Level Performance,” by Greg Schoeninger (Fine-Tune Fridays,
+    Oxen AI, 2025)
+  url: "https://ghost.oxen.ai/how-to-fine-tune-qwen3-to-gpt-4o\x02level-performance/"
+  page: 254
+  url_verified: false
+- category: Intelligence Evaluation
+  title: Humanity’s Last Exam
+  citation: “Humanity’s Last Exam,” by Long Phan et al. (Center for AI Safety and Scale AI, ArXiv abs/2501.14249,
+    2025)
+  url: https://www.lastexam.ai/
+  page: 254
+  url_verified: false
+- category: Intelligence Evaluation
+  title: 'HumanEval: Evaluating Large Language Models Trained on Code'
+  citation: '“HumanEval: Evaluating Large Language Models Trained on Code,” by Michelle Pokrass, Qiming
+    Yuan, and Yichen Xu (OpenAI, 2021)'
+  url: https://github.com/openai/human-eval
+  page: 254
+  url_verified: false
+- category: Intelligence Evaluation
+  title: 'MMLU: Measuring Massive Multitask Language Understanding'
+  citation: '“MMLU: Measuring Massive Multitask Language Understanding,” by Dan Hendrycks et al. (Proceedings
+    of the International Conference on Learning Representations (ICLR), 2021)'
+  url: https://github.com/hendrycks/test
+  page: 255
+  url_verified: false
+- category: Intelligence Evaluation
+  title: 'MTEB: Massive Text Embedding Benchmark'
+  citation: '“MTEB: Massive Text Embedding Benchmark,” by Niklas Muenninghoff et al. (Conference of the
+    European Chapter of the Association for Computational Linguistics, 2022)'
+  url: https://arxiv.org/abs/2210.07316
+  page: 255
+  url_verified: false
+- category: Intelligence Evaluation
+  title: 'SWE-Bench: Can Language Models Resolve Real-World Github Issues?'
+  citation: '“SWE-Bench: Can Language Models Resolve Real-World Github Issues?” by Carlos Jimenez et al.
+    (Proceedings of the International Conference on Learning Representations (ICLR), 2024)'
+  url: https://www.swebench.com/
+  page: 255
+  url_verified: false

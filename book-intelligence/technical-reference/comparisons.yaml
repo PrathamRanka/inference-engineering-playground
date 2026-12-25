@@ -1,0 +1,259 @@
+comparisons:
+- title: Closed vs open models
+  page: 10
+  topic_id: P
+  options:
+  - position: 1
+    summary: weights unavailable
+  - position: 2
+    summary: weights public
+- title: Training vs inference
+  page: 17
+  topic_id: '0'
+  options:
+  - position: 1
+    summary: learn weights
+  - position: 2
+    summary: serve models
+- title: Shared vs dedicated inference
+  page: 26
+  topic_id: '1.1'
+  options:
+  - position: 1
+    summary: per-token, no control
+  - position: 2
+    summary: per-GPU-hour, full control
+- title: Online vs offline
+  page: 29
+  topic_id: 1.2.2
+  options:
+  - position: 1
+    summary: latency optimized
+  - position: 2
+    summary: throughput optimized
+- title: Consumer vs B2B
+  page: 30
+  topic_id: 1.2.3
+  options:
+  - position: 1
+    summary: cost and flexibility
+  - position: 2
+    summary: latency and uptime
+- title: Fine-tuning vs distillation
+  page: 33
+  topic_id: 1.3.3
+  options:
+  - position: 1
+    summary: domain quality from labelled data
+  - position: 2
+    summary: emulate teacher distributions
+- title: TTFT vs TPS
+  page: 35
+  topic_id: '1.4'
+  options:
+  - position: 1
+    summary: prefill
+  - position: 2
+    summary: decode
+- title: Prefill vs decode
+  page: 64
+  topic_id: 2.4.2
+  options:
+  - position: 1
+    summary: compute bound, parallel
+  - position: 2
+    summary: memory bound, sequential
+- title: Diffusion vs autoregressive
+  page: 58
+  topic_id: 2.3.1
+  options:
+  - position: 1
+    summary: iterative denoising, fixed output
+  - position: 2
+    summary: token generation, variable output
+- title: Kernel improvements vs new attention algorithms
+  page: 68
+  topic_id: '2.5'
+  options:
+  - position: 1
+    summary: lossless, still quadratic
+  - position: 2
+    summary: better scaling, some quality loss
+- title: Dense vs sparse FLOPS
+  page: 75
+  topic_id: 3.1.1
+  options:
+  - position: 1
+    summary: all values
+  - position: 2
+    summary: 2:4 sparsity
+- title: Hopper vs Lovelace
+  page: 80
+  topic_id: 3.2.2
+  options:
+  - position: 1
+    summary: NVLink, AI oriented
+  - position: 2
+    summary: no NVLink, graphics oriented
+- title: NVLink vs InfiniBand
+  page: 84
+  topic_id: 3.3.1
+  options:
+  - position: 1
+    summary: intra-node, fast
+  - position: 2
+    summary: inter-node, much slower
+- title: Local vs server inference
+  page: 89
+  topic_id: '3.5'
+  options:
+  - position: 1
+    summary: private, no network
+  - position: 2
+    summary: powerful, scalable
+- title: safetensors vs ONNX
+  page: 104
+  topic_id: 4.2.2
+  options:
+  - position: 1
+    summary: weights only
+  - position: 2
+    summary: weights plus graph
+- title: ONNX Runtime vs TensorRT
+  page: 104
+  topic_id: 4.2.3
+  options:
+  - position: 1
+    summary: open, many GPUs
+  - position: 2
+    summary: NVIDIA only
+- title: vLLM vs SGLang vs TensorRT-LLM
+  page: 106
+  topic_id: '4.3'
+  options:
+  - position: 1
+    summary: breadth
+  - position: 2
+    summary: MoE and flexibility
+  - position: 3
+    summary: peak performance
+- title: Benchmarking vs profiling
+  page: 114
+  topic_id: 4.5.3
+  options:
+  - position: 1
+    summary: how fast
+  - position: 2
+    summary: why
+- title: Quantization-aware vs post-training
+  page: 125
+  topic_id: 5.1.2
+  options:
+  - position: 1
+    summary: during training
+  - position: 2
+    summary: after training
+- title: Draft-target vs Medusa vs EAGLE vs N-gram
+  page: 131
+  topic_id: '5.2'
+  options:
+  - position: 1
+    summary: separate model
+  - position: 2
+    summary: extra heads
+  - position: 3
+    summary: hidden-state drafter
+  - position: 4
+    summary: dictionary lookup
+- title: PP vs TP vs EP
+  page: 143
+  topic_id: '5.4'
+  options:
+  - position: 1
+    summary: by layer
+  - position: 2
+    summary: within tensors
+  - position: 3
+    summary: by expert
+- title: TP8PP2 vs EP16
+  page: 147
+  topic_id: 5.4.3
+  options:
+  - position: 1
+    summary: lower latency
+  - position: 2
+    summary: higher throughput
+- title: Cascading voice vs speech-to-speech
+  page: 168
+  topic_id: 6.4.2
+  options:
+  - position: 1
+    summary: multi-model, mature
+  - position: 2
+    summary: single model, emerging
+- title: TP vs Context Parallelism
+  page: 176
+  topic_id: 6.6.2
+  options:
+  - position: 1
+    summary: split weights
+  - position: 2
+    summary: copy weights, split context
+- title: Static vs dynamic vs continuous batching
+  page: 186
+  topic_id: 7.2.1
+  options:
+  - position: 1
+    summary: wait for full
+  - position: 2
+    summary: full or timeout
+  - position: 3
+    summary: token-level
+- title: Utilization vs traffic scaling
+  page: 185
+  topic_id: '7.2'
+  options:
+  - position: 1
+    summary: lagging GPU signals
+  - position: 2
+    summary: proactive request counts
+- title: Router vs load balancer
+  page: 190
+  topic_id: 7.2.3
+  options:
+  - position: 1
+    summary: best destination per request
+  - position: 2
+    summary: even spread
+- title: Active-active vs active-passive
+  page: 197
+  topic_id: 7.3.3
+  options:
+  - position: 1
+    summary: all serve
+  - position: 2
+    summary: standby
+- title: Blue-green vs canary
+  page: 200
+  topic_id: 7.4.1
+  options:
+  - position: 1
+    summary: double capacity, instant cutover
+  - position: 2
+    summary: gradual ramp
+- title: Sync vs async
+  page: 205
+  topic_id: 7.5.2
+  options:
+  - position: 1
+    summary: minutes timeout
+  - position: 2
+    summary: webhook, hours
+- title: WebSocket vs gRPC
+  page: 206
+  topic_id: 7.5.3
+  options:
+  - position: 1
+    summary: unstructured
+  - position: 2
+    summary: schema, slightly slower

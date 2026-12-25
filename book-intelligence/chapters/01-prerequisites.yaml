@@ -1,0 +1,764 @@
+chapter:
+  id: '01'
+  number: 1
+  title: Prerequisites
+  source_pages:
+    start: 23
+    end: 38
+  introduction:
+    id: '1'
+    title: Prerequisites
+    source_pages:
+      start: 23
+      end: 38
+    concepts:
+    - id: c-latency-budget
+      name: Latency budget
+      category: constraint
+      definition_summary: How fast the product must respond end to end
+      original_definition_excerpt: ''
+      source_page: 26
+      related_concepts:
+      - Unit economics
+      - Usage patterns
+    - id: c-unit-economics
+      name: Unit economics
+      category: constraint
+      definition_summary: Acceptable spend per request, user or month
+      original_definition_excerpt: ''
+      source_page: 26
+      related_concepts:
+      - Latency budget
+      - Usage patterns
+    - id: c-usage-patterns
+      name: Usage patterns
+      category: constraint
+      definition_summary: Concurrency and time-of-day shape of traffic
+      original_definition_excerpt: ''
+      source_page: 26
+      related_concepts:
+      - Latency budget
+      - Unit economics
+    theory:
+      mechanisms:
+      - Define model requirements, application interface, latency budget, unit economics and usage patterns
+        before optimizing
+      - Optimization is balancing latency, throughput and quality, not maximizing one
+      why_it_matters: '''Best'' is product specific; more constraints allow better results'
+      limitations_and_assumptions:
+      - Early products may not know these answers; off-the-shelf APIs are preferable then
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples:
+    - description: Athletes are specialised for their position
+      concept: Workload specialisation
+      numerical_inputs: []
+      outcome: Analogy for tailoring inference to workload
+      source_page: 25
+    figures:
+    - fig-01-001
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Write a workload requirements sheet
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+  sections:
+  - id: '1.1'
+    title: Scale and Specialization
+    source_pages:
+      start: 26
+      end: 27
+    concepts:
+    - id: c-shared-inference
+      name: Shared inference
+      category: deployment_mode
+      definition_summary: Public API endpoint billed by consumption
+      original_definition_excerpt: ''
+      source_page: 26
+      related_concepts:
+      - Dedicated deployment
+    - id: c-dedicated-deployment
+      name: Dedicated deployment
+      category: deployment_mode
+      definition_summary: Rented or owned GPUs serving only your application, billed by GPU time
+      original_definition_excerpt: ''
+      source_page: 26
+      related_concepts:
+      - Shared inference
+    theory:
+      mechanisms:
+      - Move to dedicated when scale, specialization (custom model or strict latency/uptime) or orchestration
+        (multi-model pipelines) demands it
+      why_it_matters: Deployment mode decides who does the inference engineering
+      limitations_and_assumptions:
+      - 'Shared: linear cost, provider uptime cap, noisy neighbours, no control of latency, quality or
+        rate limits'
+      - 'Dedicated: more engineering surface and a higher minimum monthly spend'
+      performance_implications:
+      - 'Shared: no cold starts and no overhead, only consumption cost'
+    formulas: []
+    examples: []
+    figures: []
+    tables:
+    - tbl-001
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Decide between shared and dedicated inference
+      - List the three reasons to move to dedicated
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics: []
+  - id: '1.2'
+    title: About Your App
+    source_pages:
+      start: 27
+      end: 31
+    concepts:
+    - id: c-vertical-ai-native-application
+      name: Vertical AI-native application
+      category: app_type
+      definition_summary: App where AI creates a specific user experience, e.g. code editor or support
+        agent
+      original_definition_excerpt: ''
+      source_page: 28
+      related_concepts:
+      - Inference platform
+      - Foundation model API
+    - id: c-inference-platform
+      name: Inference platform
+      category: app_type
+      definition_summary: Platform that must serve any model and use case
+      original_definition_excerpt: ''
+      source_page: 28
+      related_concepts:
+      - Vertical AI-native application
+      - Foundation model API
+    - id: c-foundation-model-api
+      name: Foundation model API
+      category: app_type
+      definition_summary: Self-trained model sold via a public shared API
+      original_definition_excerpt: ''
+      source_page: 28
+      related_concepts:
+      - Vertical AI-native application
+      - Inference platform
+    theory:
+      mechanisms:
+      - Only foundation model API sellers and platform builders need maximal generality
+      - Vertical apps should add as many constraints as possible
+      why_it_matters: Every inference decision is downstream of the use case
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Classify an application and state how general its inference must be
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 1.2.1
+      title: AI-Native Applications
+      source_pages:
+        start: 28
+        end: 29
+      concepts:
+      - id: c-ai-native-application
+        name: AI-native application
+        category: app_type
+        definition_summary: Product whose core experience depends on generative models
+        original_definition_excerpt: ''
+        source_page: 28
+        related_concepts: []
+      theory:
+        mechanisms:
+        - 'Categories: agents, chat, voice, media, search, recsys, completion, moderation; each has its
+          own dominant constraint'
+        why_it_matters: Different categories need different models, modalities and latency targets
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: 'Agent: one user action triggers many inference calls'
+        concept: Call fan-out
+        numerical_inputs: []
+        outcome: Latency and cost multiply
+        source_page: 28
+      - description: Code completion in an IDE
+        concept: Latency budget
+        numerical_inputs:
+        - user typing speed
+        outcome: Full completion chunk must arrive in time
+        source_page: 29
+      - description: Content moderation
+        concept: Throughput
+        numerical_inputs: []
+        outcome: Prioritise cheap high throughput
+        source_page: 29
+      figures: []
+      tables:
+      - tbl-002
+      prerequisites:
+      - '1.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Map an app category to its dominant metric
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 1.2.2
+      title: Online versus Offline
+      source_pages:
+        start: 29
+        end: 30
+      concepts:
+      - id: c-online-inference
+        name: Online inference
+        category: workload
+        definition_summary: Real-time serving for a waiting user; optimize latency
+        original_definition_excerpt: ''
+        source_page: 29
+        related_concepts:
+        - Offline inference
+      - id: c-offline-inference
+        name: Offline inference
+        category: workload
+        definition_summary: Batch jobs; optimize throughput and cost
+        original_definition_excerpt: ''
+        source_page: 29
+        related_concepts:
+        - Online inference
+      theory:
+        mechanisms:
+        - One model may serve both; with enough volume run separate latency-optimized and throughput-optimized
+          deployments
+        why_it_matters: Latency versus throughput is a primary trade-off
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Higher throughput means fewer GPUs for the same users
+        - Lower latency makes the app faster but costs more at scale
+      formulas: []
+      examples:
+      - description: Whisper used for live dictation and batch transcription
+        concept: Split deployments
+        numerical_inputs: []
+        outcome: Two deployments are more cost effective at volume
+        source_page: 30
+      - description: Catalog transcription, document processing, corpus preparation
+        concept: Offline workloads
+        numerical_inputs: []
+        outcome: Throughput-optimized
+        source_page: 29
+      figures: []
+      tables: []
+      prerequisites: []
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Choose a serving objective for a workload
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 1.2.3
+      title: Consumer versus B2B
+      source_pages:
+        start: 30
+        end: 31
+      concepts:
+      - id: c-data-sovereignty
+        name: Data sovereignty
+        category: compliance
+        definition_summary: Whether user data may be processed in the GPU's geography
+        original_definition_excerpt: ''
+        source_page: 30
+        related_concepts:
+        - User privacy
+        - Regulatory compliance
+      - id: c-user-privacy
+        name: User privacy
+        category: compliance
+        definition_summary: Keeping inputs and outputs private and secure
+        original_definition_excerpt: ''
+        source_page: 30
+        related_concepts:
+        - Data sovereignty
+        - Regulatory compliance
+      - id: c-regulatory-compliance
+        name: Regulatory compliance
+        category: compliance
+        definition_summary: You and providers meet applicable rules
+        original_definition_excerpt: ''
+        source_page: 30
+        related_concepts:
+        - Data sovereignty
+        - User privacy
+      theory:
+        mechanisms:
+        - 'Consumer: cost-sensitive, spiky and unpredictable; prioritise marginal cost and flexibility'
+        - 'B2B: better margins, steadier use; prioritise latency and uptime, then cost and scale'
+        why_it_matters: Business model changes what to optimize
+        limitations_and_assumptions:
+        - Compliance restricts infrastructure choices
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites: []
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Contrast consumer and B2B inference priorities
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '1.3'
+    title: Model Selection
+    source_pages:
+      start: 31
+      end: 35
+    concepts:
+    - id: c-model-selection
+      name: Model selection
+      category: method
+      definition_summary: Choosing the smallest, easiest-to-run model that is smart enough
+      original_definition_excerpt: ''
+      source_page: 31
+      related_concepts: []
+    theory:
+      mechanisms:
+      - Before product-market fit use pay-per-token APIs
+      - At scale find or create the smallest adequate model
+      - Prefer popular architectures for engine support
+      why_it_matters: Treated as the most impactful performance decision, above engine or speculation
+        choice
+      limitations_and_assumptions:
+      - Sometimes only a trillion-parameter model is good enough
+      performance_implications:
+      - Fewer parameters means faster and cheaper, all else equal
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Justify a model choice from quality, size and engine support
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 1.3.1
+      title: Model Evaluation
+      source_pages:
+        start: 31
+        end: 32
+      concepts:
+      - id: c-evals
+        name: Evals
+        category: evaluation
+        definition_summary: Systematic product-specific measurement of model intelligence
+        original_definition_excerpt: ''
+        source_page: 31
+        related_concepts:
+        - Intelligence benchmark
+        - Goodhart's Law
+        - Elo rating
+      - id: c-intelligence-benchmark
+        name: Intelligence benchmark
+        category: evaluation
+        definition_summary: Standard task suite such as MMLU or SWE-bench
+        original_definition_excerpt: ''
+        source_page: 32
+        related_concepts:
+        - Evals
+        - Goodhart's Law
+        - Elo rating
+      - id: c-goodhart-s-law
+        name: Goodhart's Law
+        category: principle
+        definition_summary: A measure used as a target stops measuring well
+        original_definition_excerpt: ''
+        source_page: 32
+        related_concepts:
+        - Evals
+        - Intelligence benchmark
+        - Elo rating
+      - id: c-elo-rating
+        name: Elo rating
+        category: evaluation
+        definition_summary: Head-to-head win-rate score for comparing models
+        original_definition_excerpt: ''
+        source_page: 32
+        related_concepts:
+        - Evals
+        - Intelligence benchmark
+        - Goodhart's Law
+      theory:
+        mechanisms:
+        - Evals confirm usefulness before optimization and give a baseline to detect regressions
+        - Look at your data, focus on the hardest problems, use existing tools
+        why_it_matters: Prerequisite for inference engineering
+        limitations_and_assumptions:
+        - Public benchmarks saturate and may be gamed
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites: []
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Design a baseline eval for a product
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 1.3.2
+      title: Fine-Tuning for Domain-Specific Quality
+      source_pages:
+        start: 32
+        end: 33
+      concepts:
+      - id: c-fine-tuning
+        name: Fine-tuning
+        category: model_adaptation
+        definition_summary: Adapting a pretrained model with new data; weights change, architecture does
+          not
+        original_definition_excerpt: ''
+        source_page: 32
+        related_concepts:
+        - Foundation model
+      - id: c-foundation-model
+        name: Foundation model
+        category: model_type
+        definition_summary: Pretrained general model used as a base
+        original_definition_excerpt: ''
+        source_page: 32
+        related_concepts:
+        - Fine-tuning
+      theory:
+        mechanisms:
+        - A fine-tuned small model that passes evals makes latency and cost targets easier
+        why_it_matters: Domain-specific quality from a smaller model
+        limitations_and_assumptions:
+        - Needs a cleanly scoped domain, strong evaluation criteria and high-quality labelled data
+        - Many domains cannot shrink as far as text-to-SQL
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: Text-to-SQL
+        concept: Domain fine-tuning
+        numerical_inputs:
+        - 'general coding models: hundreds of billions of parameters'
+        - 'fine-tuned: a few billion'
+        outcome: Comparable quality on the narrow task
+        source_page: 33
+      figures:
+      - fig-01-002
+      tables: []
+      prerequisites:
+      - 1.3.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Judge whether a task suits fine-tuning
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 1.3.3
+      title: Distillation
+      source_pages:
+        start: 33
+        end: 35
+      concepts:
+      - id: c-distillation
+        name: Distillation
+        category: model_adaptation
+        definition_summary: Training a small student on a large teacher's probability distributions
+        original_definition_excerpt: ''
+        source_page: 33
+        related_concepts:
+        - Teacher model
+        - Student model
+      - id: c-teacher-model
+        name: Teacher model
+        category: model_adaptation
+        definition_summary: Large model being emulated
+        original_definition_excerpt: ''
+        source_page: 33
+        related_concepts:
+        - Distillation
+        - Student model
+      - id: c-student-model
+        name: Student model
+        category: model_adaptation
+        definition_summary: Smaller model learning to emulate
+        original_definition_excerpt: ''
+        source_page: 33
+        related_concepts:
+        - Distillation
+        - Teacher model
+      theory:
+        mechanisms:
+        - Unlike fine-tuning on synthetic input/output pairs, the student learns the teacher's full output
+          distributions
+        why_it_matters: Makes a large-only model accessible at smaller size
+        limitations_and_assumptions:
+        - Much less used than fine-tuning
+        - Copies the teacher's bad behaviour too
+        - Labs usually train small family members independently
+        - Lower benchmark scores than the teacher
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: DeepSeek-R1 distills onto Llama 3 and Qwen 2.5 architectures (Jan 2025)
+        concept: Distillation
+        numerical_inputs:
+        - teacher 671B parameters
+        outcome: Similar reasoning style, lower scores, reuses existing performance work
+        source_page: 34
+      figures:
+      - fig-01-003
+      tables: []
+      prerequisites:
+      - 1.3.2
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Contrast distillation with fine-tuning
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '1.4'
+    title: Measuring Latency and Throughput
+    source_pages:
+      start: 35
+      end: 38
+    concepts:
+    - id: c-time-to-first-token-ttft
+      name: Time to first token (TTFT)
+      category: metric
+      definition_summary: Delay until the first streamed output token; tied to prefill
+      original_definition_excerpt: ''
+      source_page: 35
+      related_concepts:
+      - Tokens per second (TPS)
+      - Perceived TPS
+      - Total TPS
+      - Inter-token latency (ITL)
+    - id: c-tokens-per-second-tps
+      name: Tokens per second (TPS)
+      category: metric
+      definition_summary: Token rate, per user (latency) or for the whole service (throughput)
+      original_definition_excerpt: ''
+      source_page: 35
+      related_concepts:
+      - Time to first token (TTFT)
+      - Perceived TPS
+      - Total TPS
+      - Inter-token latency (ITL)
+    - id: c-perceived-tps
+      name: Perceived TPS
+      category: metric
+      definition_summary: Per-user rate after the first token
+      original_definition_excerpt: ''
+      source_page: 35
+      related_concepts:
+      - Time to first token (TTFT)
+      - Tokens per second (TPS)
+      - Total TPS
+      - Inter-token latency (ITL)
+    - id: c-total-tps
+      name: Total TPS
+      category: metric
+      definition_summary: All tokens per second generated by the service
+      original_definition_excerpt: ''
+      source_page: 35
+      related_concepts:
+      - Time to first token (TTFT)
+      - Tokens per second (TPS)
+      - Perceived TPS
+      - Inter-token latency (ITL)
+    - id: c-inter-token-latency-itl
+      name: Inter-token latency (ITL)
+      category: metric
+      definition_summary: Time between successive tokens
+      original_definition_excerpt: ''
+      source_page: 35
+      related_concepts:
+      - Time to first token (TTFT)
+      - Tokens per second (TPS)
+      - Perceived TPS
+      - Total TPS
+    theory:
+      mechanisms:
+      - TTFT reflects compute-bound prefill; TPS reflects bandwidth-bound decode
+      - Specify which TPS you mean
+      - For non-streamed outputs such as agent tool calls use total response time
+      why_it_matters: The two main LLM performance metrics
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - Lower TTFT and higher perceived TPS are better latency
+    formulas:
+    - eq-itl
+    examples:
+    - description: ITL to TPS conversion
+      concept: ITL
+      numerical_inputs:
+      - ITL = 10 ms
+      outcome: 100 tokens/s per user
+      source_page: 35
+    figures:
+    - fig-01-004
+    tables:
+    - tbl-003
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Read TTFT, TPS and ITL correctly
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 1.4.1
+      title: Latency Percentiles
+      source_pages:
+        start: 36
+        end: 37
+      concepts:
+      - id: c-latency-percentile
+        name: Latency percentile
+        category: metric
+        definition_summary: Latency threshold below which a given share of requests complete
+        original_definition_excerpt: ''
+        source_page: 36
+        related_concepts:
+        - P50
+        - P90
+        - P95
+        - P99
+      - id: c-p50
+        name: P50
+        category: metric
+        definition_summary: Median; 1 in 2 slower
+        original_definition_excerpt: ''
+        source_page: 37
+        related_concepts:
+        - Latency percentile
+        - P90
+        - P95
+        - P99
+      - id: c-p90
+        name: P90
+        category: metric
+        definition_summary: 1 in 10 slower
+        original_definition_excerpt: ''
+        source_page: 37
+        related_concepts:
+        - Latency percentile
+        - P50
+        - P95
+        - P99
+      - id: c-p95
+        name: P95
+        category: metric
+        definition_summary: 1 in 20 slower
+        original_definition_excerpt: ''
+        source_page: 37
+        related_concepts:
+        - Latency percentile
+        - P50
+        - P90
+        - P99
+      - id: c-p99
+        name: P99
+        category: metric
+        definition_summary: 1 in 100 slower
+        original_definition_excerpt: ''
+        source_page: 37
+        related_concepts:
+        - Latency percentile
+        - P50
+        - P90
+        - P95
+      theory:
+        mechanisms:
+        - Response time is typically right-skewed so the mean hides the tail
+        why_it_matters: Tail latency shapes user trust
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Optimize P90/P99 as well as the average
+      formulas: []
+      examples: []
+      figures:
+      - fig-01-005
+      tables:
+      - tbl-004
+      prerequisites:
+      - '1.4'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Explain why mean latency differs from P50
+        - Pick a percentile for an SLA
+      playground_opportunities:
+      - pg-percentiles
+      extraction_status: text_complete_visuals_pending
+    - id: 1.4.2
+      title: End-to-End Metrics
+      source_pages:
+        start: 37
+        end: 38
+      concepts:
+      - id: c-inference-time
+        name: Inference time
+        category: metric
+        definition_summary: On-GPU time generating tokens
+        original_definition_excerpt: ''
+        source_page: 37
+        related_concepts:
+        - End-to-end latency
+      - id: c-end-to-end-latency
+        name: End-to-end latency
+        category: metric
+        definition_summary: Includes network and queueing time
+        original_definition_excerpt: ''
+        source_page: 37
+        related_concepts:
+        - Inference time
+      theory:
+        mechanisms:
+        - Fast inference with slow end-to-end points to infrastructure, not model optimization
+        why_it_matters: Separates model problems from system problems
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites: []
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Localise a latency problem
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending

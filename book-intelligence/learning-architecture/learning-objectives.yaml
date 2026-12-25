@@ -1,0 +1,551 @@
+provenance: inferred by extractor, not stated by the author
+objectives:
+- topic_id: P
+  title: Preface
+  objectives:
+  - Distinguish open from closed models
+  - Name the three levers opened by switching to open models
+- topic_id: '0'
+  title: Inference
+  objectives:
+  - Name the three layers of an inference stack and what each owns
+  - Describe how infrastructure problems change with scale
+- topic_id: '1'
+  title: Prerequisites
+  objectives:
+  - Write a workload requirements sheet
+- topic_id: '1.1'
+  title: Scale and Specialization
+  objectives:
+  - Decide between shared and dedicated inference
+  - List the three reasons to move to dedicated
+- topic_id: '1.2'
+  title: About Your App
+  objectives:
+  - Classify an application and state how general its inference must be
+- topic_id: 1.2.1
+  title: AI-Native Applications
+  objectives:
+  - Map an app category to its dominant metric
+- topic_id: 1.2.2
+  title: Online versus Offline
+  objectives:
+  - Choose a serving objective for a workload
+- topic_id: 1.2.3
+  title: Consumer versus B2B
+  objectives:
+  - Contrast consumer and B2B inference priorities
+- topic_id: '1.3'
+  title: Model Selection
+  objectives:
+  - Justify a model choice from quality, size and engine support
+- topic_id: 1.3.1
+  title: Model Evaluation
+  objectives:
+  - Design a baseline eval for a product
+- topic_id: 1.3.2
+  title: Fine-Tuning for Domain-Specific Quality
+  objectives:
+  - Judge whether a task suits fine-tuning
+- topic_id: 1.3.3
+  title: Distillation
+  objectives:
+  - Contrast distillation with fine-tuning
+- topic_id: '1.4'
+  title: Measuring Latency and Throughput
+  objectives:
+  - Read TTFT, TPS and ITL correctly
+- topic_id: 1.4.1
+  title: Latency Percentiles
+  objectives:
+  - Explain why mean latency differs from P50
+  - Pick a percentile for an SLA
+- topic_id: 1.4.2
+  title: End-to-End Metrics
+  objectives:
+  - Localise a latency problem
+- topic_id: '2'
+  title: Models
+  objectives:
+  - Classify a model as autoregressive or denoising
+- topic_id: '2.1'
+  title: Neural Networks
+  objectives:
+  - Label the layers and data flow of a network
+- topic_id: 2.1.1
+  title: Linear Layers and Matmul
+  objectives:
+  - Compute a small linear layer by hand
+- topic_id: 2.1.2
+  title: Activation Functions
+  objectives:
+  - Show why two linear layers collapse
+- topic_id: '2.2'
+  title: LLM Inference Mechanics
+  objectives:
+  - Trace a request from text to text
+  - Predict the effect of temperature, top-k and top-p
+- topic_id: 2.2.1
+  title: LLM Architecture
+  objectives:
+  - Decode an architecture name
+- topic_id: 2.2.2
+  title: Transformer Blocks
+  objectives:
+  - Draw a transformer LLM from tokens to logits
+- topic_id: 2.2.3
+  title: Attention
+  objectives:
+  - Explain Q, K, V and why caching helps
+- topic_id: 2.2.4
+  title: Mixture of Experts Models
+  objectives:
+  - Estimate active versus total parameters
+- topic_id: '2.3'
+  title: Image Generation Inference Mechanics
+  objectives:
+  - Trace prompt to image through the pipeline
+- topic_id: 2.3.1
+  title: Image Generation Model Architecture
+  objectives:
+  - Compare two image pipelines
+- topic_id: 2.3.2
+  title: Few-Step Image Generation Models
+  objectives:
+  - Choose between full-step and few-step models
+- topic_id: 2.3.3
+  title: Video Generation
+  objectives:
+  - Explain why video is compute-hungry
+- topic_id: '2.4'
+  title: Calculating Inference Bottlenecks
+  objectives:
+  - Name the bottleneck of each workload
+- topic_id: 2.4.1
+  title: Ops:Byte Ratio and Arithmetic Intensity
+  objectives:
+  - Compute ops:byte and place a kernel on a roofline
+- topic_id: 2.4.2
+  title: LLM Inference Bottlenecks
+  objectives:
+  - Reproduce the arithmetic-intensity calculation
+- topic_id: 2.4.3
+  title: Image Generation Inference Bottlenecks
+  objectives:
+  - Relate media attention to LLM prefill
+- topic_id: '2.5'
+  title: Optimizing Attention
+  objectives:
+  - Separate lossless from lossy attention optimizations
+- topic_id: '3'
+  title: Hardware
+  objectives:
+  - Choose a hosting mode
+- topic_id: '3.1'
+  title: GPU Architecture
+  objectives:
+  - Contrast CPU and GPU execution
+- topic_id: 3.1.1
+  title: Compute
+  objectives:
+  - Compare GPUs at identical precision and density
+- topic_id: 3.1.2
+  title: Memory and Caches
+  objectives:
+  - Size VRAM for a model
+  - Order the memory hierarchy by speed
+- topic_id: '3.2'
+  title: GPU Architecture Generations
+  objectives:
+  - Decode a GPU name
+- topic_id: 3.2.1
+  title: Hopper GPUs
+  objectives:
+  - State what Hopper added
+- topic_id: 3.2.2
+  title: Ada Lovelace GPUs
+  objectives:
+  - Judge when Lovelace fits
+- topic_id: 3.2.3
+  title: Blackwell GPUs
+  objectives:
+  - State what Blackwell added
+- topic_id: 3.2.4
+  title: Rubin GPUs
+  objectives:
+  - Link Rubin features to phases
+- topic_id: 3.2.5
+  title: Grace and Vera CPUs
+  objectives:
+  - Explain why the CPU link matters
+- topic_id: '3.3'
+  title: Instances
+  objectives:
+  - Audit an instance spec
+- topic_id: 3.3.1
+  title: Multi-GPU Instances
+  objectives:
+  - Rank interconnects by bandwidth, minding GB/s versus Gb/s
+- topic_id: 3.3.2
+  title: Multi-Instance GPUs
+  objectives:
+  - Allocate MIG slices to a model
+- topic_id: '3.4'
+  title: Other Datacenter Accelerator Options
+  objectives:
+  - Match an accelerator to its claimed edge
+- topic_id: '3.5'
+  title: Local Inference
+  objectives:
+  - Weigh local against server inference
+- topic_id: 3.5.1
+  title: Desktop Inference
+  objectives:
+  - Pick desktop hardware for a model
+- topic_id: 3.5.2
+  title: Mobile Inference
+  objectives:
+  - Choose tasks suited to phones
+- topic_id: '4'
+  title: Software
+  objectives:
+  - Order the stack by abstraction
+- topic_id: '4.1'
+  title: CUDA
+  objectives:
+  - Explain kernel, graph, driver, runtime
+- topic_id: 4.1.1
+  title: CUDA Kernels for Inference
+  objectives:
+  - Pick a library for a kernel need
+- topic_id: 4.1.2
+  title: CUDA Kernel Selection
+  objectives:
+  - Spot a kernel compatibility risk
+- topic_id: 4.1.3
+  title: Reducing Memory Accesses with Kernel Fusion
+  objectives:
+  - Count memory trips before and after fusion
+- topic_id: '4.2'
+  title: Deep Learning Frameworks and Libraries
+  objectives:
+  - Place frameworks in the stack
+- topic_id: 4.2.1
+  title: PyTorch
+  objectives:
+  - Decide when compilation helps
+- topic_id: 4.2.2
+  title: Model File Formats
+  objectives:
+  - Choose safetensors or ONNX
+- topic_id: 4.2.3
+  title: ONNX Runtime and TensorRT
+  objectives:
+  - Compare the two runtimes
+- topic_id: 4.2.4
+  title: Transformers and Diffusers
+  objectives:
+  - Separate reference code from production serving
+- topic_id: '4.3'
+  title: Inference Engines
+  objectives:
+  - Choose an engine per deployment
+- topic_id: 4.3.1
+  title: vLLM
+  objectives:
+  - Say when to use vLLM
+- topic_id: 4.3.2
+  title: SGLang
+  objectives:
+  - Say when to use SGLang
+- topic_id: 4.3.3
+  title: TensorRT-LLM
+  objectives:
+  - Say when to use TensorRT-LLM
+- topic_id: '4.4'
+  title: NVIDIA Dynamo
+  objectives:
+  - Decide whether Dynamo is justified
+- topic_id: '4.5'
+  title: Performance Benchmarking and Load Testing
+  objectives:
+  - Design a representative load test
+- topic_id: 4.5.1
+  title: Performance Benchmarking Tooling
+  objectives:
+  - Choose a benchmarking tool and dataset
+- topic_id: 4.5.2
+  title: Performance Benchmarking Tips
+  objectives:
+  - Run a controlled experiment
+- topic_id: 4.5.3
+  title: Profiling Performance
+  objectives:
+  - Choose a profiler level
+- topic_id: '5'
+  title: Techniques
+  objectives:
+  - Predict interactions between techniques
+- topic_id: '5.1'
+  title: Quantization
+  objectives:
+  - Explain the gain and risk per phase
+- topic_id: 5.1.1
+  title: Number Formats
+  objectives:
+  - Read a floating-point bit layout
+  - Compare formats by range and granularity
+- topic_id: 5.1.2
+  title: Quantization Approaches
+  objectives:
+  - Build a component-wise quantization plan
+- topic_id: 5.1.3
+  title: Measuring Quality Impact
+  objectives:
+  - Design a quantization acceptance test
+- topic_id: '5.2'
+  title: Speculative Decoding
+  objectives:
+  - Predict speed-up from acceptance rate and draft length
+- topic_id: 5.2.1
+  title: Draft-Target Speculative Decoding
+  objectives:
+  - Choose a draft model
+- topic_id: 5.2.2
+  title: Medusa
+  objectives:
+  - Contrast Medusa with draft-target
+- topic_id: 5.2.3
+  title: EAGLE
+  objectives:
+  - Explain the role of hidden states
+- topic_id: 5.2.4
+  title: N-gram Speculation and Lookahead Decoding
+  objectives:
+  - Trace an n-gram lookup
+- topic_id: '5.3'
+  title: Caching
+  objectives:
+  - Separate in-request caching from cross-request re-use
+- topic_id: 5.3.1
+  title: Prefix Caching and KV Cache Re-Use
+  objectives:
+  - Compute reusable tokens between prompts
+  - Reorder a prompt for cache hits
+- topic_id: 5.3.2
+  title: Where to Store the KV Cache
+  objectives:
+  - Budget KV memory
+  - Place blocks across tiers
+- topic_id: 5.3.3
+  title: Cache-Aware Routing
+  objectives:
+  - Route requests to maximise hits
+- topic_id: 5.3.4
+  title: Long Context Handling
+  objectives:
+  - Plan for long-context requests
+- topic_id: '5.4'
+  title: Model Parallelism
+  objectives:
+  - Estimate minimum GPU count
+- topic_id: 5.4.1
+  title: Tensor Parallelism for Lower Latency
+  objectives:
+  - Trace a TP forward step
+- topic_id: 5.4.2
+  title: Expert Parallelism for Higher Throughput
+  objectives:
+  - Distribute experts and compare with TP
+- topic_id: 5.4.3
+  title: Multi-Node Inference
+  objectives:
+  - Pick a multi-node layout
+- topic_id: '5.5'
+  title: Disaggregation
+  objectives:
+  - Explain phase interference
+- topic_id: 5.5.1
+  title: How Disaggregation Works
+  objectives:
+  - Trace a disaggregated request
+- topic_id: 5.5.2
+  title: When to Use Disaggregation
+  objectives:
+  - Apply the three criteria
+- topic_id: 5.5.3
+  title: Dynamic Disaggregation with NVIDIA Dynamo
+  objectives:
+  - Rebalance xPyD from queue signals
+- topic_id: '6'
+  title: Modalities
+  objectives:
+  - Map a modality to an archetype
+- topic_id: '6.1'
+  title: Vision Language Models
+  objectives:
+  - Estimate visual token load
+- topic_id: 6.1.1
+  title: Video Processing for Vision Language Models
+  objectives:
+  - Calculate video token counts
+- topic_id: 6.1.2
+  title: Omni-Modal Models
+  objectives:
+  - Decide between omni and specialised models
+- topic_id: '6.2'
+  title: Embedding Models
+  objectives:
+  - Identify the traffic profile
+- topic_id: 6.2.1
+  title: Embedding Model Architecture
+  objectives:
+  - Trade vector size against cost
+- topic_id: 6.2.2
+  title: Embedding Model Inference
+  objectives:
+  - Validate a quantized embedder
+- topic_id: '6.3'
+  title: ASR Models
+  objectives:
+  - Locate the ASR bottleneck
+- topic_id: 6.3.1
+  title: Single-Chunk Latency Optimization
+  objectives:
+  - Design a live transcription path
+- topic_id: 6.3.2
+  title: Long File Latency Optimization
+  objectives:
+  - Compute RTF
+- topic_id: 6.3.3
+  title: Diarization
+  objectives:
+  - Describe the diarization pipeline
+- topic_id: '6.4'
+  title: TTS Models
+  objectives:
+  - Turn TPS into concurrent real-time streams
+- topic_id: 6.4.1
+  title: Streaming Real-Time Text to Speech
+  objectives:
+  - Configure concurrency for streaming TTS
+- topic_id: 6.4.2
+  title: Speech-to-Speech Models
+  objectives:
+  - Compare cascade and speech-to-speech
+- topic_id: '6.5'
+  title: Image Generation Models
+  objectives:
+  - Contrast with LLM serving
+- topic_id: 6.5.1
+  title: Image Generation Kernel Optimization
+  objectives:
+  - Prioritise image kernel work
+- topic_id: 6.5.2
+  title: One Weird Trick for Faster Image Generation
+  objectives:
+  - Count passes under a guidance schedule
+- topic_id: '6.6'
+  title: Video Generation Models
+  objectives:
+  - Explain the video bottleneck
+- topic_id: 6.6.1
+  title: Attention Optimization and Quantization
+  objectives:
+  - Design a step/layer precision schedule
+- topic_id: 6.6.2
+  title: Context Parallelism
+  objectives:
+  - Contrast CP with TP
+- topic_id: '7'
+  title: Production
+  objectives:
+  - List production concerns beyond the GPU
+- topic_id: '7.1'
+  title: Containerization
+  objectives:
+  - Explain image layering
+- topic_id: 7.1.1
+  title: Dependency Management
+  objectives:
+  - Write a pinned inference image spec
+- topic_id: 7.1.2
+  title: NIMs
+  objectives:
+  - Decide NIM versus custom image
+- topic_id: '7.2'
+  title: Autoscaling
+  objectives:
+  - Configure the five autoscaling parameters
+- topic_id: 7.2.1
+  title: Concurrency and Batch Sizing
+  objectives:
+  - Compare batching strategies
+- topic_id: 7.2.2
+  title: Cold Starts
+  objectives:
+  - Break down and reduce cold start time
+- topic_id: 7.2.3
+  title: Routing, Load Balancing, and Queueing
+  objectives:
+  - Design a routing policy
+- topic_id: 7.2.4
+  title: Scale to Zero
+  objectives:
+  - Judge suitability
+- topic_id: 7.2.5
+  title: Independent Component Scaling
+  objectives:
+  - Decompose pipeline scaling
+- topic_id: '7.3'
+  title: Multi-Cloud Capacity Management
+  objectives:
+  - Sketch a multi-cluster architecture
+- topic_id: 7.3.1
+  title: GPU Procurement
+  objectives:
+  - Compose a capacity mix
+- topic_id: 7.3.2
+  title: Geo-Aware Load Balancing
+  objectives:
+  - Estimate geographic latency
+- topic_id: 7.3.3
+  title: Building for Reliability
+  objectives:
+  - Estimate expected failures
+- topic_id: 7.3.4
+  title: Security and Compliance
+  objectives:
+  - Threat-model an inference service
+- topic_id: '7.4'
+  title: Testing and Deployment
+  objectives:
+  - Plan pre-release tests
+- topic_id: 7.4.1
+  title: Zero-Downtime Deployment
+  objectives:
+  - Plan a canary rollout
+- topic_id: 7.4.2
+  title: Cost Estimation
+  objectives:
+  - Estimate break-even
+- topic_id: 7.4.3
+  title: Observability
+  objectives:
+  - Design an inference dashboard
+- topic_id: '7.5'
+  title: Client Code
+  objectives:
+  - Locate client-side overhead
+- topic_id: 7.5.1
+  title: Client Latency Overhead
+  objectives:
+  - Quantify handshake cost
+- topic_id: 7.5.2
+  title: Asynchronous inference
+  objectives:
+  - Choose sync or async
+- topic_id: 7.5.3
+  title: Streaming and Protocol Support
+  objectives:
+  - Choose a protocol

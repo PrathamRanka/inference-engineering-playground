@@ -1,0 +1,536 @@
+playgrounds:
+- playground:
+    id: pg-roofline
+    title: Roofline explorer
+    chapter: '2'
+    related_topic: 2.4.1
+    learning_goal: Compute vs memory bound
+    inputs:
+    - GPU preset
+    - precision
+    - arithmetic intensity
+    outputs:
+    - bound type
+    - attainable FLOP/s
+    visual_elements:
+    - Kernel dot moves along slope or ceiling
+    underlying_formula: perf=min(peak, I*bandwidth)
+    source_reference: section 2.4.1, p.62
+    implementation_complexity: low
+    kind: simulator
+    priority: 1
+    status: proposed (not in the book)
+- playground:
+    id: pg-attention-cost
+    title: Attention intensity calculator
+    chapter: '2'
+    related_topic: 2.4.2
+    learning_goal: Why decode is memory bound
+    inputs:
+    - N
+    - d
+    - bytes per value
+    - batch size
+    outputs:
+    - bytes
+    - FLOPs
+    - intensity
+    visual_elements:
+    - Read/compute/write table and roofline point update
+    underlying_formula: ops-byte, attention-int (verify)
+    source_reference: section 2.4.2, p.63
+    implementation_complexity: medium
+    kind: calculator
+    priority: 1
+    status: proposed (not in the book)
+- playground:
+    id: pg-vram
+    title: VRAM and GPU-count planner
+    chapter: '5'
+    related_topic: '5.4'
+    learning_goal: Weights plus KV sizing
+    inputs:
+    - parameters
+    - precision
+    - GPU type
+    - KV share
+    outputs:
+    - fit/OOM
+    - minimum GPUs
+    visual_elements:
+    - Stacked VRAM bar across 1/2/4/8 GPUs
+    underlying_formula: weights=params*bytes; kv=f*free
+    source_reference: section 5.4, p.142
+    implementation_complexity: medium
+    kind: calculator
+    priority: 1
+    status: proposed (not in the book)
+- playground:
+    id: pg-tokens-loop
+    title: Prefill-decode stepper
+    chapter: '2'
+    related_topic: '2.2'
+    learning_goal: Autoregressive loop and KV cache
+    inputs:
+    - prompt
+    - max tokens
+    outputs:
+    - timeline of TTFT and tokens
+    visual_elements:
+    - KV grid grows one column per token
+    underlying_formula: state machine
+    source_reference: section 2.2, p.46
+    implementation_complexity: medium
+    kind: simulator
+    priority: 1
+    status: proposed (not in the book)
+- playground:
+    id: pg-kv-prefix
+    title: Prefix cache matcher
+    chapter: '5'
+    related_topic: 5.3.1
+    learning_goal: Prefix re-use
+    inputs:
+    - two prompts
+    - system prompt length
+    outputs:
+    - reused tokens
+    - prefill saved
+    visual_elements:
+    - Matched tokens light up until first mismatch
+    underlying_formula: longest common prefix
+    source_reference: section 5.3.1, p.136
+    implementation_complexity: low
+    kind: simulator
+    priority: 1
+    status: proposed (not in the book)
+- playground:
+    id: pg-specdec
+    title: Speculative decoding simulator
+    chapter: '5'
+    related_topic: '5.2'
+    learning_goal: Acceptance rate economics
+    inputs:
+    - draft length
+    - acceptance rate
+    - draft cost
+    - validate cost
+    outputs:
+    - speed-up
+    - wasted drafts
+    visual_elements:
+    - Accept/reject strip; speed-up curve
+    underlying_formula: 'E[tokens/pass]=1+sum p^i for i=1..k (our assumption: independent acceptance)'
+    source_reference: section 5.2, p.129
+    implementation_complexity: medium
+    kind: simulator
+    priority: 1
+    status: proposed (not in the book)
+- playground:
+    id: pg-batching
+    title: Batching scheduler
+    chapter: '7'
+    related_topic: 7.2.1
+    learning_goal: Static, dynamic, continuous batching
+    inputs:
+    - arrival rate
+    - batch size
+    - timeout
+    - output lengths
+    outputs:
+    - latency percentiles
+    - throughput
+    visual_elements:
+    - Request Gantt chart
+    underlying_formula: discrete-event simulation
+    source_reference: section 7.2.1, p.186
+    implementation_complexity: medium
+    kind: simulator
+    priority: 1
+    status: proposed (not in the book)
+- playground:
+    id: pg-quant-bits
+    title: Number format bit lab
+    chapter: '5'
+    related_topic: 5.1.1
+    learning_goal: Precision and dynamic range
+    inputs:
+    - value
+    - format
+    - block size
+    - outlier
+    outputs:
+    - stored value
+    - error
+    visual_elements:
+    - Bit fields and rounding error
+    underlying_formula: IEEE-style rounding, block scaling
+    source_reference: section 5.1.1, p.121
+    implementation_complexity: medium
+    kind: simulator
+    priority: 1
+    status: proposed (not in the book)
+- playground:
+    id: pg-parallel
+    title: Parallelism layout viewer
+    chapter: '5'
+    related_topic: '5.4'
+    learning_goal: TP, PP, EP
+    inputs:
+    - method
+    - GPU count
+    - experts
+    - interconnect
+    outputs:
+    - layout
+    - relative traffic
+    visual_elements:
+    - Tensors/experts move across GPUs with traffic
+    underlying_formula: qualitative comm model
+    source_reference: section 5.4, p.142
+    implementation_complexity: high
+    kind: animation
+    priority: 2
+    status: proposed (not in the book)
+- playground:
+    id: pg-disagg
+    title: Disaggregation xPyD router
+    chapter: '5'
+    related_topic: '5.5'
+    learning_goal: Phase separation and queues
+    inputs:
+    - x
+    - y
+    - traffic mix
+    - threshold
+    outputs:
+    - TTFT
+    - TPS
+    - queue depth
+    visual_elements:
+    - Queues fill and drain
+    underlying_formula: queueing simulation
+    source_reference: section 5.5, p.148
+    implementation_complexity: high
+    kind: simulator
+    priority: 2
+    status: proposed (not in the book)
+- playground:
+    id: pg-autoscale
+    title: Autoscaler tuner
+    chapter: '7'
+    related_topic: '7.2'
+    learning_goal: Window, delay, min/max, concurrency
+    inputs:
+    - five autoscaling parameters
+    - traffic trace
+    outputs:
+    - SLA misses
+    - idle GPU-hours
+    visual_elements:
+    - Replica steps track demand
+    underlying_formula: replicas=ceil(load/target) with window and delay
+    source_reference: section 7.2, p.183
+    implementation_complexity: medium
+    kind: simulator
+    priority: 2
+    status: proposed (not in the book)
+- playground:
+    id: pg-coldstart
+    title: Cold start waterfall
+    chapter: '7'
+    related_topic: 7.2.2
+    learning_goal: Startup stages
+    inputs:
+    - image GB
+    - weights GB
+    - bandwidth
+    - engine cache
+    outputs:
+    - total start time
+    visual_elements:
+    - Stage bars resize
+    underlying_formula: time=size/bandwidth+fixed
+    source_reference: section 7.2.2, p.188
+    implementation_complexity: low
+    kind: calculator
+    priority: 2
+    status: proposed (not in the book)
+- playground:
+    id: pg-sampling
+    title: Sampling controls
+    chapter: '2'
+    related_topic: '2.2'
+    learning_goal: Temperature, top-k, top-p
+    inputs:
+    - logits
+    - T
+    - k
+    - p
+    outputs:
+    - distribution
+    - sampled token
+    visual_elements:
+    - Probability bars reshape
+    underlying_formula: softmax(logits/T), truncation
+    source_reference: section 2.2, p.46
+    implementation_complexity: low
+    kind: simulator
+    priority: 2
+    status: proposed (not in the book)
+- playground:
+    id: pg-percentiles
+    title: Latency percentile explorer
+    chapter: '1'
+    related_topic: 1.4.1
+    learning_goal: Tail latency
+    inputs:
+    - skew
+    - sample size
+    outputs:
+    - mean
+    - P50-P99
+    visual_elements:
+    - Histogram with markers
+    underlying_formula: log-normal sample (our assumption)
+    source_reference: section 1.4.1, p.36
+    implementation_complexity: low
+    kind: simulator
+    priority: 2
+    status: proposed (not in the book)
+- playground:
+    id: pg-cost
+    title: Token API vs dedicated cost
+    chapter: '7'
+    related_topic: 7.4.2
+    learning_goal: Break-even
+    inputs:
+    - tokens/day
+    - token price
+    - GPU hourly
+    - throughput
+    - utilization
+    outputs:
+    - break-even volume
+    visual_elements:
+    - Two cost lines cross
+    underlying_formula: api=tokens*price; dedicated=GPU-hours*rate+engineering
+    source_reference: section 7.4.2, p.201
+    implementation_complexity: low
+    kind: calculator
+    priority: 2
+    status: proposed (not in the book)
+- playground:
+    id: pg-fusion
+    title: Kernel fusion animator
+    chapter: '4'
+    related_topic: 4.1.3
+    learning_goal: Memory round trips
+    inputs:
+    - kernel chain
+    - fuse toggle
+    outputs:
+    - trips saved
+    visual_elements:
+    - Data shuttles between memory and compute
+    underlying_formula: count reads and writes
+    source_reference: section 4.1.3, p.100
+    implementation_complexity: low
+    kind: animation
+    priority: 2
+    status: proposed (not in the book)
+- playground:
+    id: pg-cache-route
+    title: Cache-aware routing
+    chapter: '5'
+    related_topic: 5.3.3
+    learning_goal: Affinity vs balance
+    inputs:
+    - replicas
+    - conversations
+    - policy
+    outputs:
+    - hit rate
+    - load skew
+    visual_elements:
+    - Requests flow to replicas
+    underlying_formula: routing heuristic
+    source_reference: section 5.3.3, p.140
+    implementation_complexity: medium
+    kind: simulator
+    priority: 2
+    status: proposed (not in the book)
+- playground:
+    id: pg-mig
+    title: MIG slicer
+    chapter: '3'
+    related_topic: 3.3.2
+    learning_goal: Fractional GPUs
+    inputs:
+    - profile choices
+    outputs:
+    - leftover capacity
+    visual_elements:
+    - Slices fill GPU grid
+    underlying_formula: slice budget 7 compute, 8 memory
+    source_reference: section 3.3.2, p.86
+    implementation_complexity: low
+    kind: diagram
+    priority: 3
+    status: proposed (not in the book)
+- playground:
+    id: pg-interconnect
+    title: Interconnect bandwidth race
+    chapter: '3'
+    related_topic: 3.3.1
+    learning_goal: Relative link speeds
+    inputs:
+    - payload size
+    - link
+    outputs:
+    - transfer time
+    visual_elements:
+    - Animated transfer bars
+    underlying_formula: time=size/bandwidth (bits vs bytes)
+    source_reference: section 3.3.1, p.84
+    implementation_complexity: low
+    kind: simulator
+    priority: 3
+    status: proposed (not in the book)
+- playground:
+    id: pg-diffusion-passes
+    title: Guidance schedule
+    chapter: '6'
+    related_topic: 6.5.2
+    learning_goal: Forward passes
+    inputs:
+    - steps
+    - guidance cutoff
+    outputs:
+    - passes
+    - relative time
+    visual_elements:
+    - Pass counter and strip
+    underlying_formula: P=2s-k
+    source_reference: section 6.5.2, p.172
+    implementation_complexity: low
+    kind: calculator
+    priority: 3
+    status: proposed (not in the book)
+- playground:
+    id: pg-video-tokens
+    title: Visual token budget
+    chapter: '6'
+    related_topic: 6.1.1
+    learning_goal: Image and video context growth
+    inputs:
+    - seconds
+    - fps
+    - resolution
+    outputs:
+    - token count
+    visual_elements:
+    - Context window fills
+    underlying_formula: frames*tokens per frame
+    source_reference: section 6.1.1, p.158
+    implementation_complexity: low
+    kind: calculator
+    priority: 3
+    status: proposed (not in the book)
+- playground:
+    id: pg-asr-pipeline
+    title: Long-audio RTF simulator
+    chapter: '6'
+    related_topic: 6.3.2
+    learning_goal: Chunk parallelism
+    inputs:
+    - audio length
+    - GPUs
+    - batch
+    outputs:
+    - RTF
+    visual_elements:
+    - Chunks fan out
+    underlying_formula: RTF=audio/processing; linear scaling
+    source_reference: section 6.3.2, p.164
+    implementation_complexity: medium
+    kind: simulator
+    priority: 3
+    status: proposed (not in the book)
+- playground:
+    id: pg-mma
+    title: Matmul and linear layer
+    chapter: '2'
+    related_topic: 2.1.1
+    learning_goal: Core arithmetic
+    inputs:
+    - matrix values
+    - activation toggle
+    outputs:
+    - output vector
+    visual_elements:
+    - Row-column highlighting
+    underlying_formula: Wx+b, ReLU
+    source_reference: section 2.1.1, p.44
+    implementation_complexity: low
+    kind: animation
+    priority: 3
+    status: proposed (not in the book)
+- playground:
+    id: pg-multicloud
+    title: Multi-cloud failover
+    chapter: '7'
+    related_topic: 7.3.3
+    learning_goal: Active-active vs passive
+    inputs:
+    - fail a region
+    - policy
+    outputs:
+    - availability
+    - added latency
+    visual_elements:
+    - Traffic reroutes on map
+    underlying_formula: capacity routing
+    source_reference: section 7.3.3, p.196
+    implementation_complexity: high
+    kind: animation
+    priority: 3
+    status: proposed (not in the book)
+- playground:
+    id: pg-context-parallel
+    title: Ring attention animator
+    chapter: '6'
+    related_topic: 6.6.2
+    learning_goal: Context splitting
+    inputs:
+    - GPU count
+    outputs:
+    - steps per GPU
+    visual_elements:
+    - Partial results circulate
+    underlying_formula: ring schedule
+    source_reference: section 6.6.2, p.176
+    implementation_complexity: medium
+    kind: animation
+    priority: 3
+    status: proposed (not in the book)
+- playground:
+    id: pg-canary
+    title: Canary ramp
+    chapter: '7'
+    related_topic: 7.4.1
+    learning_goal: Safe rollout
+    inputs:
+    - ramp steps
+    - error rate
+    - min replicas
+    outputs:
+    - affected requests
+    visual_elements:
+    - Traffic split animates
+    underlying_formula: exposure = traffic share x time
+    source_reference: section 7.4.1, p.200
+    implementation_complexity: low
+    kind: simulator
+    priority: 3
+    status: proposed (not in the book)

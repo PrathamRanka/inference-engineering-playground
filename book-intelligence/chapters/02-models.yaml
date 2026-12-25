@@ -1,0 +1,1533 @@
+chapter:
+  id: '02'
+  number: 2
+  title: Models
+  source_pages:
+    start: 39
+    end: 70
+  introduction:
+    id: '2'
+    title: Models
+    source_pages:
+      start: 39
+      end: 70
+    concepts:
+    - id: c-transformer
+      name: Transformer
+      category: architecture
+      definition_summary: Neural network using attention to relate parts of a sequence
+      original_definition_excerpt: ''
+      source_page: 41
+      related_concepts:
+      - Autoregressive token generation
+      - Iterative denoising
+    - id: c-autoregressive-token-generation
+      name: Autoregressive token generation
+      category: generation_style
+      definition_summary: Predict the next token from the sequence so far
+      original_definition_excerpt: ''
+      source_page: 41
+      related_concepts:
+      - Transformer
+      - Iterative denoising
+    - id: c-iterative-denoising
+      name: Iterative denoising
+      category: generation_style
+      definition_summary: Refine random noise toward an output via diffusion
+      original_definition_excerpt: ''
+      source_page: 41
+      related_concepts:
+      - Transformer
+      - Autoregressive token generation
+    theory:
+      mechanisms:
+      - 'History: perceptrons, multi-layer perceptrons with back-propagation, deep networks (AlexNet 2012),
+        transformers (2017)'
+      why_it_matters: Optimizing while preserving quality needs intuition for how models work
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Classify a model as autoregressive or denoising
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+  sections:
+  - id: '2.1'
+    title: Neural Networks
+    source_pages:
+      start: 42
+      end: 46
+    concepts:
+    - id: c-node-neuron
+      name: Node (neuron)
+      category: nn_basics
+      definition_summary: Multiplies input by weights, adds bias, returns result
+      original_definition_excerpt: ''
+      source_page: 42
+      related_concepts:
+      - Layer
+      - Hidden state
+      - Dimensionality
+      - Encoder
+    - id: c-layer
+      name: Layer
+      category: nn_basics
+      definition_summary: Group of independent nodes fed by the previous layer
+      original_definition_excerpt: ''
+      source_page: 42
+      related_concepts:
+      - Node (neuron)
+      - Hidden state
+      - Dimensionality
+      - Encoder
+    - id: c-hidden-state
+      name: Hidden state
+      category: representation
+      definition_summary: Output of a hidden layer
+      original_definition_excerpt: ''
+      source_page: 42
+      related_concepts:
+      - Node (neuron)
+      - Layer
+      - Dimensionality
+      - Encoder
+    - id: c-dimensionality
+      name: Dimensionality
+      category: representation
+      definition_summary: Size of the internal vectors
+      original_definition_excerpt: ''
+      source_page: 42
+      related_concepts:
+      - Node (neuron)
+      - Layer
+      - Hidden state
+      - Encoder
+    - id: c-encoder
+      name: Encoder
+      category: architecture
+      definition_summary: Turns input into an internal representation
+      original_definition_excerpt: ''
+      source_page: 43
+      related_concepts:
+      - Node (neuron)
+      - Layer
+      - Hidden state
+      - Dimensionality
+    - id: c-decoder
+      name: Decoder
+      category: architecture
+      definition_summary: Generates output from an internal representation
+      original_definition_excerpt: ''
+      source_page: 43
+      related_concepts:
+      - Node (neuron)
+      - Layer
+      - Hidden state
+      - Dimensionality
+    theory:
+      mechanisms:
+      - Input, hidden and output layers; connections exist between layers
+      - Text representations raise dimensionality; image representations compress it
+      - Modern LLMs are decoder-only; BERT-family embedders are encoder-only; Whisper is encoder-decoder
+      - Networks compose into larger models or pipelines
+      why_it_matters: Foundation for every later chapter
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples:
+    - description: Whisper
+      concept: Encoder-decoder
+      numerical_inputs:
+      - audio
+      outcome: Encoder processes audio, decoder emits text
+      source_page: 44
+    figures:
+    - fig-02-001
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Label the layers and data flow of a network
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 2.1.1
+      title: Linear Layers and Matmul
+      source_pages:
+        start: 44
+        end: 44
+      concepts:
+      - id: c-matmul
+        name: Matmul
+        category: operation
+        definition_summary: Matrix multiplication; the core neural network operation
+        original_definition_excerpt: ''
+        source_page: 44
+        related_concepts:
+        - Linear layer
+      - id: c-linear-layer
+        name: Linear layer
+        category: nn_layer
+        definition_summary: Weight matrix applied to a vector plus a bias
+        original_definition_excerpt: ''
+        source_page: 44
+        related_concepts:
+        - Matmul
+      theory:
+        mechanisms:
+        - Output y is input x through weight matrix W plus bias b; weight values are set in training
+        why_it_matters: Dominant arithmetic in inference
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas:
+      - eq-linear-layer
+      examples: []
+      figures:
+      - fig-02-002
+      tables: []
+      prerequisites:
+      - '2.1'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Compute a small linear layer by hand
+      playground_opportunities:
+      - pg-mma
+      extraction_status: text_complete_visuals_pending
+    - id: 2.1.2
+      title: Activation Functions
+      source_pages:
+        start: 44
+        end: 46
+      concepts:
+      - id: c-activation-function
+        name: Activation function
+        category: nn_layer
+        definition_summary: Nonlinear, mostly differentiable function between linear layers
+        original_definition_excerpt: ''
+        source_page: 45
+        related_concepts:
+        - ReLU
+        - SiLU
+        - Swish
+        - SwiGLU
+      - id: c-relu
+        name: ReLU
+        category: activation
+        definition_summary: Returns x if positive, else zero
+        original_definition_excerpt: ''
+        source_page: 45
+        related_concepts:
+        - Activation function
+        - SiLU
+        - Swish
+        - SwiGLU
+      - id: c-silu
+        name: SiLU
+        category: activation
+        definition_summary: Named activation used in modern models
+        original_definition_excerpt: ''
+        source_page: 45
+        related_concepts:
+        - Activation function
+        - ReLU
+        - Swish
+        - SwiGLU
+      - id: c-swish
+        name: Swish
+        category: activation
+        definition_summary: Named activation used in modern models
+        original_definition_excerpt: ''
+        source_page: 45
+        related_concepts:
+        - Activation function
+        - ReLU
+        - SiLU
+        - SwiGLU
+      - id: c-swiglu
+        name: SwiGLU
+        category: activation
+        definition_summary: Named activation used in modern models
+        original_definition_excerpt: ''
+        source_page: 45
+        related_concepts:
+        - Activation function
+        - ReLU
+        - SiLU
+        - Swish
+      theory:
+        mechanisms:
+        - Consecutive linear layers collapse into one matrix product unless a nonlinearity separates them
+        why_it_matters: Makes depth meaningful; differentiability allows back-propagation
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Cheap to run
+      formulas:
+      - eq-composition
+      - eq-relu
+      examples: []
+      figures:
+      - fig-02-003
+      - fig-02-004
+      tables: []
+      prerequisites:
+      - 2.1.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Show why two linear layers collapse
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '2.2'
+    title: LLM Inference Mechanics
+    source_pages:
+      start: 46
+      end: 55
+    concepts:
+    - id: c-token
+      name: Token
+      category: llm
+      definition_summary: Integer standing for a chunk of text
+      original_definition_excerpt: ''
+      source_page: 46
+      related_concepts:
+      - Tokenizer
+      - Vocabulary
+      - Context window
+      - Chat template
+    - id: c-tokenizer
+      name: Tokenizer
+      category: llm
+      definition_summary: Mapping between strings and token ids; no neural network
+      original_definition_excerpt: ''
+      source_page: 47
+      related_concepts:
+      - Token
+      - Vocabulary
+      - Context window
+      - Chat template
+    - id: c-vocabulary
+      name: Vocabulary
+      category: llm
+      definition_summary: Full token-string mapping, usually over 100,000 entries
+      original_definition_excerpt: ''
+      source_page: 47
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Context window
+      - Chat template
+    - id: c-context-window
+      name: Context window
+      category: llm
+      definition_summary: Maximum tokens across input, reasoning and output per request
+      original_definition_excerpt: ''
+      source_page: 47
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Vocabulary
+      - Chat template
+    - id: c-chat-template
+      name: Chat template
+      category: llm
+      definition_summary: Model-specific serialization of messages and tools into one sequence
+      original_definition_excerpt: ''
+      source_page: 47
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Vocabulary
+      - Context window
+    - id: c-prefill
+      name: Prefill
+      category: inference_phase
+      definition_summary: Process the input and build the KV cache
+      original_definition_excerpt: ''
+      source_page: 47
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Vocabulary
+      - Context window
+    - id: c-decode
+      name: Decode
+      category: inference_phase
+      definition_summary: Generate tokens autoregressively by forward passes
+      original_definition_excerpt: ''
+      source_page: 48
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Vocabulary
+      - Context window
+    - id: c-logits
+      name: Logits
+      category: llm
+      definition_summary: One unnormalised score per vocabulary entry
+      original_definition_excerpt: ''
+      source_page: 48
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Vocabulary
+      - Context window
+    - id: c-temperature
+      name: Temperature
+      category: sampling
+      definition_summary: Rescales logits before normalisation
+      original_definition_excerpt: ''
+      source_page: 48
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Vocabulary
+      - Context window
+    - id: c-top-k
+      name: Top-k
+      category: sampling
+      definition_summary: Sample among the k most likely tokens
+      original_definition_excerpt: ''
+      source_page: 48
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Vocabulary
+      - Context window
+    - id: c-top-p
+      name: Top-p
+      category: sampling
+      definition_summary: Sample from the smallest set whose probability reaches p
+      original_definition_excerpt: ''
+      source_page: 48
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Vocabulary
+      - Context window
+    - id: c-logit-biasing
+      name: Logit biasing
+      category: sampling
+      definition_summary: Constrains logits to enforce structured output
+      original_definition_excerpt: ''
+      source_page: 49
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Vocabulary
+      - Context window
+    - id: c-stop-token
+      name: Stop token
+      category: llm
+      definition_summary: Special token ending generation
+      original_definition_excerpt: ''
+      source_page: 49
+      related_concepts:
+      - Token
+      - Tokenizer
+      - Vocabulary
+      - Context window
+    theory:
+      mechanisms:
+      - Tokenize with chat template, run prefill, then loop decode
+      - Each decode pass yields logits, which are normalised and sampled
+      - Loop ends at stop token, context window or max_tokens
+      - Temperature 0 or top-k 1 gives deterministic selection
+      why_it_matters: Defines the two phases that every later optimization targets
+      limitations_and_assumptions:
+      - A wrong chat template or logit processing harms quality
+      performance_implications:
+      - Fewer tokens per output means faster end-to-end inference
+      - Prefill and decode dominate time and resources
+    formulas:
+    - eq-top-p
+    examples: []
+    figures:
+    - fig-02-005
+    - fig-02-006
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Trace a request from text to text
+      - Predict the effect of temperature, top-k and top-p
+    playground_opportunities:
+    - pg-tokens-loop
+    - pg-sampling
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 2.2.1
+      title: LLM Architecture
+      source_pages:
+        start: 49
+        end: 50
+      concepts:
+      - id: c-model-architecture
+        name: Model architecture
+        category: architecture
+        definition_summary: Training-time choices of component shapes, described in config.json
+        original_definition_excerpt: ''
+        source_page: 49
+        related_concepts:
+        - config.json
+        - LoRA
+        - Causal language model
+        - Masked language model
+      - id: c-config-json
+        name: config.json
+        category: artifact
+        definition_summary: File describing architecture and layer dimensions
+        original_definition_excerpt: ''
+        source_page: 49
+        related_concepts:
+        - Model architecture
+        - LoRA
+        - Causal language model
+        - Masked language model
+      - id: c-lora
+        name: LoRA
+        category: model_adaptation
+        definition_summary: 'Low-rank adaptation: changes behaviour, not architecture'
+        original_definition_excerpt: ''
+        source_page: 49
+        related_concepts:
+        - Model architecture
+        - config.json
+        - Causal language model
+        - Masked language model
+      - id: c-causal-language-model
+        name: Causal language model
+        category: architecture
+        definition_summary: Predicts the next token from previous ones only
+        original_definition_excerpt: ''
+        source_page: 50
+        related_concepts:
+        - Model architecture
+        - config.json
+        - LoRA
+        - Masked language model
+      - id: c-masked-language-model
+        name: Masked language model
+        category: architecture
+        definition_summary: Fills a blank using context on both sides
+        original_definition_excerpt: ''
+        source_page: 50
+        related_concepts:
+        - Model architecture
+        - config.json
+        - LoRA
+        - Causal language model
+      theory:
+        mechanisms:
+        - One architecture spans sizes, base/instruct variants and fine-tunes
+        - Names encode family, version, MoE and task, e.g. Qwen3MoeForCausalLM
+        why_it_matters: Architecture decides engine support; optimizations transfer across same-architecture
+          variants
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '2.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Decode an architecture name
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 2.2.2
+      title: Transformer Blocks
+      source_pages:
+        start: 50
+        end: 52
+      concepts:
+      - id: c-embedding-layer
+        name: Embedding layer
+        category: nn_layer
+        definition_summary: Input layer mapping tokens to vectors
+        original_definition_excerpt: ''
+        source_page: 50
+        related_concepts:
+        - Transformer block
+        - LM head
+        - Feed-forward network
+      - id: c-transformer-block
+        name: Transformer block
+        category: architecture
+        definition_summary: Repeated hidden layer with attention, feed-forward and normalisation
+        original_definition_excerpt: ''
+        source_page: 50
+        related_concepts:
+        - Embedding layer
+        - LM head
+        - Feed-forward network
+      - id: c-lm-head
+        name: LM head
+        category: nn_layer
+        definition_summary: Output layer mapping hidden states to vocabulary logits
+        original_definition_excerpt: ''
+        source_page: 50
+        related_concepts:
+        - Embedding layer
+        - Transformer block
+        - Feed-forward network
+      - id: c-feed-forward-network
+        name: Feed-forward network
+        category: nn_layer
+        definition_summary: Multi-layer perceptron inside each block
+        original_definition_excerpt: ''
+        source_page: 51
+        related_concepts:
+        - Embedding layer
+        - Transformer block
+        - LM head
+      theory:
+        mechanisms:
+        - Dozens to hundreds of blocks between embedding and LM head
+        why_it_matters: Locates where weights and compute live
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Linear sublayers hold most weights, attention second; norms and activations are negligible in
+          size
+        - Attention is the more complex operation at inference time
+      formulas: []
+      examples: []
+      figures:
+      - fig-02-007
+      tables: []
+      prerequisites:
+      - 2.1.2
+      - '2.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Draw a transformer LLM from tokens to logits
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 2.2.3
+      title: Attention
+      source_pages:
+        start: 52
+        end: 53
+      concepts:
+      - id: c-attention
+        name: Attention
+        category: mechanism
+        definition_summary: Relates a token to other tokens in the sequence
+        original_definition_excerpt: ''
+        source_page: 52
+        related_concepts:
+        - Scaled dot-product attention
+        - Queries (Q)
+        - Keys (K)
+        - Values (V)
+      - id: c-scaled-dot-product-attention
+        name: Scaled dot-product attention
+        category: mechanism
+        definition_summary: Standard attention form over Q, K, V
+        original_definition_excerpt: ''
+        source_page: 52
+        related_concepts:
+        - Attention
+        - Queries (Q)
+        - Keys (K)
+        - Values (V)
+      - id: c-queries-q
+        name: Queries (Q)
+        category: attention
+        definition_summary: Representation of the token being generated or updated
+        original_definition_excerpt: ''
+        source_page: 52
+        related_concepts:
+        - Attention
+        - Scaled dot-product attention
+        - Keys (K)
+        - Values (V)
+      - id: c-keys-k
+        name: Keys (K)
+        category: attention
+        definition_summary: Representations of prior tokens
+        original_definition_excerpt: ''
+        source_page: 52
+        related_concepts:
+        - Attention
+        - Scaled dot-product attention
+        - Queries (Q)
+        - Values (V)
+      - id: c-values-v
+        name: Values (V)
+        category: attention
+        definition_summary: Computed attention values of prior tokens
+        original_definition_excerpt: ''
+        source_page: 52
+        related_concepts:
+        - Attention
+        - Scaled dot-product attention
+        - Queries (Q)
+        - Keys (K)
+      - id: c-multi-head-attention
+        name: Multi-head attention
+        category: attention
+        definition_summary: Parallel independent attention operations
+        original_definition_excerpt: ''
+        source_page: 52
+        related_concepts:
+        - Attention
+        - Scaled dot-product attention
+        - Queries (Q)
+        - Keys (K)
+      - id: c-self-attention
+        name: Self-attention
+        category: attention
+        definition_summary: Q, K, V from one sequence
+        original_definition_excerpt: ''
+        source_page: 53
+        related_concepts:
+        - Attention
+        - Scaled dot-product attention
+        - Queries (Q)
+        - Keys (K)
+      - id: c-cross-attention
+        name: Cross-attention
+        category: attention
+        definition_summary: Q from a different sequence than K and V
+        original_definition_excerpt: ''
+        source_page: 53
+        related_concepts:
+        - Attention
+        - Scaled dot-product attention
+        - Queries (Q)
+        - Keys (K)
+      - id: c-kv-cache
+        name: KV cache
+        category: memory
+        definition_summary: Stored keys and values of previous tokens
+        original_definition_excerpt: ''
+        source_page: 53
+        related_concepts:
+        - Attention
+        - Scaled dot-product attention
+        - Queries (Q)
+        - Keys (K)
+      theory:
+        mechanisms:
+        - LLMs use causally masked self-attention; image and multimodal models also use cross-attention
+        - KV cache is built in prefill, extended in decode and lives in GPU memory by default
+        why_it_matters: The central and most optimized operation
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Quadratic in sequence length without cache; the author describes it as linear with the KV cache
+      formulas:
+      - eq-attention
+      examples:
+      - description: Resolving the word 'it' in a sentence about writing a book
+        concept: Attention
+        numerical_inputs: []
+        outcome: Attention links the pronoun to its referent
+        source_page: 52
+      figures:
+      - fig-02-008
+      tables: []
+      prerequisites:
+      - 2.2.2
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Explain Q, K, V and why caching helps
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 2.2.4
+      title: Mixture of Experts Models
+      source_pages:
+        start: 53
+        end: 55
+      concepts:
+      - id: c-network-density
+        name: Network density
+        category: architecture
+        definition_summary: How many connections exist between layers
+        original_definition_excerpt: ''
+        source_page: 53
+        related_concepts:
+        - Mixture of Experts (MoE)
+        - Expert router
+        - Expert Parallelism
+      - id: c-mixture-of-experts-moe
+        name: Mixture of Experts (MoE)
+        category: architecture
+        definition_summary: Linear layers split into many experts, few activated per input
+        original_definition_excerpt: ''
+        source_page: 53
+        related_concepts:
+        - Network density
+        - Expert router
+        - Expert Parallelism
+      - id: c-expert-router
+        name: Expert router
+        category: architecture
+        definition_summary: Small model choosing experts at each layer for each token
+        original_definition_excerpt: ''
+        source_page: 54
+        related_concepts:
+        - Network density
+        - Mixture of Experts (MoE)
+        - Expert Parallelism
+      - id: c-expert-parallelism
+        name: Expert Parallelism
+        category: parallelism
+        definition_summary: Spreading experts across GPUs
+        original_definition_excerpt: ''
+        source_page: 54
+        related_concepts:
+        - Network density
+        - Mixture of Experts (MoE)
+        - Expert router
+      theory:
+        mechanisms:
+        - Router selects experts per layer per token
+        why_it_matters: 'Adds sparsity: less compute per request'
+        limitations_and_assumptions:
+        - Batched serving activates almost all experts, so weight savings vanish without large-scale Expert
+          Parallelism
+        - Little benefit for small or single-domain models
+        performance_implications:
+        - Common at 100B+ parameters; exists down to about 20–30B; dense preferred under 32B and especially
+          under 8B
+      formulas: []
+      examples:
+      - description: Qwen3-235B-A22B
+        concept: Sparse activation
+        numerical_inputs:
+        - 235B total
+        - 22B active
+        - 128 experts
+        - 8 selected
+        - 94 layers
+        outcome: Small active fraction per request
+        source_page: 53
+      figures:
+      - fig-02-009
+      tables: []
+      prerequisites:
+      - 2.2.2
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Estimate active versus total parameters
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '2.3'
+    title: Image Generation Inference Mechanics
+    source_pages:
+      start: 55
+      end: 61
+    concepts:
+    - id: c-text-encoder
+      name: Text encoder
+      category: image_pipeline
+      definition_summary: Turns the prompt into conditioning
+      original_definition_excerpt: ''
+      source_page: 55
+      related_concepts:
+      - Denoising model
+      - Variational Autoencoder (VAE)
+      - Latent space
+      - ControlNet
+    - id: c-denoising-model
+      name: Denoising model
+      category: image_pipeline
+      definition_summary: Iterates from noise to image
+      original_definition_excerpt: ''
+      source_page: 55
+      related_concepts:
+      - Text encoder
+      - Variational Autoencoder (VAE)
+      - Latent space
+      - ControlNet
+    - id: c-variational-autoencoder-vae
+      name: Variational Autoencoder (VAE)
+      category: image_pipeline
+      definition_summary: Converts latent space to pixels
+      original_definition_excerpt: ''
+      source_page: 55
+      related_concepts:
+      - Text encoder
+      - Denoising model
+      - Latent space
+      - ControlNet
+    - id: c-latent-space
+      name: Latent space
+      category: representation
+      definition_summary: Low-dimensional representation where denoising happens
+      original_definition_excerpt: ''
+      source_page: 55
+      related_concepts:
+      - Text encoder
+      - Denoising model
+      - Variational Autoencoder (VAE)
+      - ControlNet
+    - id: c-controlnet
+      name: ControlNet
+      category: image_pipeline
+      definition_summary: Outline/edge guidance for outputs
+      original_definition_excerpt: ''
+      source_page: 55
+      related_concepts:
+      - Text encoder
+      - Denoising model
+      - Variational Autoencoder (VAE)
+      - Latent space
+    - id: c-guidance-scale
+      name: Guidance scale
+      category: inference_parameter
+      definition_summary: Weighting between conditioned and unconditioned passes
+      original_definition_excerpt: ''
+      source_page: 56
+      related_concepts:
+      - Text encoder
+      - Denoising model
+      - Variational Autoencoder (VAE)
+      - Latent space
+    - id: c-negative-prompt
+      name: Negative prompt
+      category: inference_parameter
+      definition_summary: What should not appear
+      original_definition_excerpt: ''
+      source_page: 56
+      related_concepts:
+      - Text encoder
+      - Denoising model
+      - Variational Autoencoder (VAE)
+      - Latent space
+    - id: c-number-of-steps
+      name: Number of steps
+      category: inference_parameter
+      definition_summary: Denoising iterations; speed versus quality
+      original_definition_excerpt: ''
+      source_page: 56
+      related_concepts:
+      - Text encoder
+      - Denoising model
+      - Variational Autoencoder (VAE)
+      - Latent space
+    theory:
+      mechanisms:
+      - Pipeline of several models, optionally with LoRAs and ControlNets (e.g. assembled in ComfyUI)
+      - Each step updates the whole latent and runs conditioned and unconditioned passes, combined by
+        guidance
+      why_it_matters: A second model family with different bottlenecks
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - 50 steps means 100 forward passes
+      - Latent space makes attention over an image feasible
+    formulas: []
+    examples:
+    - description: HD image in latent space
+      concept: Latent compression
+      numerical_inputs:
+      - 1024x1024 pixels
+      - 128x128 latent
+      outcome: About one percent of pixel-space values
+      source_page: 55
+    figures:
+    - fig-02-010
+    tables: []
+    prerequisites:
+    - '2.1'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Trace prompt to image through the pipeline
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 2.3.1
+      title: Image Generation Model Architecture
+      source_pages:
+        start: 57
+        end: 59
+      concepts:
+      - id: c-diffusion-transformer
+        name: Diffusion transformer
+        category: architecture
+        definition_summary: Transformer operating on image data rather than text tokens
+        original_definition_excerpt: ''
+        source_page: 57
+        related_concepts:
+        - Patch
+        - SDXL
+        - Qwen Image
+      - id: c-patch
+        name: Patch
+        category: representation
+        definition_summary: Small image region embedded into latent space
+        original_definition_excerpt: ''
+        source_page: 57
+        related_concepts:
+        - Diffusion transformer
+        - SDXL
+        - Qwen Image
+      - id: c-sdxl
+        name: SDXL
+        category: model_example
+        definition_summary: Older base-plus-refiner diffusion pipeline
+        original_definition_excerpt: ''
+        source_page: 57
+        related_concepts:
+        - Diffusion transformer
+        - Patch
+        - Qwen Image
+      - id: c-qwen-image
+        name: Qwen Image
+        category: model_example
+        definition_summary: Modern larger image pipeline
+        original_definition_excerpt: ''
+        source_page: 58
+        related_concepts:
+        - Diffusion transformer
+        - Patch
+        - SDXL
+      theory:
+        mechanisms:
+        - 'SDXL: base model produces a coherent image, refiner adds detail and adherence'
+        - Newest research blends LLM architecture into image generation (e.g. HunyuanImage-3.0)
+        why_it_matters: Capability gains come from larger components and more complex pipelines
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - LLM-style generation gives variable-length output and avoids the up-to-100 passes of diffusion
+      formulas: []
+      examples:
+      - description: SDXL (2023) versus Qwen Image (2025)
+        concept: Pipeline growth
+        numerical_inputs:
+        - denoiser <4B vs 20B
+        - CLIP vs Qwen 2.5 VL 7B
+        - single vs dual VAE encoding
+        outcome: Legible text and realistic faces
+        source_page: 58
+      figures:
+      - fig-02-011
+      tables:
+      - tbl-005
+      prerequisites:
+      - '2.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Compare two image pipelines
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 2.3.2
+      title: Few-Step Image Generation Models
+      source_pages:
+        start: 59
+        end: 59
+      concepts:
+      - id: c-few-step-image-generation
+        name: Few-step image generation
+        category: technique
+        definition_summary: Images in eight or fewer steps
+        original_definition_excerpt: ''
+        source_page: 59
+        related_concepts:
+        - Latent consistency
+        - Adversarial and progressive distillation
+      - id: c-latent-consistency
+        name: Latent consistency
+        category: technique
+        definition_summary: Predict the target latent directly, repeated 2–4 times
+        original_definition_excerpt: ''
+        source_page: 59
+        related_concepts:
+        - Few-step image generation
+        - Adversarial and progressive distillation
+      - id: c-adversarial-and-progressive-distillation
+        name: Adversarial and progressive distillation
+        category: technique
+        definition_summary: Train a small model to match a larger one in fewer steps
+        original_definition_excerpt: ''
+        source_page: 59
+        related_concepts:
+        - Few-step image generation
+        - Latent consistency
+      theory:
+        mechanisms:
+        - Distillation is currently more common than latent consistency
+        why_it_matters: Fewer steps beats faster steps
+        limitations_and_assumptions:
+        - Noticeably lower quality
+        performance_implications:
+        - 80–90% faster out of the box
+      formulas: []
+      examples:
+      - description: Real-time generative filters
+        concept: Few-step models
+        numerical_inputs: []
+        outcome: Good fit when latency matters more than quality
+        source_page: 59
+      figures: []
+      tables: []
+      prerequisites:
+      - '2.3'
+      - 1.3.3
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Choose between full-step and few-step models
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 2.3.3
+      title: Video Generation
+      source_pages:
+        start: 59
+        end: 61
+      concepts:
+      - id: c-framewise-video-generation
+        name: Framewise video generation
+        category: video
+        definition_summary: Generate each frame from the previous one
+        original_definition_excerpt: ''
+        source_page: 59
+        related_concepts:
+        - Error accumulation
+        - World model
+        - Self Forcing
+      - id: c-error-accumulation
+        name: Error accumulation
+        category: video
+        definition_summary: Small early errors compound across frames
+        original_definition_excerpt: ''
+        source_page: 60
+        related_concepts:
+        - Framewise video generation
+        - World model
+        - Self Forcing
+      - id: c-world-model
+        name: World model
+        category: video
+        definition_summary: Related generative rendering research area
+        original_definition_excerpt: ''
+        source_page: 60
+        related_concepts:
+        - Framewise video generation
+        - Error accumulation
+        - Self Forcing
+      - id: c-self-forcing
+        name: Self Forcing
+        category: video
+        definition_summary: Iterative generation technique that keeps a global quality view
+        original_definition_excerpt: ''
+        source_page: 60
+        related_concepts:
+        - Framewise video generation
+        - Error accumulation
+        - World model
+      theory:
+        mechanisms:
+        - Modern models hold the whole video in latent space with axes X, Y and time; every frame attends
+          to every other
+        why_it_matters: Shows where the compute bottleneck is most severe
+        limitations_and_assumptions:
+        - Fixed frame count, clips of a few seconds
+        - Slow generation and unrealistic physics
+        performance_implications:
+        - 3–5x parameters and 10–100x latent information of image models
+        - About 50 steps; several seconds of compute per second of video
+        - Batch size 1 on a full 8-GPU node is typical
+      formulas: []
+      examples: []
+      figures: []
+      tables:
+      - tbl-006
+      prerequisites:
+      - '2.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Explain why video is compute-hungry
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '2.4'
+    title: Calculating Inference Bottlenecks
+    source_pages:
+      start: 61
+      end: 67
+    concepts:
+    - id: c-compute
+      name: Compute
+      category: gpu_resource
+      definition_summary: Floating-point operations per second
+      original_definition_excerpt: ''
+      source_page: 61
+      related_concepts:
+      - Memory bandwidth
+      - Bottleneck
+      - Compute bound
+      - Memory bound
+    - id: c-memory-bandwidth
+      name: Memory bandwidth
+      category: gpu_resource
+      definition_summary: Bytes moved per second
+      original_definition_excerpt: ''
+      source_page: 61
+      related_concepts:
+      - Compute
+      - Bottleneck
+      - Compute bound
+      - Memory bound
+    - id: c-bottleneck
+      name: Bottleneck
+      category: performance
+      definition_summary: One resource saturated while another idles
+      original_definition_excerpt: ''
+      source_page: 61
+      related_concepts:
+      - Compute
+      - Memory bandwidth
+      - Compute bound
+      - Memory bound
+    - id: c-compute-bound
+      name: Compute bound
+      category: performance
+      definition_summary: Limited by FLOPS
+      original_definition_excerpt: ''
+      source_page: 61
+      related_concepts:
+      - Compute
+      - Memory bandwidth
+      - Bottleneck
+      - Memory bound
+    - id: c-memory-bound
+      name: Memory bound
+      category: performance
+      definition_summary: Limited by bandwidth
+      original_definition_excerpt: ''
+      source_page: 61
+      related_concepts:
+      - Compute
+      - Memory bandwidth
+      - Bottleneck
+      - Compute bound
+    theory:
+      mechanisms:
+      - 'LLM prefill: compute bound; LLM decode: memory bound; image/video: compute bound'
+      why_it_matters: Optimizing the non-limiting resource does nothing
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - Batching decode adds compute per unit of memory traffic
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Name the bottleneck of each workload
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 2.4.1
+      title: Ops:Byte Ratio and Arithmetic Intensity
+      source_pages:
+        start: 62
+        end: 63
+      concepts:
+      - id: c-ops-byte-ratio
+        name: Ops:byte ratio
+        category: performance
+        definition_summary: Hardware compute rate divided by memory bandwidth
+        original_definition_excerpt: ''
+        source_page: 62
+        related_concepts:
+        - Arithmetic (operational) intensity
+        - Roofline model
+      - id: c-arithmetic-operational-intensity
+        name: Arithmetic (operational) intensity
+        category: performance
+        definition_summary: Work divided by memory traffic for an algorithm
+        original_definition_excerpt: ''
+        source_page: 62
+        related_concepts:
+        - Ops:byte ratio
+        - Roofline model
+      - id: c-roofline-model
+        name: Roofline model
+        category: performance
+        definition_summary: Plot of performance against bandwidth and compute ceilings
+        original_definition_excerpt: ''
+        source_page: 62
+        related_concepts:
+        - Ops:byte ratio
+        - Arithmetic (operational) intensity
+      theory:
+        mechanisms:
+        - Intensity above ops:byte hits the compute ceiling; below it hits the bandwidth slope
+        why_it_matters: Quantitative bottleneck diagnosis
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas:
+      - eq-ops-byte
+      - eq-arith-int
+      examples:
+      - description: H100 in FP16
+        concept: Ops:byte
+        numerical_inputs:
+        - 989 TFLOPS dense
+        - 3.35 TB/s
+        outcome: About 295
+        source_page: 62
+      figures:
+      - fig-02-012
+      - fig-02-013
+      tables: []
+      prerequisites:
+      - '2.4'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Compute ops:byte and place a kernel on a roofline
+      playground_opportunities:
+      - pg-roofline
+      extraction_status: text_complete_visuals_pending
+    - id: 2.4.2
+      title: LLM Inference Bottlenecks
+      source_pages:
+        start: 63
+        end: 67
+      concepts:
+      - id: c-attention-kernel-cost
+        name: Attention kernel cost
+        category: performance
+        definition_summary: Attention is the most expensive operation in both phases
+        original_definition_excerpt: ''
+        source_page: 64
+        related_concepts: []
+      theory:
+        mechanisms:
+        - 'Prefill loads weights once for large matrix-matrix work: high intensity'
+        - 'Decode reloads weights per token for vector-matrix work: low intensity'
+        why_it_matters: Proves the phase-specific bottlenecks
+        limitations_and_assumptions:
+        - Worked example uses unoptimized attention; values vary with model, sequence and hardware
+        performance_implications:
+        - not_explicitly_covered
+      formulas:
+      - eq-attention-int
+      examples:
+      - description: Decode-step attention intensity
+        concept: Arithmetic intensity
+        numerical_inputs:
+        - d=128
+        - N=4096
+        - FP16 (2 bytes)
+        - 4096x4096 matrix ≈ 32 MiB
+        outcome: Intensity 62, well below H100's 295, so memory bound
+        source_page: 65
+      figures:
+      - fig-02-014
+      - fig-02-015
+      - fig-02-016
+      - fig-02-017
+      - fig-02-018
+      tables: []
+      prerequisites:
+      - 2.4.1
+      - 2.2.3
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Reproduce the arithmetic-intensity calculation
+      playground_opportunities:
+      - pg-attention-cost
+      extraction_status: text_complete_visuals_pending
+    - id: 2.4.3
+      title: Image Generation Inference Bottlenecks
+      source_pages:
+        start: 67
+        end: 67
+      concepts: []
+      theory:
+        mechanisms:
+        - Models are about a tenth the size of frontier LLMs but attention is equally demanding
+        - Attention spans the whole image or video latent at once, like prefill
+        why_it_matters: Explains why media generation is compute bound
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Compute bound; optimizations in 6.5 and 6.6
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - 2.4.2
+      - '2.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Relate media attention to LLM prefill
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '2.5'
+    title: Optimizing Attention
+    source_pages:
+      start: 67
+      end: 70
+    concepts:
+    - id: c-flashattention
+      name: FlashAttention
+      category: kernel
+      definition_summary: Hand-fused kernels cutting memory reads and writes
+      original_definition_excerpt: ''
+      source_page: 68
+      related_concepts:
+      - PagedAttention
+      - Sliding window attention
+      - Gated attention
+      - Linear attention
+    - id: c-pagedattention
+      name: PagedAttention
+      category: memory
+      definition_summary: KV cache split into pages with a lookup table
+      original_definition_excerpt: ''
+      source_page: 68
+      related_concepts:
+      - FlashAttention
+      - Sliding window attention
+      - Gated attention
+      - Linear attention
+    - id: c-sliding-window-attention
+      name: Sliding window attention
+      category: algorithm
+      definition_summary: Attend only to the last w tokens
+      original_definition_excerpt: ''
+      source_page: 68
+      related_concepts:
+      - FlashAttention
+      - PagedAttention
+      - Gated attention
+      - Linear attention
+    - id: c-gated-attention
+      name: Gated attention
+      category: algorithm
+      definition_summary: Layers approximating attention over some context chunks in linear time
+      original_definition_excerpt: ''
+      source_page: 69
+      related_concepts:
+      - FlashAttention
+      - PagedAttention
+      - Sliding window attention
+      - Linear attention
+    - id: c-linear-attention
+      name: Linear attention
+      category: algorithm
+      definition_summary: Linear-time approximation of softmax attention
+      original_definition_excerpt: ''
+      source_page: 69
+      related_concepts:
+      - FlashAttention
+      - PagedAttention
+      - Sliding window attention
+      - Gated attention
+    - id: c-compressed-attention
+      name: Compressed attention
+      category: algorithm
+      definition_summary: Compresses older context, keeps recent tokens
+      original_definition_excerpt: ''
+      source_page: 69
+      related_concepts:
+      - FlashAttention
+      - PagedAttention
+      - Sliding window attention
+      - Gated attention
+    - id: c-multi-latent-attention
+      name: Multi-latent attention
+      category: algorithm
+      definition_summary: Approximates attention in a low-dimensional latent space
+      original_definition_excerpt: ''
+      source_page: 69
+      related_concepts:
+      - FlashAttention
+      - PagedAttention
+      - Sliding window attention
+      - Gated attention
+    - id: c-mamba-state-space-model
+      name: Mamba / state-space model
+      category: architecture
+      definition_summary: Recurrent state update replacing self-attention
+      original_definition_excerpt: ''
+      source_page: 69
+      related_concepts:
+      - FlashAttention
+      - PagedAttention
+      - Sliding window attention
+      - Gated attention
+    - id: c-hybrid-model
+      name: Hybrid model
+      category: architecture
+      definition_summary: Mixes state-space and transformer blocks
+      original_definition_excerpt: ''
+      source_page: 69
+      related_concepts:
+      - FlashAttention
+      - PagedAttention
+      - Sliding window attention
+      - Gated attention
+    theory:
+      mechanisms:
+      - 'Two strategies: better kernels (lossless) or better-scaling algorithms (some quality loss)'
+      - Applying the same approximation in training helps preserve quality
+      why_it_matters: Attention is among the most expensive operations and errors in it accumulate
+      limitations_and_assumptions:
+      - Kernels do not change quadratic complexity
+      - State-space models still have limited use
+      performance_implications:
+      - 'Sliding window: O(N^2) to O(Nw), w often 8K–32K'
+      - FlashAttention especially helps compute-bound work; kernels are GPU specific
+    formulas:
+    - eq-attn-complexity
+    examples:
+    - description: NVIDIA Nemotron 3 Nano
+      concept: Hybrid architecture
+      numerical_inputs: []
+      outcome: Open model using a hybrid design
+      source_page: 69
+    figures: []
+    tables: []
+    prerequisites:
+    - 2.2.3
+    - 2.4.2
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Separate lossless from lossy attention optimizations
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics: []

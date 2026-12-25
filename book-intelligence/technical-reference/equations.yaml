@@ -1,0 +1,182 @@
+equations:
+- id: eq-linear-layer
+  name: Linear layer
+  latex: y = Wx + b
+  variables_and_units: x input vector; W weight matrix; b bias vector; y output vector (unitless)
+  conditions: Weights fixed after training
+  source_page: 44
+  provenance: described_in_text
+  topic_id: 2.1.1
+  example: ''
+- id: eq-composition
+  name: Collapse of stacked linear layers
+  latex: W_2(W_1 x) = (W_2 W_1)x
+  variables_and_units: W1, W2 weight matrices; x input
+  conditions: No activation between layers; bias omitted here
+  source_page: 44
+  provenance: described_in_text
+  topic_id: 2.1.2
+  example: ''
+- id: eq-relu
+  name: ReLU
+  latex: \mathrm{ReLU}(x)=\max(0,x)
+  variables_and_units: x scalar activation input
+  conditions: ''
+  source_page: 45
+  provenance: described_in_text
+  topic_id: 2.1.2
+  example: ''
+- id: eq-attention
+  name: Scaled dot-product attention
+  latex: \mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V
+  variables_and_units: Q queries, K keys, V values; d_k key dimension
+  conditions: Causal mask for LLM self-attention
+  source_page: 52
+  provenance: 'external_standard_form: Figure 2.8 is an image, verify notation'
+  topic_id: 2.2.3
+  example: ''
+- id: eq-top-p
+  name: Nucleus (top-p) set
+  latex: \min |S| \;\text{s.t.}\; \sum_{t\in S} P(t)\ge p
+  variables_and_units: S token set; P token probability; p threshold
+  conditions: Probabilities after normalisation; renormalise within S (standard practice)
+  source_page: 48
+  provenance: formalised_from_prose
+  topic_id: '2.2'
+  example: ''
+- id: eq-ops-byte
+  name: Ops:byte ratio
+  latex: R=\frac{\text{peak FLOP/s}}{\text{memory bandwidth (B/s)}}
+  variables_and_units: FLOP/s at a given precision; bandwidth in bytes per second
+  conditions: Dense FLOPS
+  source_page: 62
+  provenance: described_in_text
+  topic_id: 2.4.1
+  example: 989e12 / 3.35e12 ≈ 295 (H100 FP16)
+- id: eq-arith-int
+  name: Arithmetic intensity
+  latex: I=\frac{\text{work (operations)}}{\text{memory traffic (bytes)}}
+  variables_and_units: work in FLOPs; traffic in bytes
+  conditions: Measured over one kernel or algorithm
+  source_page: 62
+  provenance: described_in_text
+  topic_id: 2.4.1
+  example: 62 for the decode example
+- id: eq-attention-int
+  name: Decode attention example intensity
+  latex: I \approx \frac{4N^2 d}{2\cdot 4N(N+d)}
+  variables_and_units: N sequence length (4096); d head dimension (128); 2 bytes per FP16 value
+  conditions: Unoptimized attention, softmax operations ignored
+  source_page: 65
+  provenance: 'inferred_reconstruction: Figures 2.14-2.18 unreadable. This form gives 62.06, matching
+    the stated 62; verify terms'
+  topic_id: 2.4.2
+  example: 8,589,934,592 / 138,412,032 ≈ 62
+- id: eq-attn-complexity
+  name: Sliding window complexity
+  latex: O(N^2)\rightarrow O(Nw)
+  variables_and_units: N sequence length; w window (often 8K-32K tokens)
+  conditions: ''
+  source_page: 68
+  provenance: explicit_in_text
+  topic_id: '2.5'
+  example: ''
+- id: eq-itl
+  name: ITL to perceived TPS
+  latex: \mathrm{TPS}=1/\mathrm{ITL}
+  variables_and_units: ITL seconds per token; TPS tokens per second per user
+  conditions: Single stream
+  source_page: 35
+  provenance: formalised_from_prose
+  topic_id: '1.4'
+  example: 10 ms gives 100; 2 ms gives 500 (p.220)
+- id: eq-cfg-passes
+  name: Diffusion forward passes
+  latex: P=2s \quad;\quad P=2s-k
+  variables_and_units: s denoising steps; k final steps with guidance skipped
+  conditions: Two passes per guided step
+  source_page: 172
+  provenance: formalised_from_prose
+  topic_id: 6.5.2
+  example: 's=50: 100 passes; k=20: 80'
+- id: eq-specdec
+  name: Tokens per target pass
+  latex: T=N_{acc}+1
+  variables_and_units: N_acc accepted draft tokens
+  conditions: Prefix acceptance
+  source_page: 129
+  provenance: explicit_in_text
+  topic_id: '5.2'
+  example: ''
+- id: eq-kv-alloc
+  name: KV cache allocation
+  latex: M_{KV}=f\,(M_{total}-M_{weights+buffers})
+  variables_and_units: f fraction of free memory; M in GB
+  conditions: ''
+  source_page: 139
+  provenance: formalised_from_prose
+  topic_id: 5.3.2
+  example: 0.8 x (180 - 100) = 64 GB
+- id: eq-weights-fp8
+  name: FP8 weight memory rule
+  latex: M_{weights}\approx 1\,\text{GB per }10^9\text{ parameters}
+  variables_and_units: parameters count
+  conditions: FP8 (1 byte per parameter); excludes KV and activations
+  source_page: 142
+  provenance: explicit_in_text
+  topic_id: '5.4'
+  example: ''
+- id: eq-gpu-count
+  name: Minimum GPU estimate
+  latex: \text{not reconstructed}
+  variables_and_units: precision, parameter count, expected KV allocation
+  conditions: Figure 5.11 unreadable; prose says to multiply the three, which needs clarification
+  source_page: 142
+  provenance: needs_manual_review
+  topic_id: '5.4'
+  example: ''
+- id: eq-rtf
+  name: Real-time factor
+  latex: \mathrm{RTF}=T_{audio}/T_{processing}
+  variables_and_units: both in seconds
+  conditions: Higher is faster
+  source_page: 164
+  provenance: formalised_from_prose
+  topic_id: 6.3.2
+  example: 3600/1800 = 2; 3600/6 = 600 (p.225)
+- id: eq-cos
+  name: Cosine similarity
+  latex: \cos\theta=\frac{a\cdot b}{\lVert a\rVert\,\lVert b\rVert}
+  variables_and_units: a, b embedding vectors
+  conditions: Quantization check target at least 0.99
+  source_page: 162
+  provenance: 'external_standard_form: book names the measure only'
+  topic_id: 6.2.2
+  example: ''
+- id: eq-fail-rate
+  name: GPU-hours per failure
+  latex: H=\frac{n_{GPU}\cdot d\cdot 24}{F}
+  variables_and_units: n GPUs; d days; F interruptions
+  conditions: ''
+  source_page: 196
+  provenance: formalised_from_prose
+  topic_id: 7.3.3
+  example: 16000 x 54 x 24 / 419 ≈ 49,500
+- id: eq-api-cost
+  name: Per-token API cost
+  latex: C=\sum_i p_i\,\frac{n_i}{10^6}
+  variables_and_units: p_i price per million tokens by type; n_i tokens
+  conditions: Figure 7.14 unreadable
+  source_page: 201
+  provenance: inferred_from_prose
+  topic_id: 7.4.2
+  example: ''
+- id: eq-dedicated-cost
+  name: Dedicated deployment cost
+  latex: \text{not reconstructed}
+  variables_and_units: depends on batch sizing, traffic, sequence lengths
+  conditions: Figure 7.15 unreadable
+  source_page: 202
+  provenance: needs_manual_review
+  topic_id: 7.4.2
+  example: ''

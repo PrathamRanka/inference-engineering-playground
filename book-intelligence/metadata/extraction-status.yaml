@@ -1,0 +1,48 @@
+overall: text_extraction_complete; visual_verification_pending
+chapters:
+- id: '0'
+  pages_read: 15-22
+  text: complete
+  visuals: needs_manual_review
+  equation_images: needs_manual_review
+- id: '1'
+  pages_read: 23-38
+  text: complete
+  visuals: needs_manual_review
+  equation_images: needs_manual_review
+- id: '2'
+  pages_read: 39-70
+  text: complete
+  visuals: needs_manual_review
+  equation_images: needs_manual_review
+- id: '3'
+  pages_read: 71-92
+  text: complete
+  visuals: needs_manual_review
+  equation_images: needs_manual_review
+- id: '4'
+  pages_read: 93-116
+  text: complete
+  visuals: needs_manual_review
+  equation_images: needs_manual_review
+- id: '5'
+  pages_read: 117-152
+  text: complete
+  visuals: needs_manual_review
+  equation_images: needs_manual_review
+- id: '6'
+  pages_read: 153-176
+  text: complete
+  visuals: needs_manual_review
+  equation_images: needs_manual_review
+- id: '7'
+  pages_read: 177-208
+  text: complete
+  visuals: needs_manual_review
+  equation_images: needs_manual_review
+appendices:
+  A: indexed with short notes
+  B: complete
+remaining:
+- Compare figures, code listings and equations with the original PDF
+- Resolve items in validation/manual-review.md

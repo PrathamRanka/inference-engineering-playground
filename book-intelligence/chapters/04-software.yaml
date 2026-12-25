@@ -1,0 +1,1177 @@
+chapter:
+  id: '04'
+  number: 4
+  title: Software
+  source_pages:
+    start: 93
+    end: 116
+  introduction:
+    id: '4'
+    title: Software
+    source_pages:
+      start: 93
+      end: 116
+    concepts:
+    - id: c-inference-software-stack
+      name: Inference software stack
+      category: stack
+      definition_summary: CUDA, frameworks, engines, Dynamo at rising abstraction
+      original_definition_excerpt: ''
+      source_page: 95
+      related_concepts: []
+    theory:
+      mechanisms:
+      - 'Key players: NVIDIA, Hugging Face, Linux Foundation, LMSYS Org'
+      why_it_matters: Software moves much faster than hardware
+      limitations_and_assumptions:
+      - New models may require nightly builds
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Order the stack by abstraction
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+  sections:
+  - id: '4.1'
+    title: CUDA
+    source_pages:
+      start: 96
+      end: 101
+    concepts:
+    - id: c-cuda
+      name: CUDA
+      category: platform
+      definition_summary: NVIDIA's parallel computing platform and programming model
+      original_definition_excerpt: ''
+      source_page: 96
+      related_concepts:
+      - CUDA kernel
+      - CUDA graph
+      - CUDA driver
+      - CUDA runtime
+    - id: c-cuda-kernel
+      name: CUDA kernel
+      category: programming
+      definition_summary: User-defined parallel function on the GPU
+      original_definition_excerpt: ''
+      source_page: 96
+      related_concepts:
+      - CUDA
+      - CUDA graph
+      - CUDA driver
+      - CUDA runtime
+    - id: c-cuda-graph
+      name: CUDA graph
+      category: programming
+      definition_summary: DAG of kernels and GPU operations for repeated workflows
+      original_definition_excerpt: ''
+      source_page: 96
+      related_concepts:
+      - CUDA
+      - CUDA kernel
+      - CUDA driver
+      - CUDA runtime
+    - id: c-cuda-driver
+      name: CUDA driver
+      category: programming
+      definition_summary: Low-level application–GPU interface
+      original_definition_excerpt: ''
+      source_page: 96
+      related_concepts:
+      - CUDA
+      - CUDA kernel
+      - CUDA graph
+      - CUDA runtime
+    - id: c-cuda-runtime
+      name: CUDA runtime
+      category: programming
+      definition_summary: Developer API for launching kernels and managing memory
+      original_definition_excerpt: ''
+      source_page: 96
+      related_concepts:
+      - CUDA
+      - CUDA kernel
+      - CUDA graph
+      - CUDA driver
+    - id: c-nvcc
+      name: nvcc
+      category: tool
+      definition_summary: Compiler splitting CPU and GPU code
+      original_definition_excerpt: ''
+      source_page: 97
+      related_concepts:
+      - CUDA
+      - CUDA kernel
+      - CUDA graph
+      - CUDA driver
+    theory:
+      mechanisms:
+      - Written mostly in C++; CUDA itself is not a language
+      why_it_matters: Foundation of NVIDIA's AI ecosystem
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - Parallel kernels replace sequential loops
+      - Same math (attention) can need tens of thousands of lines to be memory efficient
+    formulas: []
+    examples:
+    - description: Kernel doubling every array element
+      concept: Parallel kernel
+      numerical_inputs:
+      - array of length n
+      outcome: Elements processed simultaneously
+      source_page: 97
+    figures:
+    - fig-04-001
+    tables: []
+    prerequisites:
+    - 3.1.1
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Explain kernel, graph, driver, runtime
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 4.1.1
+      title: CUDA Kernels for Inference
+      source_pages:
+        start: 98
+        end: 98
+      concepts:
+      - id: c-blas
+        name: BLAS
+        category: library_spec
+        definition_summary: Standard linear algebra operations specification
+        original_definition_excerpt: ''
+        source_page: 98
+        related_concepts:
+        - cuBLAS
+        - cuDNN
+        - GEMM
+        - CUTLASS
+      - id: c-cublas
+        name: cuBLAS
+        category: library
+        definition_summary: CUDA implementation of BLAS
+        original_definition_excerpt: ''
+        source_page: 98
+        related_concepts:
+        - BLAS
+        - cuDNN
+        - GEMM
+        - CUTLASS
+      - id: c-cudnn
+        name: cuDNN
+        category: library
+        definition_summary: CUDA neural network primitives
+        original_definition_excerpt: ''
+        source_page: 98
+        related_concepts:
+        - BLAS
+        - cuBLAS
+        - GEMM
+        - CUTLASS
+      - id: c-gemm
+        name: GEMM
+        category: operation
+        definition_summary: General matrix-matrix multiplication; most used in inference
+        original_definition_excerpt: ''
+        source_page: 98
+        related_concepts:
+        - BLAS
+        - cuBLAS
+        - cuDNN
+        - CUTLASS
+      - id: c-cutlass
+        name: CUTLASS
+        category: library
+        definition_summary: C++ templates for high-performance kernels
+        original_definition_excerpt: ''
+        source_page: 98
+        related_concepts:
+        - BLAS
+        - cuBLAS
+        - cuDNN
+        - GEMM
+      - id: c-cute
+        name: CuTe
+        category: library
+        definition_summary: Tiled tensor operation abstractions
+        original_definition_excerpt: ''
+        source_page: 98
+        related_concepts:
+        - BLAS
+        - cuBLAS
+        - cuDNN
+        - GEMM
+      - id: c-flashinfer
+        name: FlashInfer
+        category: library
+        definition_summary: LLM kernels including attention and fused sampling
+        original_definition_excerpt: ''
+        source_page: 98
+        related_concepts:
+        - BLAS
+        - cuBLAS
+        - cuDNN
+        - GEMM
+      theory:
+        mechanisms:
+        - Start from existing libraries; write shape- or architecture-specific GEMMs only when needed
+        why_it_matters: Kernel writing does not start from scratch
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '4.1'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Pick a library for a kernel need
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 4.1.2
+      title: CUDA Kernel Selection
+      source_pages:
+        start: 98
+        end: 100
+      concepts:
+      - id: c-kernel-selection
+        name: Kernel selection
+        category: optimization
+        definition_summary: Choosing the best kernel among options
+        original_definition_excerpt: ''
+        source_page: 98
+        related_concepts:
+        - DeepGEMM
+      - id: c-deepgemm
+        name: DeepGEMM
+        category: library
+        definition_summary: DeepSeek FP8 GEMM kernels for Hopper, later Blackwell
+        original_definition_excerpt: ''
+        source_page: 99
+        related_concepts:
+        - Kernel selection
+      theory:
+        mechanisms:
+        - Mostly automatic in frameworks and engines; manual plugins for critical steps
+        why_it_matters: Kernels hard-code hardware details
+        limitations_and_assumptions:
+        - Kernels do not port cleanly across generations
+        - Manual plugins need compatibility checks
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: Upgrading from Hopper to B200 with a DeepGEMM plugin
+        concept: Kernel portability
+        numerical_inputs: []
+        outcome: Swap back, wait for support, or port
+        source_page: 99
+      figures: []
+      tables: []
+      prerequisites:
+      - 4.1.1
+      - '3.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Spot a kernel compatibility risk
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 4.1.3
+      title: Reducing Memory Accesses with Kernel Fusion
+      source_pages:
+        start: 100
+        end: 101
+      concepts:
+      - id: c-kernel-fusion
+        name: Kernel fusion
+        category: optimization
+        definition_summary: Re-implementing several kernels as one to avoid memory round trips
+        original_definition_excerpt: ''
+        source_page: 100
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Compilers fuse simple cases; complex ones like FlashAttention are hand fused; common pattern
+          is matmul + bias + activation
+        why_it_matters: Intermediate writes and reads waste bandwidth, critical in decode
+        limitations_and_assumptions:
+        - Real fusion is more complex than the toy case
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: multiply_by_2 then multiply_by_3 fused to multiply_by_6
+        concept: Kernel fusion
+        numerical_inputs:
+        - '[1,2,3]'
+        outcome: '[6,12,18] with one read and one write instead of two each'
+        source_page: 100
+      figures:
+      - fig-04-002
+      tables: []
+      prerequisites:
+      - '4.1'
+      - '2.4'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Count memory trips before and after fusion
+      playground_opportunities:
+      - pg-fusion
+      extraction_status: text_complete_visuals_pending
+  - id: '4.2'
+    title: Deep Learning Frameworks and Libraries
+    source_pages:
+      start: 101
+      end: 105
+    concepts:
+    - id: c-deep-learning-framework
+      name: Deep learning framework
+      category: software
+      definition_summary: Bridge between raw CUDA and inference engines
+      original_definition_excerpt: ''
+      source_page: 101
+      related_concepts:
+      - TensorFlow
+      - JAX
+    - id: c-tensorflow
+      name: TensorFlow
+      category: software
+      definition_summary: 2010s ML framework, now out of favour
+      original_definition_excerpt: ''
+      source_page: 101
+      related_concepts:
+      - Deep learning framework
+      - JAX
+    - id: c-jax
+      name: JAX
+      category: software
+      definition_summary: Simpler research framework
+      original_definition_excerpt: ''
+      source_page: 101
+      related_concepts:
+      - Deep learning framework
+      - TensorFlow
+    theory:
+      mechanisms:
+      - PyTorch is the clear leader
+      why_it_matters: Middle layer used in training and inference
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites:
+    - '4.1'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Place frameworks in the stack
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 4.2.1
+      title: PyTorch
+      source_pages:
+        start: 102
+        end: 103
+      concepts:
+      - id: c-pytorch
+        name: PyTorch
+        category: framework
+        definition_summary: Python tensor library underlying generative AI training and inference
+        original_definition_excerpt: ''
+        source_page: 102
+        related_concepts:
+        - autograd
+        - torch.compile
+      - id: c-autograd
+        name: autograd
+        category: framework_feature
+        definition_summary: Automatic gradient computation
+        original_definition_excerpt: ''
+        source_page: 103
+        related_concepts:
+        - PyTorch
+        - torch.compile
+      - id: c-torch-compile
+        name: torch.compile
+        category: compilation
+        definition_summary: Targets a GPU and applies kernel selection and fusion
+        original_definition_excerpt: ''
+        source_page: 103
+        related_concepts:
+        - PyTorch
+        - autograd
+      theory:
+        mechanisms:
+        - Write Python, drop to CUDA via plugin kernels when needed
+        why_it_matters: Balances automatic optimization with control
+        limitations_and_assumptions:
+        - torch.compile cannot fuse plugin kernels, limiting LLM use
+        - Rare architectures may need rewrites to compile
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures:
+      - fig-04-003
+      tables: []
+      prerequisites:
+      - '4.2'
+      - 4.1.3
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Decide when compilation helps
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 4.2.2
+      title: Model File Formats
+      source_pages:
+        start: 103
+        end: 104
+      concepts:
+      - id: c-safetensors
+        name: safetensors
+        category: file_format
+        definition_summary: Weights-only format without executable code, memory-mappable
+        original_definition_excerpt: ''
+        source_page: 103
+        related_concepts:
+        - bin
+        - ONNX
+        - Memory mapping
+      - id: c-bin
+        name: bin
+        category: file_format
+        definition_summary: General format that may execute code on load
+        original_definition_excerpt: ''
+        source_page: 103
+        related_concepts:
+        - safetensors
+        - ONNX
+        - Memory mapping
+      - id: c-onnx
+        name: ONNX
+        category: file_format
+        definition_summary: Stores weights together with the execution graph
+        original_definition_excerpt: ''
+        source_page: 104
+        related_concepts:
+        - safetensors
+        - bin
+        - Memory mapping
+      - id: c-memory-mapping
+        name: Memory mapping
+        category: technique
+        definition_summary: Load files without allocating all memory
+        original_definition_excerpt: ''
+        source_page: 104
+        related_concepts:
+        - safetensors
+        - bin
+        - ONNX
+      theory:
+        mechanisms:
+        - Large models are sharded over dozens of files
+        why_it_matters: Format affects safety, load speed and portability
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites: []
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Choose safetensors or ONNX
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 4.2.3
+      title: ONNX Runtime and TensorRT
+      source_pages:
+        start: 104
+        end: 105
+      concepts:
+      - id: c-onnx-runtime
+        name: ONNX Runtime
+        category: runtime
+        definition_summary: Open runtime executing ONNX across many GPUs
+        original_definition_excerpt: ''
+        source_page: 104
+        related_concepts:
+        - TensorRT
+        - Multi-Latent Attention (MLA)
+      - id: c-tensorrt
+        name: TensorRT
+        category: runtime
+        definition_summary: NVIDIA compiler/runtime, NVIDIA only
+        original_definition_excerpt: ''
+        source_page: 104
+        related_concepts:
+        - ONNX Runtime
+        - Multi-Latent Attention (MLA)
+      - id: c-multi-latent-attention-mla
+        name: Multi-Latent Attention (MLA)
+        category: algorithm
+        definition_summary: DeepSeek V3 attention variant that is hard to export
+        original_definition_excerpt: ''
+        source_page: 104
+        related_concepts:
+        - ONNX Runtime
+        - TensorRT
+      theory:
+        mechanisms:
+        - Export PyTorch to ONNX, then run or compile
+        why_it_matters: Still strong for image and video models
+        limitations_and_assumptions:
+        - Export lacks some PyTorch types and operations
+        - Many teams now go straight to engines
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables:
+      - tbl-012
+      prerequisites:
+      - 4.2.2
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Compare the two runtimes
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 4.2.4
+      title: Transformers and Diffusers
+      source_pages:
+        start: 105
+        end: 105
+      concepts:
+      - id: c-transformers
+        name: Transformers
+        category: library
+        definition_summary: Hugging Face reference implementations of transformer models
+        original_definition_excerpt: ''
+        source_page: 105
+        related_concepts:
+        - Diffusers
+        - Model card
+      - id: c-diffusers
+        name: Diffusers
+        category: library
+        definition_summary: Hugging Face reference image/video pipelines
+        original_definition_excerpt: ''
+        source_page: 105
+        related_concepts:
+        - Transformers
+        - Model card
+      - id: c-model-card
+        name: Model card
+        category: artifact
+        definition_summary: Model documentation with sample code
+        original_definition_excerpt: ''
+        source_page: 105
+        related_concepts:
+        - Transformers
+        - Diffusers
+      theory:
+        mechanisms:
+        - Use for reference, I/O specs, config.json and weight download
+        why_it_matters: Learning and tinkering
+        limitations_and_assumptions:
+        - Not for large-scale production
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - 4.2.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Separate reference code from production serving
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '4.3'
+    title: Inference Engines
+    source_pages:
+      start: 105
+      end: 111
+    concepts:
+    - id: c-inference-engine
+      name: Inference engine
+      category: software
+      definition_summary: Configurable high-performance serving runtime
+      original_definition_excerpt: ''
+      source_page: 105
+      related_concepts:
+      - Continuous batching
+      - vLLM Omni
+      - SGLang Diffusion
+    - id: c-continuous-batching
+      name: Continuous batching
+      category: technique
+      definition_summary: Token-level batching built into all three engines
+      original_definition_excerpt: ''
+      source_page: 106
+      related_concepts:
+      - Inference engine
+      - vLLM Omni
+      - SGLang Diffusion
+    - id: c-vllm-omni
+      name: vLLM Omni
+      category: software
+      definition_summary: vLLM multimodal extension
+      original_definition_excerpt: ''
+      source_page: 106
+      related_concepts:
+      - Inference engine
+      - Continuous batching
+      - SGLang Diffusion
+    - id: c-sglang-diffusion
+      name: SGLang Diffusion
+      category: software
+      definition_summary: SGLang image/video extension
+      original_definition_excerpt: ''
+      source_page: 106
+      related_concepts:
+      - Inference engine
+      - Continuous batching
+      - vLLM Omni
+    theory:
+      mechanisms:
+      - 'Out of the box: continuous batching, post-training quantization, speculation, prefix caching,
+        parallelism, disaggregation'
+      why_it_matters: Engineers spend time combining techniques rather than re-implementing
+      limitations_and_assumptions:
+      - TensorRT-LLM has no image or video generation
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables:
+    - tbl-013
+    prerequisites:
+    - '4.2'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Choose an engine per deployment
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 4.3.1
+      title: vLLM
+      source_pages:
+        start: 106
+        end: 108
+      concepts:
+      - id: c-vllm
+        name: vLLM
+        category: inference_engine
+        definition_summary: Broadest hardware and model support; from UC Berkeley
+        original_definition_excerpt: ''
+        source_page: 106
+        related_concepts:
+        - vllm serve
+      - id: c-vllm-serve
+        name: vllm serve
+        category: cli
+        definition_summary: Server command configured with flags
+        original_definition_excerpt: ''
+        source_page: 107
+        related_concepts:
+        - vLLM
+      theory:
+        mechanisms:
+        - pip install or official Docker images
+        why_it_matters: Largest market share, day-zero model support
+        limitations_and_assumptions:
+        - Falls short of the best narrow-engine performance in the author's experience
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: vLLM on eight GPUs
+        concept: Engine configuration
+        numerical_inputs:
+        - 8 GPUs
+        outcome: Command shown only as an image
+        source_page: 107
+      figures:
+      - fig-04-004
+      tables: []
+      prerequisites:
+      - '4.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Say when to use vLLM
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 4.3.2
+      title: SGLang
+      source_pages:
+        start: 108
+        end: 109
+      concepts:
+      - id: c-sglang
+        name: SGLang
+        category: inference_engine
+        definition_summary: Fast backend with flexible frontend; strong for MoE
+        original_definition_excerpt: ''
+        source_page: 108
+        related_concepts:
+        - sglang.launch_server
+      - id: c-sglang-launch-server
+        name: sglang.launch_server
+        category: cli
+        definition_summary: Server launch command
+        original_definition_excerpt: ''
+        source_page: 108
+        related_concepts:
+        - SGLang
+      theory:
+        mechanisms:
+        - Components can be customised individually; diffusion pipeline abstraction for stages
+        why_it_matters: Strong throughput on large MoE, including multi-node GB200 NVL72
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: SGLang on eight GPUs
+        concept: Engine configuration
+        numerical_inputs:
+        - 8 GPUs
+        outcome: Command shown only as an image
+        source_page: 108
+      figures:
+      - fig-04-005
+      tables: []
+      prerequisites:
+      - '4.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Say when to use SGLang
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 4.3.3
+      title: TensorRT-LLM
+      source_pages:
+        start: 109
+        end: 111
+      concepts:
+      - id: c-tensorrt-llm
+        name: TensorRT-LLM
+        category: inference_engine
+        definition_summary: NVIDIA engine with highest performance and steeper learning curve
+        original_definition_excerpt: ''
+        source_page: 109
+        related_concepts:
+        - TensorRT-LLM V0 vs V1
+        - In-flight batching
+        - Chunked prefill
+        - trtllm-serve
+      - id: c-tensorrt-llm-v0-vs-v1
+        name: TensorRT-LLM V0 vs V1
+        category: versioning
+        definition_summary: V0 is a TensorRT plugin; V1 is PyTorch based
+        original_definition_excerpt: ''
+        source_page: 109
+        related_concepts:
+        - TensorRT-LLM
+        - In-flight batching
+        - Chunked prefill
+        - trtllm-serve
+      - id: c-in-flight-batching
+        name: In-flight batching
+        category: technique
+        definition_summary: NVIDIA's name for continuous batching
+        original_definition_excerpt: ''
+        source_page: 110
+        related_concepts:
+        - TensorRT-LLM
+        - TensorRT-LLM V0 vs V1
+        - Chunked prefill
+        - trtllm-serve
+      - id: c-chunked-prefill
+        name: Chunked prefill
+        category: technique
+        definition_summary: Splitting long inputs
+        original_definition_excerpt: ''
+        source_page: 110
+        related_concepts:
+        - TensorRT-LLM
+        - TensorRT-LLM V0 vs V1
+        - In-flight batching
+        - trtllm-serve
+      - id: c-trtllm-serve
+        name: trtllm-serve
+        category: cli
+        definition_summary: Server command, with config.yaml
+        original_definition_excerpt: ''
+        source_page: 110
+        related_concepts:
+        - TensorRT-LLM
+        - TensorRT-LLM V0 vs V1
+        - In-flight batching
+        - Chunked prefill
+      theory:
+        mechanisms:
+        - Performance comes from NVIDIA kernels, some closed source; best installed from official containers
+        why_it_matters: Best latency/throughput on Hopper or later
+        limitations_and_assumptions:
+        - NVIDIA only, fewer models, more engineering
+        - Check the major version
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: TensorRT-LLM on eight GPUs
+        concept: Engine configuration
+        numerical_inputs:
+        - 8 GPUs
+        outcome: Command shown only as an image
+        source_page: 110
+      figures:
+      - fig-04-006
+      tables: []
+      prerequisites:
+      - '4.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Say when to use TensorRT-LLM
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '4.4'
+    title: NVIDIA Dynamo
+    source_pages:
+      start: 111
+      end: 112
+    concepts:
+    - id: c-nvidia-dynamo
+      name: NVIDIA Dynamo
+      category: orchestration
+      definition_summary: Distributed serving layer over vLLM, SGLang or TensorRT-LLM (March 2025)
+      original_definition_excerpt: ''
+      source_page: 111
+      related_concepts:
+      - KV cache re-use
+      - Multi-node parallelism
+      - SLA-based planner
+    - id: c-kv-cache-re-use
+      name: KV cache re-use
+      category: technique
+      definition_summary: Keep KV across requests and route by prefix
+      original_definition_excerpt: ''
+      source_page: 111
+      related_concepts:
+      - NVIDIA Dynamo
+      - Multi-node parallelism
+      - SLA-based planner
+    - id: c-multi-node-parallelism
+      name: Multi-node parallelism
+      category: parallelism
+      definition_summary: Two or more nodes per replica, usually with Expert Parallelism
+      original_definition_excerpt: ''
+      source_page: 111
+      related_concepts:
+      - NVIDIA Dynamo
+      - KV cache re-use
+      - SLA-based planner
+    - id: c-sla-based-planner
+      name: SLA-based planner
+      category: orchestration
+      definition_summary: Scales prefill and decode workers to TTFT/TPS targets
+      original_definition_excerpt: ''
+      source_page: 111
+      related_concepts:
+      - NVIDIA Dynamo
+      - KV cache re-use
+      - Multi-node parallelism
+    theory:
+      mechanisms:
+      - Aggregates runtime information to adjust configuration as traffic changes
+      why_it_matters: Built for large models and traffic; Apache 2.0
+      limitations_and_assumptions:
+      - Unneeded complexity below disaggregation-scale volume
+      - Still maturing
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites:
+    - '4.3'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Decide whether Dynamo is justified
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics: []
+  - id: '4.5'
+    title: Performance Benchmarking and Load Testing
+    source_pages:
+      start: 112
+      end: 116
+    concepts:
+    - id: c-benchmarking
+      name: Benchmarking
+      category: measurement
+      definition_summary: Measuring performance under a defined workload
+      original_definition_excerpt: ''
+      source_page: 112
+      related_concepts:
+      - Shadowing
+      - Input / output sequence length (ISL/OSL)
+      - Traffic jitter
+    - id: c-shadowing
+      name: Shadowing
+      category: testing
+      definition_summary: Copying production requests to the test system
+      original_definition_excerpt: ''
+      source_page: 112
+      related_concepts:
+      - Benchmarking
+      - Input / output sequence length (ISL/OSL)
+      - Traffic jitter
+    - id: c-input-output-sequence-length-isl-osl
+      name: Input / output sequence length (ISL/OSL)
+      category: metric
+      definition_summary: Prompt and response token counts
+      original_definition_excerpt: ''
+      source_page: 113
+      related_concepts:
+      - Benchmarking
+      - Shadowing
+      - Traffic jitter
+    - id: c-traffic-jitter
+      name: Traffic jitter
+      category: testing
+      definition_summary: Randomising arrivals to mimic real use
+      original_definition_excerpt: ''
+      source_page: 113
+      related_concepts:
+      - Benchmarking
+      - Shadowing
+      - Input / output sequence length (ISL/OSL)
+    theory:
+      mechanisms:
+      - Match sequence lengths, traffic volume and pattern, request content and sampling parameters
+      why_it_matters: Without accurate benchmarks optimization cannot be verified
+      limitations_and_assumptions:
+      - Unrealistic inputs give unrealistic results
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites:
+    - '1.4'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Design a representative load test
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 4.5.1
+      title: Performance Benchmarking Tooling
+      source_pages:
+        start: 113
+        end: 114
+      concepts:
+      - id: c-genai-bench
+        name: genai-bench
+        category: tool
+        definition_summary: SGLang team CLI and dashboard benchmarker
+        original_definition_excerpt: ''
+        source_page: 113
+        related_concepts:
+        - GenAI-Perf
+        - Locust
+      - id: c-genai-perf
+        name: GenAI-Perf
+        category: tool
+        definition_summary: NVIDIA client-side latency/throughput tool
+        original_definition_excerpt: ''
+        source_page: 113
+        related_concepts:
+        - genai-bench
+        - Locust
+      - id: c-locust
+        name: Locust
+        category: tool
+        definition_summary: General open-source load tester
+        original_definition_excerpt: ''
+        source_page: 113
+        related_concepts:
+        - genai-bench
+        - GenAI-Perf
+      theory:
+        mechanisms:
+        - Eval datasets double as realistic inputs and a quality spot check
+        why_it_matters: No single setup fits all
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: HumanEval for a code completion system
+        concept: Matched eval data
+        numerical_inputs: []
+        outcome: Inputs resemble production
+        source_page: 113
+      figures: []
+      tables: []
+      prerequisites:
+      - '4.5'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Choose a benchmarking tool and dataset
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 4.5.2
+      title: Performance Benchmarking Tips
+      source_pages:
+        start: 114
+        end: 114
+      concepts:
+      - id: c-baseline-benchmark
+        name: Baseline benchmark
+        category: measurement
+        definition_summary: Reference measurement before optimizing
+        original_definition_excerpt: ''
+        source_page: 114
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Send enough traffic, repeat and average
+        - Change one variable at a time; test optimizations singly and together
+        why_it_matters: Clear attribution
+        limitations_and_assumptions:
+        - Optimizations can conflict, e.g. speculation with large batches
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '4.5'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Run a controlled experiment
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 4.5.3
+      title: Profiling Performance
+      source_pages:
+        start: 114
+        end: 116
+      concepts:
+      - id: c-profiling
+        name: Profiling
+        category: measurement
+        definition_summary: Breaking latency down to show where time goes
+        original_definition_excerpt: ''
+        source_page: 114
+        related_concepts:
+        - PyTorch Profiler
+        - Nsight Systems
+        - Nsight Compute
+      - id: c-pytorch-profiler
+        name: PyTorch Profiler
+        category: tool
+        definition_summary: Step-level CPU, GPU time and memory
+        original_definition_excerpt: ''
+        source_page: 115
+        related_concepts:
+        - Profiling
+        - Nsight Systems
+        - Nsight Compute
+      - id: c-nsight-systems
+        name: Nsight Systems
+        category: tool
+        definition_summary: System-wide tracing across GPUs
+        original_definition_excerpt: ''
+        source_page: 115
+        related_concepts:
+        - Profiling
+        - PyTorch Profiler
+        - Nsight Compute
+      - id: c-nsight-compute
+        name: Nsight Compute
+        category: tool
+        definition_summary: Per-kernel analysis
+        original_definition_excerpt: ''
+        source_page: 115
+        related_concepts:
+        - Profiling
+        - PyTorch Profiler
+        - Nsight Systems
+      theory:
+        mechanisms:
+        - Find an expensive step, fix it (e.g. fused kernel), re-run system benchmarks
+        why_it_matters: Benchmarks say how fast, profiles say why
+        limitations_and_assumptions:
+        - Unneeded for most users of optimised engines
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: Slow activations from extra memory reads
+        concept: Profile-guided fusion
+        numerical_inputs:
+        - P90 TTFT example 350 ms (p.114)
+        outcome: Fuse activation with attention
+        source_page: 115
+      figures:
+      - fig-04-007
+      tables: []
+      prerequisites:
+      - '4.5'
+      - 4.1.3
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Choose a profiler level
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending

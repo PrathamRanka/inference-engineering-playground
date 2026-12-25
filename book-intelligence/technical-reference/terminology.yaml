@@ -1,0 +1,2826 @@
+terms:
+- term: Accelerator
+  topics:
+  - '3'
+  pages:
+  - 73
+- term: Activation function
+  topics:
+  - 2.1.2
+  pages:
+  - 45
+  - 211
+  in_glossary: true
+- term: Active-active
+  topics:
+  - 7.3.3
+  pages:
+  - 197
+  - 211
+  in_glossary: true
+- term: Active-passive
+  topics:
+  - 7.3.3
+  pages:
+  - 197
+  - 211
+  in_glossary: true
+- term: Ada Lovelace
+  topics:
+  - 3.2.2
+  pages:
+  - 80
+  - 211
+  in_glossary: true
+- term: Adversarial and progressive distillation
+  topics:
+  - 2.3.2
+  pages:
+  - 59
+- term: Agent
+  topics: []
+  pages:
+  - 211
+  in_glossary: true
+- term: AI Edge SDK / ML Kit GenAI
+  topics:
+  - 3.5.2
+  pages:
+  - 91
+- term: AI-native application
+  topics:
+  - 1.2.1
+  pages:
+  - 28
+  - 211
+  in_glossary: true
+- term: All-reduce
+  topics:
+  - 5.4.1
+  pages:
+  - 145
+- term: Alternative accelerators
+  topics:
+  - '3.4'
+  pages:
+  - 87
+- term: Ampere (architecture)
+  topics: []
+  pages:
+  - 211
+  in_glossary: true
+- term: Application Programming Interface (API)
+  topics: []
+  pages:
+  - 211
+  in_glossary: true
+- term: Arithmetic (operational) intensity
+  topics:
+  - 2.4.1
+  pages:
+  - 62
+  - 211
+  in_glossary: true
+- term: ASIC
+  topics:
+  - '3.4'
+  pages:
+  - 88
+- term: Asynchronous inference
+  topics:
+  - 7.5.2
+  pages:
+  - 205
+- term: Attention
+  topics:
+  - 2.2.3
+  pages:
+  - 52
+  - 211
+  in_glossary: true
+- term: Attention kernel cost
+  topics:
+  - 2.4.2
+  pages:
+  - 64
+- term: Audio decoder
+  topics:
+  - '6.4'
+  pages:
+  - 167
+- term: Audio tokens
+  topics:
+  - '6.4'
+  pages:
+  - 167
+- term: Audit log
+  topics:
+  - 7.4.3
+  pages:
+  - 204
+- term: autograd
+  topics:
+  - 4.2.1
+  pages:
+  - 103
+- term: Automatic Speech Recognition (ASR)
+  topics:
+  - '6.3'
+  pages:
+  - 162
+  - 212
+  in_glossary: true
+- term: Autoregressive token generation
+  topics:
+  - '2'
+  pages:
+  - 41
+  - 212
+  in_glossary: true
+- term: Autoscaling
+  topics:
+  - '7.2'
+  pages:
+  - 185
+  - 212
+  in_glossary: true
+- term: Autoscaling window
+  topics:
+  - '7.2'
+  pages:
+  - 186
+  - 212
+  in_glossary: true
+- term: B200
+  topics: []
+  pages:
+  - 212
+  in_glossary: true
+- term: B300
+  topics: []
+  pages:
+  - 212
+  in_glossary: true
+- term: Bandwidth
+  topics: []
+  pages:
+  - 212
+  in_glossary: true
+- term: Baseline benchmark
+  topics:
+  - 4.5.2
+  pages:
+  - 114
+- term: Baselines
+  topics: []
+  pages:
+  - 212
+  in_glossary: true
+- term: Baseten
+  topics:
+  - '7.6'
+  pages:
+  - 208
+- term: Basic Linear Algebra Subprograms (BLAS)
+  topics: []
+  pages:
+  - 212
+  in_glossary: true
+- term: Batch
+  topics: []
+  pages:
+  - 212
+  in_glossary: true
+- term: Batch size
+  topics:
+  - 7.2.1
+  pages:
+  - 188
+- term: Batch sizing
+  topics: []
+  pages:
+  - 212
+  in_glossary: true
+- term: Batching
+  topics:
+  - '0'
+  pages:
+  - 19
+- term: Benchmark (intelligence)
+  topics: []
+  pages:
+  - 213
+  - 213
+  in_glossary: true
+- term: Benchmarking
+  topics:
+  - '4.5'
+  pages:
+  - 112
+- term: BERT-style embedder
+  topics:
+  - 6.2.1
+  pages:
+  - 160
+- term: BF16
+  topics:
+  - 5.1.1
+  pages:
+  - 121
+  - 213
+  in_glossary: true
+- term: bin
+  topics:
+  - 4.2.2
+  pages:
+  - 103
+- term: Bin packing (multi‑cloud)
+  topics: []
+  pages:
+  - 213
+  in_glossary: true
+- term: Blackwell
+  topics:
+  - 3.2.3
+  pages:
+  - 81
+  - 213
+  in_glossary: true
+- term: BLAS
+  topics:
+  - 4.1.1
+  pages:
+  - 98
+- term: Blue-green deployment
+  topics:
+  - 7.4.1
+  pages:
+  - 200
+  - 213
+  in_glossary: true
+- term: Bottleneck
+  topics:
+  - '2.4'
+  pages:
+  - 61
+- term: Cache-aware routing
+  topics:
+  - 5.3.3
+  pages:
+  - 140
+  - 213
+  in_glossary: true
+- term: CacheBlend / LMCache
+  topics:
+  - 5.3.1
+  pages:
+  - 138
+- term: Caching
+  topics:
+  - '0'
+  pages:
+  - 19
+- term: Calibration
+  topics:
+  - 5.1.2
+  pages:
+  - 125
+- term: Canary deployment
+  topics:
+  - 7.4.1
+  pages:
+  - 200
+  - 213
+  in_glossary: true
+- term: Cascading pipeline
+  topics:
+  - 6.4.2
+  pages:
+  - 168
+- term: Causal language model
+  topics:
+  - 2.2.1
+  pages:
+  - 50
+  - 213
+  in_glossary: true
+- term: Central Processing Unit (CPU)
+  topics: []
+  pages:
+  - 213
+  in_glossary: true
+- term: Chat template
+  topics:
+  - '2.2'
+  pages:
+  - 47
+  - 214
+  in_glossary: true
+- term: Chunk stitching
+  topics:
+  - 6.3.2
+  pages:
+  - 165
+- term: Chunked prefill
+  topics:
+  - 4.3.3
+  - 5.3.4
+  pages:
+  - 110
+  - 141
+  - 214
+  in_glossary: true
+- term: Classifier-free guidance
+  topics: []
+  pages:
+  - 214
+  in_glossary: true
+- term: Classifier-free guidance skipping
+  topics:
+  - 6.5.2
+  pages:
+  - 172
+- term: Client
+  topics:
+  - '7.5'
+  pages:
+  - 204
+- term: CLIP (text encoder)
+  topics: []
+  pages:
+  - 214
+  in_glossary: true
+- term: Closed model
+  topics:
+  - P
+  pages:
+  - 10
+  - 214
+  in_glossary: true
+- term: Cloud / on-premise / air-gapped
+  topics:
+  - '3'
+  pages:
+  - 73
+- term: Cold start
+  topics:
+  - 7.2.2
+  pages:
+  - 188
+  - 214
+  in_glossary: true
+- term: Combined TP and EP
+  topics:
+  - 5.4.2
+  pages:
+  - 146
+- term: ComfyUI
+  topics: []
+  pages:
+  - 214
+  in_glossary: true
+- term: Compiled engine caching
+  topics:
+  - 6.5.1
+  pages:
+  - 171
+- term: Compound AI workload
+  topics:
+  - 7.2.5
+  pages:
+  - 192
+- term: Compressed attention
+  topics:
+  - '2.5'
+  pages:
+  - 69
+- term: Compression ratio check
+  topics:
+  - 6.3.2
+  pages:
+  - 165
+- term: Compute
+  topics:
+  - '2.4'
+  pages:
+  - 61
+- term: Compute bound
+  topics:
+  - '2.4'
+  pages:
+  - 61
+  - 214
+  in_glossary: true
+- term: Concurrency target
+  topics:
+  - '7.2'
+  pages:
+  - 186
+- term: Conditional disaggregation
+  topics:
+  - 5.5.1
+  pages:
+  - 148
+- term: config.json
+  topics:
+  - 2.2.1
+  pages:
+  - 49
+- term: Container
+  topics:
+  - '7.1'
+  pages:
+  - 180
+- term: Containerization
+  topics:
+  - '7.1'
+  pages:
+  - 179
+- term: Context Parallelism
+  topics:
+  - '5.4'
+  - 6.6.2
+  pages:
+  - 144
+  - 176
+  - 214
+  in_glossary: true
+- term: Context window
+  topics:
+  - '2.2'
+  pages:
+  - 47
+  - 214
+  in_glossary: true
+- term: Continuous batching
+  topics:
+  - '4.3'
+  - 7.2.1
+  pages:
+  - 106
+  - 186
+  - 214
+  in_glossary: true
+- term: Control plane (global)
+  topics:
+  - '7.3'
+  pages:
+  - 194
+  - 215
+  in_glossary: true
+- term: ControlNet
+  topics:
+  - '2.3'
+  pages:
+  - 55
+- term: Cordoning
+  topics:
+  - 7.3.3
+  pages:
+  - 197
+- term: Core (CUDA)
+  topics: []
+  pages:
+  - 215
+  - 215
+  in_glossary: true
+- term: Cosine similarity
+  topics:
+  - 6.2.2
+  pages:
+  - 162
+- term: CPU offloading
+  topics:
+  - 3.2.5
+  pages:
+  - 83
+- term: CPX
+  topics:
+  - 3.2.4
+  pages:
+  - 82
+- term: Cross-attention
+  topics:
+  - 2.2.3
+  pages:
+  - 53
+  - 215
+  in_glossary: true
+- term: cuBLAS
+  topics:
+  - 4.1.1
+  pages:
+  - 98
+- term: CUDA
+  topics:
+  - '4.1'
+  pages:
+  - 96
+  - 215
+  in_glossary: true
+- term: CUDA Core
+  topics:
+  - 3.1.1
+  pages:
+  - 74
+- term: CUDA driver
+  topics:
+  - '4.1'
+  pages:
+  - 96
+  - 215
+  in_glossary: true
+- term: CUDA graph
+  topics:
+  - '4.1'
+  pages:
+  - 96
+  - 215
+  in_glossary: true
+- term: CUDA kernel
+  topics:
+  - '4.1'
+  pages:
+  - 96
+  - 215
+  in_glossary: true
+- term: CUDA runtime
+  topics:
+  - '4.1'
+  pages:
+  - 96
+  - 215
+  in_glossary: true
+- term: cuDNN
+  topics:
+  - 4.1.1
+  pages:
+  - 98
+- term: CuTe
+  topics:
+  - 4.1.1
+  pages:
+  - 98
+  - 215
+  in_glossary: true
+- term: CUTLASS
+  topics:
+  - 4.1.1
+  pages:
+  - 98
+  - 215
+  in_glossary: true
+- term: Data residency
+  topics:
+  - 7.3.4
+  pages:
+  - 198
+- term: Data sovereignty
+  topics:
+  - 1.2.3
+  pages:
+  - 30
+  - 216
+  in_glossary: true
+- term: Datacenter / workstation / personal GPUs
+  topics:
+  - '3'
+  pages:
+  - 73
+- term: Decode
+  topics:
+  - '2.2'
+  pages:
+  - 48
+  - 216
+  in_glossary: true
+- term: Decode engine
+  topics:
+  - 5.5.1
+  pages:
+  - 148
+- term: Decoder
+  topics:
+  - '2.1'
+  pages:
+  - 43
+- term: Decoder head
+  topics:
+  - 5.2.2
+  pages:
+  - 132
+- term: Dedicated cost
+  topics:
+  - 7.4.2
+  pages:
+  - 201
+- term: Dedicated deployment
+  topics:
+  - '1.1'
+  pages:
+  - 26
+- term: Deep learning framework
+  topics:
+  - '4.2'
+  pages:
+  - 101
+- term: DeepGEMM
+  topics:
+  - 4.1.2
+  pages:
+  - 99
+  - 216
+  in_glossary: true
+- term: Denoising model
+  topics:
+  - '2.3'
+  pages:
+  - 55
+  - 216
+  in_glossary: true
+- term: Dense vs sparse FLOPS
+  topics:
+  - 3.1.1
+  pages:
+  - 75
+- term: Diarization
+  topics:
+  - 6.3.3
+  pages:
+  - 166
+  - 216
+  in_glossary: true
+- term: Diffusers
+  topics:
+  - 4.2.4
+  pages:
+  - 105
+  - 216
+  in_glossary: true
+- term: Diffusion transformer
+  topics:
+  - 2.3.1
+  pages:
+  - 57
+- term: Dimensionality
+  topics:
+  - '2.1'
+  pages:
+  - 42
+- term: Disaggregation
+  topics:
+  - '0'
+  - '5.5'
+  pages:
+  - 19
+  - 148
+  - 216
+  in_glossary: true
+- term: Distillation
+  topics:
+  - 1.3.3
+  pages:
+  - 33
+  - 216
+  in_glossary: true
+- term: Docker
+  topics: []
+  pages:
+  - 216
+  in_glossary: true
+- term: Dockerfile
+  topics:
+  - '7.1'
+  pages:
+  - 180
+  - 216
+  in_glossary: true
+- term: Downsampling
+  topics:
+  - '6.1'
+  pages:
+  - 158
+- term: Draft model
+  topics:
+  - 5.2.1
+  pages:
+  - 131
+- term: Draft sequence length
+  topics:
+  - '5.2'
+  pages:
+  - 130
+- term: Draft token
+  topics:
+  - '5.2'
+  pages:
+  - 129
+- term: Draft token cost
+  topics:
+  - '5.2'
+  pages:
+  - 130
+- term: DRAM
+  topics:
+  - 3.1.2
+  pages:
+  - 76
+- term: Dynamic batching
+  topics:
+  - 7.2.1
+  pages:
+  - 186
+  - 216
+  in_glossary: true
+- term: Dynamic disaggregation
+  topics:
+  - 5.5.3
+  pages:
+  - 150
+- term: Dynamic quantization
+  topics:
+  - 5.1.1
+  pages:
+  - 124
+- term: Dynamic range
+  topics:
+  - 5.1.1
+  pages:
+  - 122
+  - 216
+  in_glossary: true
+- term: E4M3
+  topics:
+  - 5.1.1
+  pages:
+  - 123
+- term: EAGLE
+  topics:
+  - 5.2.3
+  pages:
+  - 133
+  - 217
+  in_glossary: true
+- term: Elo (quality meta‑metric)
+  topics: []
+  pages:
+  - 217
+  in_glossary: true
+- term: Elo rating
+  topics:
+  - 1.3.1
+  pages:
+  - 32
+- term: Embedding dimensionality
+  topics:
+  - 6.2.1
+  pages:
+  - 160
+- term: Embedding layer
+  topics:
+  - 2.2.2
+  pages:
+  - 50
+- term: Embedding model
+  topics:
+  - '6.2'
+  pages:
+  - 159
+  - 217
+  in_glossary: true
+- term: Encoder
+  topics:
+  - '2.1'
+  pages:
+  - 43
+  - 217
+  in_glossary: true
+- term: End-to-end latency
+  topics:
+  - 1.4.2
+  pages:
+  - 37
+- term: Engine cache
+  topics:
+  - 7.2.2
+  pages:
+  - 190
+- term: EP16
+  topics:
+  - 5.4.3
+  pages:
+  - 147
+- term: EP8 notation
+  topics:
+  - 5.4.2
+  pages:
+  - 145
+- term: Error accumulation
+  topics:
+  - 2.3.3
+  pages:
+  - 60
+- term: Evals
+  topics:
+  - 1.3.1
+  pages:
+  - 31
+  - 217
+  in_glossary: true
+- term: Expert Parallelism
+  topics:
+  - 2.2.4
+  - '5.4'
+  pages:
+  - 54
+  - 143
+  - 217
+  in_glossary: true
+- term: Expert router
+  topics:
+  - 2.2.4
+  pages:
+  - 54
+- term: Feed-forward network
+  topics:
+  - 2.2.2
+  pages:
+  - 51
+- term: Few-step image generation
+  topics:
+  - 2.3.2
+  pages:
+  - 59
+  - 217
+  in_glossary: true
+- term: Feynman
+  topics:
+  - 3.2.4
+  pages:
+  - 82
+  - 217
+  in_glossary: true
+- term: Fine-tuning
+  topics:
+  - 1.3.2
+  pages:
+  - 32
+  - 217
+  in_glossary: true
+- term: Five techniques
+  topics:
+  - '5'
+  pages:
+  - 120
+- term: FlashAttention
+  topics:
+  - '2.5'
+  pages:
+  - 68
+  - 217
+  in_glossary: true
+- term: FlashAttention 3
+  topics:
+  - 3.2.1
+  pages:
+  - 80
+- term: FlashAttention 4
+  topics:
+  - 3.2.3
+  pages:
+  - 81
+- term: FlashInfer
+  topics:
+  - 4.1.1
+  pages:
+  - 98
+- term: Floating-point data formats
+  topics: []
+  pages:
+  - 217
+  in_glossary: true
+- term: FLOPS
+  topics:
+  - 3.1.1
+  pages:
+  - 75
+  - 218
+  in_glossary: true
+- term: Foundation model
+  topics:
+  - 1.3.2
+  pages:
+  - 32
+  - 218
+  in_glossary: true
+- term: Foundation model API
+  topics:
+  - '1.2'
+  pages:
+  - 28
+- term: Foundation Models / Core ML
+  topics:
+  - 3.5.2
+  pages:
+  - 91
+- term: FP4
+  topics:
+  - 3.2.3
+  pages:
+  - 81
+- term: FP8
+  topics:
+  - 5.1.1
+  pages:
+  - 121
+- term: FP8 Tensor Core
+  topics:
+  - 3.2.1
+  pages:
+  - 79
+- term: Framewise video generation
+  topics:
+  - 2.3.3
+  pages:
+  - 59
+- term: Function calling
+  topics: []
+  pages:
+  - 218
+  in_glossary: true
+- term: G1–G4 tiers
+  topics:
+  - 5.3.2
+  pages:
+  - 139
+- term: Gated attention
+  topics:
+  - '2.5'
+  pages:
+  - 69
+- term: GB200
+  topics: []
+  pages:
+  - 218
+  in_glossary: true
+- term: GEMM
+  topics:
+  - 4.1.1
+  pages:
+  - 98
+- term: genai-bench
+  topics:
+  - 4.5.1
+  pages:
+  - 113
+- term: GenAI-Perf
+  topics:
+  - 4.5.1
+  pages:
+  - 113
+- term: General matrix-matrix multiplication (GEMM)
+  topics: []
+  pages:
+  - 218
+  in_glossary: true
+- term: Generative AI
+  topics: []
+  pages:
+  - 218
+  in_glossary: true
+- term: Generative Pretrained Transformer (GPT)
+  topics: []
+  pages:
+  - 218
+  in_glossary: true
+- term: Geo-aware load balancing
+  topics:
+  - 7.3.2
+  pages:
+  - 196
+- term: GGUF
+  topics:
+  - 5.1.1
+  pages:
+  - 124
+- term: GH200
+  topics: []
+  pages:
+  - 218
+  in_glossary: true
+- term: Global KV cache
+  topics:
+  - 5.3.3
+  pages:
+  - 140
+- term: Goodhart's Law
+  topics:
+  - 1.3.1
+  pages:
+  - 32
+  - 218
+  in_glossary: true
+- term: GPU
+  topics:
+  - '3.1'
+  pages:
+  - 74
+- term: GPU architecture generation
+  topics:
+  - '3.2'
+  pages:
+  - 78
+- term: GPU model number
+  topics:
+  - '3.2'
+  pages:
+  - 78
+- term: GPU node
+  topics: []
+  pages:
+  - 218
+  in_glossary: true
+- term: Grace CPU
+  topics:
+  - 3.2.5
+  pages:
+  - 82
+  - 218
+  in_glossary: true
+- term: Granularity
+  topics:
+  - 5.1.1
+  pages:
+  - 122
+- term: Graphics Processing Unit (GPU)
+  topics: []
+  pages:
+  - 219
+  in_glossary: true
+- term: gRPC
+  topics:
+  - 7.5.3
+  pages:
+  - 206
+- term: Guidance scale
+  topics:
+  - '2.3'
+  pages:
+  - 56
+- term: Hardware failure rate
+  topics:
+  - 7.3.3
+  pages:
+  - 196
+- term: HBM3 / HBM3e / HBM4
+  topics:
+  - 3.1.2
+  pages:
+  - 76
+- term: Head (attention)
+  topics: []
+  pages:
+  - 219
+  in_glossary: true
+- term: Hidden state
+  topics:
+  - '2.1'
+  pages:
+  - 42
+- term: High-Bandwidth Memory (HBM)
+  topics: []
+  pages:
+  - 219
+  in_glossary: true
+- term: Hopper
+  topics:
+  - 3.2.1
+  pages:
+  - 79
+  - 219
+  in_glossary: true
+- term: Hybrid model
+  topics:
+  - '2.5'
+  pages:
+  - 69
+- term: Hyperscaler
+  topics: []
+  pages:
+  - 219
+  in_glossary: true
+- term: Hyperscaler / neocloud / reseller
+  topics:
+  - 7.3.1
+  pages:
+  - 195
+- term: Image
+  topics:
+  - '7.1'
+  pages:
+  - 180
+- term: Image generation model
+  topics:
+  - '6.5'
+  pages:
+  - 170
+- term: Image generation pipeline
+  topics: []
+  pages:
+  - 219
+  in_glossary: true
+- term: Image layers
+  topics:
+  - '7.1'
+  pages:
+  - 180
+- term: In-flight batching
+  topics:
+  - 4.3.3
+  pages:
+  - 110
+  - 220
+  in_glossary: true
+- term: Independent component scaling
+  topics:
+  - 7.2.5
+  pages:
+  - 192
+- term: Inference
+  topics:
+  - '0'
+  pages:
+  - 17
+  - 219
+  in_glossary: true
+- term: Inference engine
+  topics:
+  - '4.3'
+  pages:
+  - 105
+  - 219
+  in_glossary: true
+- term: Inference platform
+  topics:
+  - '1.2'
+  pages:
+  - 28
+- term: Inference software stack
+  topics:
+  - '4'
+  pages:
+  - 95
+- term: Inference time
+  topics:
+  - 1.4.2
+  pages:
+  - 37
+- term: InfiniBand
+  topics:
+  - 3.3.1
+  pages:
+  - 84
+  - 219
+  in_glossary: true
+- term: Infinity
+  topics:
+  - 6.2.2
+  pages:
+  - 161
+- term: Infrastructure
+  topics:
+  - '0'
+  pages:
+  - 17
+- term: Input / output sequence length (ISL/OSL)
+  topics:
+  - '4.5'
+  pages:
+  - 113
+- term: Input sequence
+  topics: []
+  pages:
+  - 219
+  in_glossary: true
+- term: Input Sequence Length (ISL)
+  topics: []
+  pages:
+  - 219
+  in_glossary: true
+- term: Instance
+  topics:
+  - '3.3'
+  pages:
+  - 83
+  - 219
+  in_glossary: true
+- term: INT8 / INT4
+  topics:
+  - 5.1.1
+  pages:
+  - 121
+- term: Integer data formats
+  topics: []
+  pages:
+  - 220
+  in_glossary: true
+- term: Intelligence benchmark
+  topics:
+  - 1.3.1
+  pages:
+  - 32
+- term: Inter-token latency (ITL)
+  topics:
+  - '1.4'
+  pages:
+  - 35
+  - 220
+  in_glossary: true
+- term: Iterative denoising
+  topics:
+  - '2'
+  pages:
+  - 41
+  - 220
+  in_glossary: true
+- term: JAX
+  topics:
+  - '4.2'
+  pages:
+  - 101
+- term: Jitter traffic (bench)
+  topics: []
+  pages:
+  - 220
+  in_glossary: true
+- term: Kernel fusion
+  topics:
+  - 4.1.3
+  pages:
+  - 100
+  - 220
+  in_glossary: true
+- term: Kernel selection
+  topics:
+  - 4.1.2
+  pages:
+  - 98
+- term: Keys (K)
+  topics:
+  - 2.2.3
+  pages:
+  - 52
+- term: Kubernetes
+  topics:
+  - '7.2'
+  pages:
+  - 184
+- term: KV cache
+  topics:
+  - 2.2.3
+  - '5.3'
+  pages:
+  - 53
+  - 136
+  - 220
+  in_glossary: true
+- term: KV cache offloading
+  topics:
+  - 5.3.2
+  pages:
+  - 139
+- term: KV cache re-use
+  topics:
+  - '4.4'
+  pages:
+  - 111
+- term: KVBM (KV Block Manager)
+  topics:
+  - 5.3.2
+  pages:
+  - 140
+- term: L0, L1, L2 cache
+  topics:
+  - 3.1.2
+  pages:
+  - 76
+- term: L0/L1/L2 caches (GPU)
+  topics: []
+  pages:
+  - 220
+  in_glossary: true
+- term: Large Language Model (LLM)
+  topics: []
+  pages:
+  - 220
+  in_glossary: true
+- term: Latency budget
+  topics:
+  - '1'
+  pages:
+  - 26
+- term: Latency percentile
+  topics:
+  - 1.4.1
+  pages:
+  - 36
+- term: Latency percentiles
+  topics: []
+  pages:
+  - 220
+  in_glossary: true
+- term: Latent consistency
+  topics:
+  - 2.3.2
+  pages:
+  - 59
+  - 220
+  in_glossary: true
+- term: Latent space
+  topics:
+  - '2.3'
+  pages:
+  - 55
+  - 221
+  in_glossary: true
+- term: Layer
+  topics:
+  - '2.1'
+  pages:
+  - 42
+- term: Linear attention
+  topics:
+  - '2.5'
+  pages:
+  - 69
+- term: Linear layer
+  topics:
+  - 2.1.1
+  pages:
+  - 44
+- term: LLM
+  topics: []
+  pages:
+  - 221
+  in_glossary: true
+- term: LLM-based embedder
+  topics:
+  - 6.2.1
+  pages:
+  - 160
+- term: LM head
+  topics:
+  - 2.2.2
+  pages:
+  - 50
+- term: Load balancer
+  topics:
+  - 7.2.3
+  pages:
+  - 190
+- term: Load testing
+  topics:
+  - '7.4'
+  pages:
+  - 199
+  - 221
+  in_glossary: true
+- term: Local (edge / on-device) inference
+  topics:
+  - '3.5'
+  pages:
+  - 89
+  - 221
+  in_glossary: true
+- term: Locust
+  topics:
+  - 4.5.1
+  pages:
+  - 113
+- term: Log-Mel spectrogram
+  topics:
+  - '6.3'
+  pages:
+  - 163
+- term: Logit biasing
+  topics:
+  - '2.2'
+  pages:
+  - 49
+  - 221
+  in_glossary: true
+- term: Logits
+  topics:
+  - '2.2'
+  pages:
+  - 48
+  - 221
+  in_glossary: true
+- term: Long context
+  topics:
+  - 5.3.4
+  pages:
+  - 141
+- term: Lookahead Decoding
+  topics:
+  - 5.2.4
+  pages:
+  - 135
+  - 221
+  in_glossary: true
+- term: LoRA
+  topics:
+  - 2.2.1
+  pages:
+  - 49
+  - 221
+  in_glossary: true
+- term: LoRA-aware routing
+  topics:
+  - 7.2.3
+  pages:
+  - 191
+- term: Machine learning (ML)
+  topics: []
+  pages:
+  - 221
+  in_glossary: true
+- term: Mamba / state-space model
+  topics:
+  - '2.5'
+  pages:
+  - 69
+- term: Manual testing
+  topics:
+  - '7.4'
+  pages:
+  - 199
+- term: Masked language model
+  topics:
+  - 2.2.1
+  pages:
+  - 50
+- term: Matmul
+  topics:
+  - 2.1.1
+  pages:
+  - 44
+  - 221
+  in_glossary: true
+- term: Matrix Multiply and Accumulate (MMA)
+  topics:
+  - 3.1.1
+  pages:
+  - 75
+- term: Matryoshka representation
+  topics:
+  - 6.2.1
+  pages:
+  - 161
+- term: Matryoshka representations (embeddings)
+  topics: []
+  pages:
+  - 221
+  in_glossary: true
+- term: Medusa
+  topics:
+  - 5.2.2
+  pages:
+  - 132
+  - 221
+  in_glossary: true
+- term: Memory bandwidth
+  topics:
+  - '2.4'
+  pages:
+  - 61
+- term: Memory bound
+  topics:
+  - '2.4'
+  pages:
+  - 61
+- term: Memory mapping
+  topics:
+  - 4.2.2
+  pages:
+  - 104
+- term: Microscaling formats
+  topics:
+  - 3.2.3
+  pages:
+  - 81
+  - 221
+  in_glossary: true
+- term: Min / max replicas
+  topics:
+  - '7.2'
+  pages:
+  - 186
+- term: Mixture of Experts (MoE)
+  topics:
+  - 2.2.4
+  pages:
+  - 53
+  - 222
+  in_glossary: true
+- term: Modality
+  topics:
+  - '6'
+  pages:
+  - 155
+- term: Model architecture
+  topics:
+  - 2.2.1
+  pages:
+  - 49
+- term: Model card
+  topics:
+  - 4.2.4
+  pages:
+  - 105
+- term: Model parallelism
+  topics:
+  - '5.4'
+  pages:
+  - 142
+  - 222
+  in_glossary: true
+- term: Model selection
+  topics:
+  - '1.3'
+  pages:
+  - 31
+- term: Multi-cloud capacity management
+  topics:
+  - '7.3'
+  pages:
+  - 193
+  - 222
+  in_glossary: true
+- term: Multi-head attention
+  topics:
+  - 2.2.3
+  pages:
+  - 52
+- term: Multi-Instance GPU (MIG)
+  topics:
+  - 3.3.2
+  pages:
+  - 86
+  - 222
+  in_glossary: true
+- term: Multi-latent attention
+  topics:
+  - '2.5'
+  - 4.2.3
+  pages:
+  - 69
+  - 104
+- term: Multi-node inference
+  topics:
+  - 5.4.3
+  pages:
+  - 146
+  - 222
+  in_glossary: true
+- term: Multi-node parallelism
+  topics:
+  - '4.4'
+  pages:
+  - 111
+- term: MXFP8 / MXFP4
+  topics:
+  - 5.1.1
+  pages:
+  - 124
+- term: N-gram dictionary
+  topics:
+  - 5.2.4
+  pages:
+  - 134
+- term: N-gram speculation
+  topics:
+  - 5.2.4
+  pages:
+  - 134
+  - 223
+  in_glossary: true
+- term: Native number format
+  topics:
+  - '5.1'
+  pages:
+  - 120
+- term: Negative prompt
+  topics:
+  - '2.3'
+  pages:
+  - 56
+- term: Neocloud
+  topics: []
+  pages:
+  - 222
+  in_glossary: true
+- term: Network density
+  topics:
+  - 2.2.4
+  pages:
+  - 53
+- term: Neural audio codec
+  topics: []
+  pages:
+  - 222
+  in_glossary: true
+- term: NIC
+  topics:
+  - 3.3.1
+  pages:
+  - 84
+- term: NIM
+  topics:
+  - 7.1.2
+  pages:
+  - 183
+  - 222
+  in_glossary: true
+- term: NIXL
+  topics:
+  - 5.5.3
+  pages:
+  - 150
+- term: Node (neuron)
+  topics:
+  - '2.1'
+  - 3.3.1
+  pages:
+  - 42
+  - 84
+  - 222
+  in_glossary: true
+- term: Nsight Compute
+  topics:
+  - 4.5.3
+  pages:
+  - 115
+- term: Nsight Systems
+  topics:
+  - 4.5.3
+  pages:
+  - 115
+- term: Number of steps
+  topics:
+  - '2.3'
+  pages:
+  - 56
+- term: nvcc
+  topics:
+  - '4.1'
+  pages:
+  - 97
+- term: NVFP4
+  topics:
+  - 5.1.1
+  pages:
+  - 124
+  - 222
+  in_glossary: true
+- term: NVIDIA Dynamo
+  topics:
+  - '4.4'
+  pages:
+  - 111
+  - 222
+  in_glossary: true
+- term: NVL144 CPX
+  topics:
+  - 3.3.1
+  pages:
+  - 85
+- term: NVL72
+  topics:
+  - 3.3.1
+  pages:
+  - 85
+  - 223
+  in_glossary: true
+- term: NVLink (absence)
+  topics:
+  - 3.2.2
+  - 3.3.1
+  pages:
+  - 80
+  - 84
+  - 223
+  in_glossary: true
+- term: NVLink Chip-to-Chip
+  topics:
+  - 3.2.5
+  pages:
+  - 82
+- term: NVSwitch
+  topics:
+  - 3.3.1
+  pages:
+  - 84
+  - 223
+  in_glossary: true
+- term: Observability
+  topics:
+  - 7.4.3
+  pages:
+  - 203
+- term: OCR
+  topics:
+  - 6.1.2
+  pages:
+  - 159
+- term: Offline inference
+  topics:
+  - 1.2.2
+  pages:
+  - 29
+  - 223
+  in_glossary: true
+- term: Ollama / llama.cpp
+  topics:
+  - 3.5.1
+  pages:
+  - 90
+- term: Omni-modal model
+  topics:
+  - 6.1.2
+  pages:
+  - 159
+- term: Omni‑modal
+  topics: []
+  pages:
+  - 223
+  in_glossary: true
+- term: Online inference
+  topics:
+  - 1.2.2
+  pages:
+  - 29
+  - 223
+  in_glossary: true
+- term: ONNX
+  topics:
+  - 4.2.2
+  pages:
+  - 104
+  - 223
+  in_glossary: true
+- term: ONNX Runtime
+  topics:
+  - 4.2.3
+  pages:
+  - 104
+- term: Open model
+  topics:
+  - P
+  pages:
+  - 10
+  - 223
+  in_glossary: true
+- term: OpenAI SDK
+  topics:
+  - '7.5'
+  pages:
+  - 204
+- term: Ops:byte ratio
+  topics:
+  - 2.4.1
+  pages:
+  - 62
+- term: Orpheus TTS
+  topics:
+  - '6.4'
+  pages:
+  - 167
+- term: Out of memory (OOM)
+  topics:
+  - 3.1.2
+  pages:
+  - 77
+- term: Output sequence
+  topics: []
+  pages:
+  - 223
+  in_glossary: true
+- term: Output Sequence Length (OSL)
+  topics: []
+  pages:
+  - 223
+  in_glossary: true
+- term: Out‑of‑memory error (OOM)
+  topics: []
+  pages:
+  - 223
+  in_glossary: true
+- term: P50
+  topics:
+  - 1.4.1
+  pages:
+  - 37
+- term: P90
+  topics:
+  - 1.4.1
+  pages:
+  - 37
+- term: P95
+  topics:
+  - 1.4.1
+  pages:
+  - 37
+- term: P99
+  topics:
+  - 1.4.1
+  pages:
+  - 37
+- term: PagedAttention
+  topics:
+  - '2.5'
+  pages:
+  - 68
+  - 224
+  in_glossary: true
+- term: Parallelism
+  topics:
+  - '0'
+  pages:
+  - 19
+- term: Patch
+  topics:
+  - 2.3.1
+  pages:
+  - 57
+- term: PCIe (GPU form factor)
+  topics: []
+  pages:
+  - 224
+  in_glossary: true
+- term: Perceived TPS
+  topics:
+  - '1.4'
+  pages:
+  - 35
+  - 224
+  in_glossary: true
+- term: Perplexity
+  topics:
+  - 5.1.3
+  pages:
+  - 128
+- term: Pipeline Parallelism
+  topics:
+  - 3.2.2
+  - '5.4'
+  pages:
+  - 80
+  - 143
+  - 224
+  in_glossary: true
+- term: Post-training quantization
+  topics:
+  - '5.1'
+  pages:
+  - 120
+- term: Precision
+  topics:
+  - 5.1.1
+  pages:
+  - 122
+- term: Precision error
+  topics:
+  - '5.1'
+  pages:
+  - 121
+- term: Prefill
+  topics:
+  - '2.2'
+  pages:
+  - 47
+  - 224
+  in_glossary: true
+- term: Prefill engine
+  topics:
+  - 5.5.1
+  pages:
+  - 148
+- term: Prefill queue
+  topics:
+  - 5.5.3
+  pages:
+  - 150
+- term: Prefill-heavy traffic
+  topics:
+  - 5.5.2
+  pages:
+  - 149
+- term: Prefix
+  topics:
+  - 5.3.1
+  pages:
+  - 137
+- term: Prefix caching
+  topics:
+  - 5.3.1
+  pages:
+  - 137
+  - 224
+  in_glossary: true
+- term: Pretraining
+  topics: []
+  pages:
+  - 224
+  in_glossary: true
+- term: Production inference
+  topics:
+  - '7'
+  pages:
+  - 179
+- term: Profiling
+  topics:
+  - 4.5.3
+  pages:
+  - 114
+- term: Prompt
+  topics: []
+  pages:
+  - 224
+  in_glossary: true
+- term: pyannote
+  topics:
+  - 6.3.3
+  pages:
+  - 166
+- term: PyTorch
+  topics:
+  - 4.2.1
+  pages:
+  - 102
+- term: PyTorch compile (torch.compile)
+  topics: []
+  pages:
+  - 224
+  in_glossary: true
+- term: PyTorch Profiler
+  topics:
+  - 4.5.3
+  pages:
+  - 115
+  - 224
+  in_glossary: true
+- term: Quantization
+  topics:
+  - '0'
+  - '5.1'
+  pages:
+  - 19
+  - 120
+  - 224
+  in_glossary: true
+- term: Quantization-aware training
+  topics:
+  - 5.1.2
+  pages:
+  - 125
+  - 225
+  in_glossary: true
+- term: Queries (Q)
+  topics:
+  - 2.2.3
+  pages:
+  - 52
+- term: Queue (request)
+  topics: []
+  pages:
+  - 225
+  in_glossary: true
+- term: Queue / priority queue
+  topics:
+  - 7.2.3
+  pages:
+  - 191
+- term: Queue depth
+  topics:
+  - 7.4.3
+  pages:
+  - 203
+- term: Qwen Image
+  topics:
+  - 2.3.1
+  pages:
+  - 58
+- term: Rack
+  topics:
+  - '3'
+  pages:
+  - 73
+- term: RAG
+  topics:
+  - '6.2'
+  pages:
+  - 160
+- term: Real-Time Factor (RTF)
+  topics:
+  - 6.3.2
+  pages:
+  - 164
+  - 225
+  in_glossary: true
+- term: Registry
+  topics:
+  - '7.1'
+  pages:
+  - 180
+- term: Regulatory compliance
+  topics:
+  - 1.2.3
+  pages:
+  - 30
+- term: ReLU
+  topics:
+  - 2.1.2
+  pages:
+  - 45
+- term: Replica
+  topics:
+  - 5.3.3
+  pages:
+  - 140
+- term: Reserved / on-demand / spot
+  topics:
+  - 7.3.1
+  pages:
+  - 195
+- term: Response codes
+  topics:
+  - 7.4.3
+  pages:
+  - 203
+- term: Retrieval‑augmented generation (RAG)
+  topics: []
+  pages:
+  - 225
+  in_glossary: true
+- term: Ring attention
+  topics:
+  - 6.6.2
+  pages:
+  - 176
+  - 225
+  in_glossary: true
+- term: RMSNorm
+  topics:
+  - 6.5.1
+  pages:
+  - 171
+- term: Roofline model
+  topics:
+  - 2.4.1
+  pages:
+  - 62
+  - 225
+  in_glossary: true
+- term: RoPE
+  topics:
+  - 5.3.4
+  pages:
+  - 141
+- term: Rotary positional embeddings (RoPE)
+  topics: []
+  pages:
+  - 225
+  in_glossary: true
+- term: Round-trip time
+  topics:
+  - 6.3.1
+  pages:
+  - 163
+- term: Router
+  topics:
+  - 7.2.3
+  pages:
+  - 190
+- term: Routing (inference)
+  topics: []
+  pages:
+  - 225
+  in_glossary: true
+- term: Rubin
+  topics:
+  - 3.2.4
+  pages:
+  - 81
+  - 225
+  in_glossary: true
+- term: Runtime
+  topics:
+  - '0'
+  pages:
+  - 17
+- term: safetensors
+  topics:
+  - 4.2.2
+  pages:
+  - 103
+- term: SageAttention
+  topics:
+  - 6.6.1
+  pages:
+  - 175
+- term: Sampling (decode)
+  topics: []
+  pages:
+  - 225
+  in_glossary: true
+- term: Scale factor
+  topics:
+  - 5.1.1
+  pages:
+  - 122
+  - 225
+  in_glossary: true
+- term: Scale to zero
+  topics:
+  - 7.2.4
+  pages:
+  - 192
+  - 226
+  in_glossary: true
+- term: Scale-down delay
+  topics:
+  - '7.2'
+  pages:
+  - 186
+- term: Scaled dot-product attention
+  topics:
+  - 2.2.3
+  pages:
+  - 52
+- term: SDXL
+  topics:
+  - 2.3.1
+  pages:
+  - 57
+  - 226
+  in_glossary: true
+- term: Selective quantization
+  topics:
+  - 6.6.1
+  pages:
+  - 175
+- term: Self Forcing
+  topics:
+  - 2.3.3
+  pages:
+  - 60
+- term: Self-attention
+  topics:
+  - 2.2.3
+  pages:
+  - 53
+- term: Semantic vector space
+  topics:
+  - '6.2'
+  pages:
+  - 160
+- term: Service Level Agreement (SLA)
+  topics: []
+  pages:
+  - 226
+  in_glossary: true
+- term: Service Level Objective (SLO)
+  topics: []
+  pages:
+  - 226
+  in_glossary: true
+- term: Session re-use
+  topics:
+  - 7.5.1
+  pages:
+  - 205
+- term: SGLang
+  topics:
+  - 4.3.2
+  pages:
+  - 108
+  - 226
+  in_glossary: true
+- term: SGLang Diffusion
+  topics:
+  - '4.3'
+  pages:
+  - 106
+- term: sglang.launch_server
+  topics:
+  - 4.3.2
+  pages:
+  - 108
+- term: Shadow traffic
+  topics:
+  - '7.4'
+  pages:
+  - 199
+  - 226
+  in_glossary: true
+- term: Shadowing
+  topics:
+  - '4.5'
+  pages:
+  - 112
+- term: Shared inference
+  topics:
+  - '1.1'
+  pages:
+  - 26
+- term: Sign, exponent, mantissa
+  topics:
+  - 5.1.1
+  pages:
+  - 122
+- term: SiLU
+  topics:
+  - 2.1.2
+  pages:
+  - 45
+- term: SLA-based planner
+  topics:
+  - '4.4'
+  pages:
+  - 111
+- term: Sliding window attention
+  topics:
+  - '2.5'
+  pages:
+  - 68
+- term: SNAC
+  topics:
+  - 6.4.1
+  pages:
+  - 168
+  - 226
+  in_glossary: true
+- term: SOC 2 Type II / HIPAA
+  topics:
+  - 7.3.4
+  pages:
+  - 198
+- term: Softmax
+  topics: []
+  pages:
+  - 226
+  in_glossary: true
+- term: Sparsity (FLOPS)
+  topics: []
+  pages:
+  - 226
+  in_glossary: true
+- term: Special Function Unit (SFU)
+  topics:
+  - 3.1.1
+  pages:
+  - 75
+  - 226
+  in_glossary: true
+- term: Speculation
+  topics:
+  - '0'
+  pages:
+  - 19
+- term: Speculative decoding
+  topics:
+  - '5.2'
+  pages:
+  - 129
+  - 226
+  in_glossary: true
+- term: Speculator
+  topics:
+  - '5.2'
+  pages:
+  - 129
+- term: Speech-to-speech model
+  topics:
+  - 6.4.2
+  pages:
+  - 168
+- term: SRAM
+  topics:
+  - 3.1.2
+  pages:
+  - 76
+- term: Static batching
+  topics:
+  - 7.2.1
+  pages:
+  - 186
+- term: Stop token
+  topics:
+  - '2.2'
+  pages:
+  - 49
+- term: Streaming
+  topics:
+  - 7.5.3
+  pages:
+  - 205
+- term: Streaming Multiprocessor (SM)
+  topics:
+  - 3.1.1
+  pages:
+  - 74
+  - 226
+  in_glossary: true
+- term: Streaming transcription
+  topics:
+  - 6.3.1
+  pages:
+  - 164
+- term: Streaming TTS
+  topics:
+  - 6.4.1
+  pages:
+  - 168
+- term: Structured output
+  topics: []
+  pages:
+  - 227
+  in_glossary: true
+- term: Student model
+  topics:
+  - 1.3.3
+  pages:
+  - 33
+- term: SwiGLU
+  topics:
+  - 2.1.2
+  pages:
+  - 45
+- term: Swish
+  topics:
+  - 2.1.2
+  pages:
+  - 45
+- term: SXM (GPU form factor)
+  topics: []
+  pages:
+  - 227
+  in_glossary: true
+- term: SXM vs PCIe
+  topics:
+  - '3.3'
+  pages:
+  - 83
+- term: Target model
+  topics:
+  - '5.2'
+  pages:
+  - 129
+- term: Teacher model
+  topics:
+  - 1.3.3
+  pages:
+  - 33
+- term: TEI (Text Embedding Inference)
+  topics:
+  - 6.2.2
+  pages:
+  - 161
+- term: Temperature
+  topics:
+  - '2.2'
+  pages:
+  - 48
+  - 227
+  in_glossary: true
+- term: Tensor / channel / block level
+  topics:
+  - 5.1.1
+  pages:
+  - 123
+- term: Tensor Core
+  topics:
+  - 3.1.1
+  pages:
+  - 75
+- term: Tensor Parallelism (TP)
+  topics:
+  - '5.4'
+  pages:
+  - 143
+  - 227
+  in_glossary: true
+- term: TensorFlow
+  topics:
+  - '4.2'
+  pages:
+  - 101
+- term: TensorRT
+  topics:
+  - 4.2.3
+  pages:
+  - 104
+  - 227
+  in_glossary: true
+- term: TensorRT Model Optimizer (ModelOpt)
+  topics:
+  - 5.1.2
+  pages:
+  - 125
+- term: TensorRT-LLM
+  topics:
+  - 4.3.3
+  pages:
+  - 109
+  - 227
+  in_glossary: true
+- term: TensorRT-LLM V0 vs V1
+  topics:
+  - 4.3.3
+  pages:
+  - 109
+- term: Text encoder
+  topics:
+  - '2.3'
+  pages:
+  - 55
+- term: Text-to-speech (TTS)
+  topics:
+  - '6.4'
+  pages:
+  - 166
+- term: Thread
+  topics:
+  - 3.1.1
+  pages:
+  - 75
+  - 227
+  in_glossary: true
+- term: Throughput
+  topics: []
+  pages:
+  - 227
+  in_glossary: true
+- term: Time to first byte (TTFB)
+  topics: []
+  pages:
+  - 227
+  in_glossary: true
+- term: Time to first sentence
+  topics:
+  - '6.4'
+  pages:
+  - 167
+- term: Time to first token (TTFT)
+  topics:
+  - '1.4'
+  pages:
+  - 35
+  - 227
+  in_glossary: true
+- term: Time to first word / sentence
+  topics:
+  - '6'
+  pages:
+  - 156
+- term: Timestep-based caching
+  topics:
+  - 6.6.1
+  pages:
+  - 174
+- term: TLS handshake
+  topics:
+  - 7.5.1
+  pages:
+  - 205
+- term: Token
+  topics:
+  - '2.2'
+  pages:
+  - 46
+  - 227
+  in_glossary: true
+- term: Token acceptance rate
+  topics:
+  - '5.2'
+  pages:
+  - 130
+- term: Token-based cost
+  topics:
+  - 7.4.2
+  pages:
+  - 201
+- term: Tokenizer
+  topics:
+  - '2.2'
+  pages:
+  - 47
+  - 227
+  in_glossary: true
+- term: Tokens per second (TPS)
+  topics:
+  - '1.4'
+  pages:
+  - 35
+  - 228
+  in_glossary: true
+- term: Tooling
+  topics:
+  - '0'
+  pages:
+  - 17
+- term: Top-k
+  topics:
+  - '2.2'
+  pages:
+  - 48
+- term: Top-p
+  topics:
+  - '2.2'
+  pages:
+  - 48
+- term: Topology-aware parallelism
+  topics:
+  - '5.4'
+  pages:
+  - 143
+- term: torch.compile
+  topics:
+  - 4.2.1
+  pages:
+  - 103
+- term: Total cost of ownership (TCO)
+  topics:
+  - 7.4.2
+  pages:
+  - 203
+- term: Total TPS
+  topics:
+  - '1.4'
+  pages:
+  - 35
+- term: TP8PP2
+  topics:
+  - 5.4.3
+  pages:
+  - 147
+- term: TPU / LPU / RDU / WSE
+  topics:
+  - '3.4'
+  pages:
+  - 88
+- term: Traffic jitter
+  topics:
+  - '4.5'
+  pages:
+  - 113
+- term: Traffic-based scaling
+  topics:
+  - '7.2'
+  pages:
+  - 186
+- term: Training
+  topics:
+  - '0'
+  pages:
+  - 17
+  - 228
+  in_glossary: true
+- term: Transformer
+  topics:
+  - '2'
+  pages:
+  - 41
+  - 228
+  in_glossary: true
+- term: Transformer block
+  topics:
+  - 2.2.2
+  pages:
+  - 50
+- term: Transformer-based caching
+  topics:
+  - 6.6.1
+  pages:
+  - 174
+- term: Transformers
+  topics:
+  - 4.2.4
+  pages:
+  - 105
+  - 228
+  in_glossary: true
+- term: Triton Inference Server
+  topics: []
+  pages:
+  - 228
+  in_glossary: true
+- term: trtllm-serve
+  topics:
+  - 4.3.3
+  pages:
+  - 110
+- term: TTFB
+  topics:
+  - '6.4'
+  pages:
+  - 167
+- term: Type
+  topics:
+  - 5.1.1
+  pages:
+  - 122
+- term: Unified memory
+  topics:
+  - 3.5.1
+  pages:
+  - 90
+- term: Unit economics
+  topics:
+  - '1'
+  pages:
+  - 26
+- term: Usage patterns
+  topics:
+  - '1'
+  pages:
+  - 26
+- term: User privacy
+  topics:
+  - 1.2.3
+  pages:
+  - 30
+- term: Utilization-based scaling
+  topics:
+  - '7.2'
+  pages:
+  - 185
+- term: VAE (variational autoencoder)
+  topics: []
+  pages:
+  - 228
+  in_glossary: true
+- term: Values (V)
+  topics:
+  - 2.2.3
+  pages:
+  - 52
+- term: Variational Autoencoder (VAE)
+  topics:
+  - '2.3'
+  pages:
+  - 55
+- term: Vector database
+  topics:
+  - '6.2'
+  pages:
+  - 160
+  - 228
+  in_glossary: true
+- term: Vector similarity
+  topics: []
+  pages:
+  - 228
+  in_glossary: true
+- term: Vera CPU
+  topics:
+  - 3.2.5
+  pages:
+  - 82
+  - 228
+  in_glossary: true
+- term: Version pinning
+  topics:
+  - 7.1.1
+  pages:
+  - 182
+- term: Vertical AI-native application
+  topics:
+  - '1.2'
+  pages:
+  - 28
+- term: Video generation model
+  topics:
+  - '6.6'
+  pages:
+  - 173
+- term: Video input tokenization
+  topics:
+  - 6.1.1
+  pages:
+  - 158
+- term: Vision encoder
+  topics:
+  - '6.1'
+  pages:
+  - 156
+- term: Vision Language Model (VLM)
+  topics:
+  - '6.1'
+  pages:
+  - 156
+  - 228
+  in_glossary: true
+- term: vLLM
+  topics:
+  - 4.3.1
+  pages:
+  - 106
+- term: vLLM Omni
+  topics:
+  - '4.3'
+  pages:
+  - 106
+- term: vllm serve
+  topics:
+  - 4.3.1
+  pages:
+  - 107
+- term: Vocabulary
+  topics:
+  - '2.2'
+  pages:
+  - 47
+  - 228
+  in_glossary: true
+- term: Voice Activity Detection (VAD)
+  topics:
+  - 6.3.1
+  pages:
+  - 164
+  - 229
+  in_glossary: true
+- term: VRAM
+  topics:
+  - 3.1.2
+  pages:
+  - 76
+  - 229
+  in_glossary: true
+- term: VRAM bandwidth
+  topics:
+  - 3.1.2
+  pages:
+  - 76
+- term: Warm pool
+  topics:
+  - 7.2.2
+  pages:
+  - 189
+- term: Webhook
+  topics:
+  - 7.5.2
+  pages:
+  - 205
+- term: WebLLM
+  topics:
+  - 3.5.1
+  pages:
+  - 91
+- term: WebSocket
+  topics:
+  - 7.5.3
+  pages:
+  - 206
+  - 229
+  in_glossary: true
+- term: Weights-only quantization
+  topics:
+  - 5.1.2
+  pages:
+  - 128
+  - 229
+  in_glossary: true
+- term: Whisper
+  topics:
+  - '6.3'
+  pages:
+  - 163
+- term: Workload plane
+  topics:
+  - '7.3'
+  pages:
+  - 195
+  - 229
+  in_glossary: true
+- term: World model
+  topics:
+  - 2.3.3
+  pages:
+  - 60
+- term: xPyD
+  topics:
+  - 5.5.3
+  pages:
+  - 150
+- term: XQA kernel
+  topics:
+  - 6.2.2
+  pages:
+  - 161
+- term: Zero perceptible quality loss
+  topics:
+  - 5.1.3
+  pages:
+  - 128

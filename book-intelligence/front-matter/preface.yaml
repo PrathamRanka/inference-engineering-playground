@@ -1,0 +1,55 @@
+preface:
+  id: P
+  title: Preface
+  source_pages:
+    start: 9
+    end: 14
+  concepts:
+  - id: c-closed-model
+    name: Closed model
+    category: model_access
+    definition_summary: Proprietary model whose weights are not public
+    original_definition_excerpt: ''
+    source_page: 10
+    related_concepts:
+    - Open model
+  - id: c-open-model
+    name: Open model
+    category: model_access
+    definition_summary: Model with publicly available weights; licence terms still need checking
+    original_definition_excerpt: ''
+    source_page: 10
+    related_concepts:
+    - Closed model
+  theory:
+    mechanisms:
+    - Open models keep crossing the capability thresholds closed models crossed earlier, so product builders
+      can switch and fine-tune
+    - Owning the model lets inference engineering improve latency, availability and cost
+    why_it_matters: Frames why inference engineering became relevant beyond frontier labs
+    limitations_and_assumptions:
+    - not_explicitly_covered
+    performance_implications:
+    - 'Author claims: closed APIs at about two nines of uptime versus four nines or better for dedicated
+      open deployments'
+    - 'Author claim: open models often at least 80% cheaper at scale'
+  formulas: []
+  examples: []
+  figures:
+  - fig-pre-001
+  - fig-pre-002
+  - fig-pre-003
+  tables: []
+  prerequisites: []
+  learning_objectives:
+    provenance: inferred
+    items:
+    - Distinguish open from closed models
+    - Name the three levers opened by switching to open models
+  playground_opportunities: []
+  extraction_status: text_complete_visuals_pending
+acknowledgements:
+  source_pages:
+    start: 257
+    end: 259
+  educational_content: false

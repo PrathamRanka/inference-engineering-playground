@@ -1,0 +1,426 @@
+examples:
+- topic_id: '0'
+  description: Early Baseten ran XGBoost models on lightweight CPUs
+  concept: Classic ML versus generative inference
+  numerical_inputs: []
+  outcome: A simple stack was sufficient
+  source_page: 17
+- topic_id: '1'
+  description: Athletes are specialised for their position
+  concept: Workload specialisation
+  numerical_inputs: []
+  outcome: Analogy for tailoring inference to workload
+  source_page: 25
+- topic_id: 1.2.1
+  description: 'Agent: one user action triggers many inference calls'
+  concept: Call fan-out
+  numerical_inputs: []
+  outcome: Latency and cost multiply
+  source_page: 28
+- topic_id: 1.2.1
+  description: Code completion in an IDE
+  concept: Latency budget
+  numerical_inputs:
+  - user typing speed
+  outcome: Full completion chunk must arrive in time
+  source_page: 29
+- topic_id: 1.2.1
+  description: Content moderation
+  concept: Throughput
+  numerical_inputs: []
+  outcome: Prioritise cheap high throughput
+  source_page: 29
+- topic_id: 1.2.2
+  description: Whisper used for live dictation and batch transcription
+  concept: Split deployments
+  numerical_inputs: []
+  outcome: Two deployments are more cost effective at volume
+  source_page: 30
+- topic_id: 1.2.2
+  description: Catalog transcription, document processing, corpus preparation
+  concept: Offline workloads
+  numerical_inputs: []
+  outcome: Throughput-optimized
+  source_page: 29
+- topic_id: 1.3.2
+  description: Text-to-SQL
+  concept: Domain fine-tuning
+  numerical_inputs:
+  - 'general coding models: hundreds of billions of parameters'
+  - 'fine-tuned: a few billion'
+  outcome: Comparable quality on the narrow task
+  source_page: 33
+- topic_id: 1.3.3
+  description: DeepSeek-R1 distills onto Llama 3 and Qwen 2.5 architectures (Jan 2025)
+  concept: Distillation
+  numerical_inputs:
+  - teacher 671B parameters
+  outcome: Similar reasoning style, lower scores, reuses existing performance work
+  source_page: 34
+- topic_id: '1.4'
+  description: ITL to TPS conversion
+  concept: ITL
+  numerical_inputs:
+  - ITL = 10 ms
+  outcome: 100 tokens/s per user
+  source_page: 35
+- topic_id: '2.1'
+  description: Whisper
+  concept: Encoder-decoder
+  numerical_inputs:
+  - audio
+  outcome: Encoder processes audio, decoder emits text
+  source_page: 44
+- topic_id: 2.2.3
+  description: Resolving the word 'it' in a sentence about writing a book
+  concept: Attention
+  numerical_inputs: []
+  outcome: Attention links the pronoun to its referent
+  source_page: 52
+- topic_id: 2.2.4
+  description: Qwen3-235B-A22B
+  concept: Sparse activation
+  numerical_inputs:
+  - 235B total
+  - 22B active
+  - 128 experts
+  - 8 selected
+  - 94 layers
+  outcome: Small active fraction per request
+  source_page: 53
+- topic_id: '2.3'
+  description: HD image in latent space
+  concept: Latent compression
+  numerical_inputs:
+  - 1024x1024 pixels
+  - 128x128 latent
+  outcome: About one percent of pixel-space values
+  source_page: 55
+- topic_id: 2.3.1
+  description: SDXL (2023) versus Qwen Image (2025)
+  concept: Pipeline growth
+  numerical_inputs:
+  - denoiser <4B vs 20B
+  - CLIP vs Qwen 2.5 VL 7B
+  - single vs dual VAE encoding
+  outcome: Legible text and realistic faces
+  source_page: 58
+- topic_id: 2.3.2
+  description: Real-time generative filters
+  concept: Few-step models
+  numerical_inputs: []
+  outcome: Good fit when latency matters more than quality
+  source_page: 59
+- topic_id: 2.4.1
+  description: H100 in FP16
+  concept: Ops:byte
+  numerical_inputs:
+  - 989 TFLOPS dense
+  - 3.35 TB/s
+  outcome: About 295
+  source_page: 62
+- topic_id: 2.4.2
+  description: Decode-step attention intensity
+  concept: Arithmetic intensity
+  numerical_inputs:
+  - d=128
+  - N=4096
+  - FP16 (2 bytes)
+  - 4096x4096 matrix ≈ 32 MiB
+  outcome: Intensity 62, well below H100's 295, so memory bound
+  source_page: 65
+- topic_id: '2.5'
+  description: NVIDIA Nemotron 3 Nano
+  concept: Hybrid architecture
+  numerical_inputs: []
+  outcome: Open model using a hybrid design
+  source_page: 69
+- topic_id: 3.1.1
+  description: Precision scaling
+  concept: FLOPS vs precision
+  numerical_inputs:
+  - 1 PFLOPS at 16-bit
+  outcome: 2 PFLOPS at 8-bit
+  source_page: 76
+- topic_id: 3.1.2
+  description: H100 cache sizes
+  concept: Cache hierarchy
+  numerical_inputs:
+  - 256 KB L1 per SM
+  - 50 MB total L2
+  outcome: Small on-chip versus large VRAM
+  source_page: 76
+- topic_id: 3.2.2
+  description: L4 for text embeddings and computer vision
+  concept: Right-sizing
+  numerical_inputs: []
+  outcome: Cheap and convenient
+  source_page: 80
+- topic_id: 3.3.2
+  description: Three-slice H100 MIG
+  concept: MIG
+  numerical_inputs:
+  - 3 of 7 compute slices
+  outcome: About 3/7 compute, up to 40 GB VRAM
+  source_page: 86
+- topic_id: 3.3.2
+  description: Orpheus TTS 3B on two MIGs
+  concept: Fractional GPUs
+  numerical_inputs:
+  - 3B parameters
+  outcome: Sometimes better utilisation than one full GPU
+  source_page: 87
+- topic_id: 3.5.1
+  description: RTX 5090 versus Apple M3 Ultra
+  concept: Memory capacity vs bandwidth
+  numerical_inputs:
+  - 32 GB, 1,792 GB/s, about $5,000
+  - 512 GB, 819 GB/s, about $10,000
+  outcome: Apple holds bigger models; NVIDIA moves data faster
+  source_page: 90
+- topic_id: '4.1'
+  description: Kernel doubling every array element
+  concept: Parallel kernel
+  numerical_inputs:
+  - array of length n
+  outcome: Elements processed simultaneously
+  source_page: 97
+- topic_id: 4.1.2
+  description: Upgrading from Hopper to B200 with a DeepGEMM plugin
+  concept: Kernel portability
+  numerical_inputs: []
+  outcome: Swap back, wait for support, or port
+  source_page: 99
+- topic_id: 4.1.3
+  description: multiply_by_2 then multiply_by_3 fused to multiply_by_6
+  concept: Kernel fusion
+  numerical_inputs:
+  - '[1,2,3]'
+  outcome: '[6,12,18] with one read and one write instead of two each'
+  source_page: 100
+- topic_id: 4.3.1
+  description: vLLM on eight GPUs
+  concept: Engine configuration
+  numerical_inputs:
+  - 8 GPUs
+  outcome: Command shown only as an image
+  source_page: 107
+- topic_id: 4.3.2
+  description: SGLang on eight GPUs
+  concept: Engine configuration
+  numerical_inputs:
+  - 8 GPUs
+  outcome: Command shown only as an image
+  source_page: 108
+- topic_id: 4.3.3
+  description: TensorRT-LLM on eight GPUs
+  concept: Engine configuration
+  numerical_inputs:
+  - 8 GPUs
+  outcome: Command shown only as an image
+  source_page: 110
+- topic_id: 4.5.1
+  description: HumanEval for a code completion system
+  concept: Matched eval data
+  numerical_inputs: []
+  outcome: Inputs resemble production
+  source_page: 113
+- topic_id: 4.5.3
+  description: Slow activations from extra memory reads
+  concept: Profile-guided fusion
+  numerical_inputs:
+  - P90 TTFT example 350 ms (p.114)
+  outcome: Fuse activation with attention
+  source_page: 115
+- topic_id: '5'
+  description: 77 configurations tried for a code autocomplete model
+  concept: Experimentation
+  numerical_inputs:
+  - 77 configurations
+  outcome: TPS doubled
+  source_page: 119
+- topic_id: '5'
+  description: KV cache quantization helps disaggregation; bigger batches hurt speculation
+  concept: Technique interaction
+  numerical_inputs: []
+  outcome: Balance the combination
+  source_page: 120
+- topic_id: '5.1'
+  description: Squaring and cubing pi at different precisions
+  concept: Error compounding
+  numerical_inputs:
+  - '3.14159'
+  - '3.14'
+  - '3'
+  outcome: 'Cubed: 31.006198, 30.959144, 27'
+  source_page: 121
+- topic_id: 5.1.1
+  description: Distinct values by width
+  concept: Bit width
+  numerical_inputs:
+  - '16-bit: 65,536'
+  - '8-bit: 256'
+  outcome: Far fewer representable values
+  source_page: 122
+- topic_id: 5.1.2
+  description: GPT-OSS in MXFP4; Kimi K2 Thinking in INT4
+  concept: Quantization-aware training
+  numerical_inputs: []
+  outcome: Labs ship natively low-precision models
+  source_page: 125
+- topic_id: '5.2'
+  description: 'Sudoku: checking is easier than solving'
+  concept: Validation vs generation
+  numerical_inputs: []
+  outcome: Intuition for why drafting pays off
+  source_page: 129
+- topic_id: 5.2.3
+  description: Off-the-shelf Qwen 0.5B as a drafter on B200
+  concept: Why purpose-built
+  numerical_inputs: []
+  outcome: Inefficient with low acceptance
+  source_page: 133
+- topic_id: 5.3.1
+  description: Two prompts beginning 'Weather in'
+  concept: Prefix match
+  numerical_inputs:
+  - 4 tokens each
+  outcome: First two reused; matching 4th token is not
+  source_page: 137
+- topic_id: 5.3.1
+  description: Differing first token
+  concept: No match
+  numerical_inputs: []
+  outcome: Nothing reused
+  source_page: 138
+- topic_id: 5.3.2
+  description: KV allocation on a B200
+  concept: Free-memory fraction
+  numerical_inputs:
+  - 180 GB VRAM
+  - 100 GB weights and buffers
+  - 80% of remainder
+  outcome: 64 GB for KV cache
+  source_page: 139
+- topic_id: '5.4'
+  description: DeepSeek-V3.1 on B200
+  concept: Sizing
+  numerical_inputs:
+  - 671B parameters
+  outcome: 4 GPUs (720 GB) load weights but cannot serve; 8 needed
+  source_page: 142
+- topic_id: 5.4.2
+  description: 128 experts on 8 GPUs
+  concept: EP
+  numerical_inputs:
+  - 128 experts
+  - EP8
+  outcome: 16 experts per GPU
+  source_page: 145
+- topic_id: 5.5.2
+  description: Frontier LLM in a code editor
+  concept: Ideal workload
+  numerical_inputs:
+  - trillion-parameter model
+  - large varied code context
+  outcome: Textbook case
+  source_page: 150
+- topic_id: '6.1'
+  description: Mistral Large 3
+  concept: Size asymmetry
+  numerical_inputs:
+  - 2B vision encoder
+  - 673B LLM
+  outcome: Encoder tiny but critical
+  source_page: 157
+- topic_id: 6.1.1
+  description: Four seconds of cinematic video
+  concept: Token blow-up
+  numerical_inputs:
+  - 24 frames/s
+  - ~1,000 tokens per frame
+  outcome: Nearly 100,000 tokens
+  source_page: 158
+- topic_id: 6.3.2
+  description: Human typist transcribing 1 hour in 30 minutes
+  concept: RTF
+  numerical_inputs:
+  - 60 min audio
+  - 30 min work
+  outcome: RTF 2X
+  source_page: 164
+- topic_id: 6.5.2
+  description: 50-step generation with guidance off for last 20
+  concept: Guidance skipping
+  numerical_inputs:
+  - 50 steps
+  - 20 unguided
+  outcome: 80 forward passes
+  source_page: 172
+- topic_id: '7.2'
+  description: A few huge uncached prompts versus many small cached ones
+  concept: Signals diverge
+  numerical_inputs:
+  - hundreds of thousands of input tokens
+  outcome: Request count understates load
+  source_page: 185
+- topic_id: 7.2.3
+  description: Mostly 100-token requests with one of 10,000
+  concept: Imbalance
+  numerical_inputs:
+  - 100 tokens
+  - 10,000 tokens
+  outcome: Naive round-robin unbalances
+  source_page: 191
+- topic_id: 7.2.5
+  description: Five-step pipeline, 10 ms in-cluster versus 50 ms cross-cluster
+  concept: Network budget
+  numerical_inputs:
+  - 40 ms extra x 5
+  - 1 s SLA
+  outcome: 200 ms, 20% of budget
+  source_page: 193
+- topic_id: 7.3.2
+  description: New York to San Francisco
+  concept: Network latency
+  numerical_inputs:
+  - ~5 ms per time zone
+  outcome: About 15 ms one way
+  source_page: 196
+- topic_id: 7.3.3
+  description: Llama 3 training interruptions
+  concept: Failure rate
+  numerical_inputs:
+  - 16,000 GPUs
+  - 54 days
+  - 419 interruptions
+  outcome: About one per 50,000 GPU-hours
+  source_page: 196
+- topic_id: 7.3.3
+  description: One 8-GPU node for a year
+  concept: Exposure
+  numerical_inputs:
+  - 8 GPUs
+  - 1 year
+  outcome: Over 70,000 GPU-hours
+  source_page: 196
+- topic_id: 7.3.4
+  description: Clusters near Toronto and New York
+  concept: Residency
+  numerical_inputs: []
+  outcome: Data stays in-country with low latency
+  source_page: 199
+- topic_id: 7.4.1
+  description: 100-GPU blue deployment
+  concept: Blue-green cost
+  numerical_inputs:
+  - 100 GPUs
+  outcome: Another 100 needed
+  source_page: 200
+- topic_id: 7.5.1
+  description: 300 ms P95 SLA
+  concept: Handshake budget
+  numerical_inputs:
+  - 300 ms
+  outcome: At least 10% spent on TLS
+  source_page: 205

@@ -1,0 +1,201 @@
+tables:
+- id: tbl-001
+  page: 26
+  topic_id: '1.1'
+  title: Shared inference pros and cons
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - pros
+  - cons
+  original_inspected: false
+  recreation_required: true
+- id: tbl-002
+  page: 28
+  topic_id: 1.2.1
+  title: AI application categories and considerations
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - category
+  - example
+  - consideration
+  original_inspected: false
+  recreation_required: true
+- id: tbl-003
+  page: 35
+  topic_id: '1.4'
+  title: TTFT versus TPS
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - definition
+  - phase
+  - direction
+  original_inspected: false
+  recreation_required: true
+- id: tbl-004
+  page: 37
+  topic_id: 1.4.1
+  title: Latency percentiles
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - percentile
+  - meaning
+  original_inspected: false
+  recreation_required: true
+- id: tbl-005
+  page: 58
+  topic_id: 2.3.1
+  title: SDXL versus Qwen Image
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - text encoder
+  - denoiser
+  - VAE
+  original_inspected: false
+  recreation_required: true
+- id: tbl-006
+  page: 60
+  topic_id: 2.3.3
+  title: LLMs late 2023 versus video models late 2025
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - limitations
+  original_inspected: false
+  recreation_required: true
+- id: tbl-007
+  page: 79
+  topic_id: 3.2.1
+  title: Hopper GPU specs
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - GPU
+  - FP8 dense compute
+  - VRAM
+  - bandwidth
+  original_inspected: false
+  recreation_required: true
+- id: tbl-008
+  page: 80
+  topic_id: 3.2.2
+  title: Lovelace GPU specs
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - GPU
+  - FP8 dense compute
+  - VRAM
+  - bandwidth
+  original_inspected: false
+  recreation_required: true
+- id: tbl-009
+  page: 81
+  topic_id: 3.2.3
+  title: Blackwell GPU specs
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - GPU
+  - FP8 dense compute
+  - VRAM
+  - bandwidth
+  original_inspected: false
+  recreation_required: true
+- id: tbl-010
+  page: 87
+  topic_id: '3.4'
+  title: Alternative accelerators
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - company
+  - stage
+  - product
+  original_inspected: false
+  recreation_required: true
+- id: tbl-011
+  page: 90
+  topic_id: 3.5.1
+  title: RTX 5090 versus M3 Ultra
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - memory
+  - bandwidth
+  - cost
+  original_inspected: false
+  recreation_required: true
+- id: tbl-012
+  page: 104
+  topic_id: 4.2.3
+  title: ONNX Runtime versus TensorRT
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - governance
+  - PyTorch integration
+  - hardware
+  original_inspected: false
+  recreation_required: true
+- id: tbl-013
+  page: 106
+  topic_id: '4.3'
+  title: Inference engine comparison
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - performance
+  - ease
+  - model support
+  - hardware
+  - license
+  original_inspected: false
+  recreation_required: true
+- id: tbl-014
+  page: 121
+  topic_id: '5.1'
+  title: Powers of pi by precision
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - pi
+  - squared
+  - cubed
+  original_inspected: false
+  recreation_required: true
+- id: tbl-015
+  page: 121
+  topic_id: 5.1.1
+  title: Number formats and first architecture
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - name
+  - abbreviation
+  - architecture
+  original_inspected: false
+  recreation_required: true
+- id: tbl-016
+  page: 139
+  topic_id: 5.3.2
+  title: KV cache storage tiers
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - level
+  - memory
+  - speed
+  - size
+  original_inspected: false
+  recreation_required: true
+- id: tbl-017
+  page: 143
+  topic_id: '5.4'
+  title: Parallelism mechanisms and drawbacks
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - method
+  - mechanism
+  - drawback
+  original_inspected: false
+  recreation_required: true
+- id: tbl-018
+  page: 155
+  topic_id: '6'
+  title: Modalities by input and output
+  title_status: assigned_by_extractor (tables are unnumbered)
+  columns_or_dimensions:
+  - input
+  - output
+  - category
+  original_inspected: false
+  recreation_required: true

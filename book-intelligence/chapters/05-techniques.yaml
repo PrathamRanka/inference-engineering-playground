@@ -1,0 +1,1472 @@
+chapter:
+  id: '05'
+  number: 5
+  title: Techniques
+  source_pages:
+    start: 117
+    end: 152
+  introduction:
+    id: '5'
+    title: Techniques
+    source_pages:
+      start: 117
+      end: 152
+    concepts:
+    - id: c-five-techniques
+      name: Five techniques
+      category: overview
+      definition_summary: Quantization, speculation, caching, parallelism, disaggregation
+      original_definition_excerpt: ''
+      source_page: 120
+      related_concepts: []
+    theory:
+      mechanisms:
+      - More constraints and more traffic unlock more optimizations
+      - Techniques can help or hinder each other
+      - Tune continuously
+      why_it_matters: Research reaches production within months
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples:
+    - description: 77 configurations tried for a code autocomplete model
+      concept: Experimentation
+      numerical_inputs:
+      - 77 configurations
+      outcome: TPS doubled
+      source_page: 119
+    - description: KV cache quantization helps disaggregation; bigger batches hurt speculation
+      concept: Technique interaction
+      numerical_inputs: []
+      outcome: Balance the combination
+      source_page: 120
+    figures: []
+    tables: []
+    prerequisites:
+    - '2.4'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Predict interactions between techniques
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+  sections:
+  - id: '5.1'
+    title: Quantization
+    source_pages:
+      start: 120
+      end: 129
+    concepts:
+    - id: c-quantization
+      name: Quantization
+      category: technique
+      definition_summary: Moving weights and other values to a lower-precision format
+      original_definition_excerpt: ''
+      source_page: 120
+      related_concepts:
+      - Native number format
+      - Post-training quantization
+      - Precision error
+    - id: c-native-number-format
+      name: Native number format
+      category: number_format
+      definition_summary: Precision the model was trained in, usually BF16 or FP16
+      original_definition_excerpt: ''
+      source_page: 120
+      related_concepts:
+      - Quantization
+      - Post-training quantization
+      - Precision error
+    - id: c-post-training-quantization
+      name: Post-training quantization
+      category: technique
+      definition_summary: Lowering precision of finished weights
+      original_definition_excerpt: ''
+      source_page: 120
+      related_concepts:
+      - Quantization
+      - Native number format
+      - Precision error
+    - id: c-precision-error
+      name: Precision error
+      category: quality
+      definition_summary: Representation error that compounds
+      original_definition_excerpt: ''
+      source_page: 121
+      related_concepts:
+      - Quantization
+      - Native number format
+      - Post-training quantization
+    theory:
+      mechanisms:
+      - Prefill gains from faster low-precision Tensor Cores; decode gains from moving less data
+      why_it_matters: Improves TTFT, TPS, throughput and headroom for other techniques
+      limitations_and_assumptions:
+      - Can materially reduce output quality
+      performance_implications:
+      - 'Halving precision: 2x FLOPS and 2x effective bandwidth in theory'
+      - In practice 30–50% better for LLMs per precision level
+    formulas: []
+    examples:
+    - description: Squaring and cubing pi at different precisions
+      concept: Error compounding
+      numerical_inputs:
+      - '3.14159'
+      - '3.14'
+      - '3'
+      outcome: 'Cubed: 31.006198, 30.959144, 27'
+      source_page: 121
+    figures: []
+    tables:
+    - tbl-014
+    prerequisites:
+    - 2.4.2
+    - 3.2.3
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Explain the gain and risk per phase
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 5.1.1
+      title: Number Formats
+      source_pages:
+        start: 121
+        end: 125
+      concepts:
+      - id: c-precision
+        name: Precision
+        category: number_format
+        definition_summary: Bits per value
+        original_definition_excerpt: ''
+        source_page: 122
+        related_concepts:
+        - Type
+        - Scale factor
+        - Dynamic range
+        - Granularity
+      - id: c-type
+        name: Type
+        category: number_format
+        definition_summary: Integer or floating point
+        original_definition_excerpt: ''
+        source_page: 122
+        related_concepts:
+        - Precision
+        - Scale factor
+        - Dynamic range
+        - Granularity
+      - id: c-scale-factor
+        name: Scale factor
+        category: number_format
+        definition_summary: Multiplier mapping low precision back to higher
+        original_definition_excerpt: ''
+        source_page: 122
+        related_concepts:
+        - Precision
+        - Type
+        - Dynamic range
+        - Granularity
+      - id: c-dynamic-range
+        name: Dynamic range
+        category: number_format
+        definition_summary: Span between smallest and largest representable values
+        original_definition_excerpt: ''
+        source_page: 122
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Granularity
+      - id: c-granularity
+        name: Granularity
+        category: number_format
+        definition_summary: How finely scale factors are applied
+        original_definition_excerpt: ''
+        source_page: 122
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      - id: c-sign-exponent-mantissa
+        name: Sign, exponent, mantissa
+        category: number_format
+        definition_summary: Parts of a floating-point value
+        original_definition_excerpt: ''
+        source_page: 122
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      - id: c-e4m3
+        name: E4M3
+        category: number_format
+        definition_summary: 'FP8 layout: 4 exponent, 3 mantissa, 1 sign bit'
+        original_definition_excerpt: ''
+        source_page: 123
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      - id: c-tensor-channel-block-level
+        name: Tensor / channel / block level
+        category: quantization_granularity
+        definition_summary: Scope of one scale factor
+        original_definition_excerpt: ''
+        source_page: 123
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      - id: c-mxfp8-mxfp4
+        name: MXFP8 / MXFP4
+        category: number_format
+        definition_summary: Block scale every 32 values
+        original_definition_excerpt: ''
+        source_page: 124
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      - id: c-nvfp4
+        name: NVFP4
+        category: number_format
+        definition_summary: Block size 16 plus a 32-bit global scale
+        original_definition_excerpt: ''
+        source_page: 124
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      - id: c-gguf
+        name: GGUF
+        category: file_format
+        definition_summary: Popular binary format for highly quantized local models
+        original_definition_excerpt: ''
+        source_page: 124
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      - id: c-dynamic-quantization
+        name: Dynamic quantization
+        category: technique
+        definition_summary: 'As used here: mixed precisions across model parts, giving averages like 1.58-bit'
+        original_definition_excerpt: ''
+        source_page: 124
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      - id: c-bf16
+        name: BF16
+        category: number_format
+        definition_summary: 16-bit brain floating point
+        original_definition_excerpt: ''
+        source_page: 121
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      - id: c-fp8
+        name: FP8
+        category: number_format
+        definition_summary: 8-bit floating point
+        original_definition_excerpt: ''
+        source_page: 121
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      - id: c-int8-int4
+        name: INT8 / INT4
+        category: number_format
+        definition_summary: Integer formats with low dynamic range
+        original_definition_excerpt: ''
+        source_page: 121
+        related_concepts:
+        - Precision
+        - Type
+        - Scale factor
+        - Dynamic range
+      theory:
+        mechanisms:
+        - Exponent bits give floats the dynamic range to hold outliers
+        - Finer scale factors protect outliers but add storage and compute; Blackwell applies scales in
+          Tensor Cores
+        why_it_matters: Format choice determines quality retention
+        limitations_and_assumptions:
+        - Integer formats unsuited to quality-sensitive production
+        - FP6 experimental; FP64 not used for AI
+        performance_implications:
+        - 8-bit float is the usual sweet spot; FP8/MXFP8 most flexible for KV cache
+      formulas: []
+      examples:
+      - description: Distinct values by width
+        concept: Bit width
+        numerical_inputs:
+        - '16-bit: 65,536'
+        - '8-bit: 256'
+        outcome: Far fewer representable values
+        source_page: 122
+      figures:
+      - fig-05-001
+      tables:
+      - tbl-015
+      prerequisites:
+      - '5.1'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Read a floating-point bit layout
+        - Compare formats by range and granularity
+      playground_opportunities:
+      - pg-quant-bits
+      extraction_status: text_complete_visuals_pending
+    - id: 5.1.2
+      title: Quantization Approaches
+      source_pages:
+        start: 125
+        end: 128
+      concepts:
+      - id: c-quantization-aware-training
+        name: Quantization-aware training
+        category: technique
+        definition_summary: Train weights and scales together for a target precision
+        original_definition_excerpt: ''
+        source_page: 125
+        related_concepts:
+        - Calibration
+        - TensorRT Model Optimizer (ModelOpt)
+        - Weights-only quantization
+      - id: c-calibration
+        name: Calibration
+        category: technique
+        definition_summary: Choosing scales to preserve accuracy
+        original_definition_excerpt: ''
+        source_page: 125
+        related_concepts:
+        - Quantization-aware training
+        - TensorRT Model Optimizer (ModelOpt)
+        - Weights-only quantization
+      - id: c-tensorrt-model-optimizer-modelopt
+        name: TensorRT Model Optimizer (ModelOpt)
+        category: tool
+        definition_summary: Open-source post-training quantization, pruning, distillation, sparsity
+        original_definition_excerpt: ''
+        source_page: 125
+        related_concepts:
+        - Quantization-aware training
+        - Calibration
+        - Weights-only quantization
+      - id: c-weights-only-quantization
+        name: Weights-only quantization
+        category: technique
+        definition_summary: Quantize weights, keep KV and attention
+        original_definition_excerpt: ''
+        source_page: 128
+        related_concepts:
+        - Quantization-aware training
+        - Calibration
+        - TensorRT Model Optimizer (ModelOpt)
+      theory:
+        mechanisms:
+        - Decide which components and which format
+        - 'Sensitivity from lowest: weights, activations, KV cache, attention'
+        - Input and output layers may stay at original precision; softmax usually does
+        why_it_matters: Quantization is a spectrum, not a switch
+        limitations_and_assumptions:
+        - KV and attention errors compound token to token
+        performance_implications:
+        - KV quantization boosts prefix caching and disaggregation
+        - Larger models tolerate quantization better
+      formulas: []
+      examples:
+      - description: GPT-OSS in MXFP4; Kimi K2 Thinking in INT4
+        concept: Quantization-aware training
+        numerical_inputs: []
+        outcome: Labs ship natively low-precision models
+        source_page: 125
+      figures:
+      - fig-05-002
+      tables: []
+      prerequisites:
+      - 5.1.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Build a component-wise quantization plan
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 5.1.3
+      title: Measuring Quality Impact
+      source_pages:
+        start: 128
+        end: 129
+      concepts:
+      - id: c-perplexity
+        name: Perplexity
+        category: evaluation
+        definition_summary: How surprised the model is by expected sequences; lower is better
+        original_definition_excerpt: ''
+        source_page: 128
+        related_concepts:
+        - Zero perceptible quality loss
+      - id: c-zero-perceptible-quality-loss
+        name: Zero perceptible quality loss
+        category: quality_bar
+        definition_summary: Production standard for quantization
+        original_definition_excerpt: ''
+        source_page: 128
+        related_concepts:
+        - Perplexity
+      theory:
+        mechanisms:
+        - Compare perplexity, public benchmarks and custom evals against the original
+        why_it_matters: Quality must be verified
+        limitations_and_assumptions:
+        - Non-determinism means differences must exceed noise
+        performance_implications:
+        - The book calls the other Chapter 5 techniques lossless
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - 5.1.2
+      - 1.3.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Design a quantization acceptance test
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '5.2'
+    title: Speculative Decoding
+    source_pages:
+      start: 129
+      end: 136
+    concepts:
+    - id: c-speculative-decoding
+      name: Speculative decoding
+      category: technique
+      definition_summary: Validate drafted tokens so one target pass yields several
+      original_definition_excerpt: ''
+      source_page: 129
+      related_concepts:
+      - Draft token
+      - Target model
+      - Speculator
+      - Token acceptance rate
+    - id: c-draft-token
+      name: Draft token
+      category: speculation
+      definition_summary: Proposed token awaiting validation
+      original_definition_excerpt: ''
+      source_page: 129
+      related_concepts:
+      - Speculative decoding
+      - Target model
+      - Speculator
+      - Token acceptance rate
+    - id: c-target-model
+      name: Target model
+      category: speculation
+      definition_summary: Model being accelerated; validates drafts
+      original_definition_excerpt: ''
+      source_page: 129
+      related_concepts:
+      - Speculative decoding
+      - Draft token
+      - Speculator
+      - Token acceptance rate
+    - id: c-speculator
+      name: Speculator
+      category: speculation
+      definition_summary: Mechanism producing drafts
+      original_definition_excerpt: ''
+      source_page: 129
+      related_concepts:
+      - Speculative decoding
+      - Draft token
+      - Target model
+      - Token acceptance rate
+    - id: c-token-acceptance-rate
+      name: Token acceptance rate
+      category: metric
+      definition_summary: Share of drafts accepted
+      original_definition_excerpt: ''
+      source_page: 130
+      related_concepts:
+      - Speculative decoding
+      - Draft token
+      - Target model
+      - Speculator
+    - id: c-draft-sequence-length
+      name: Draft sequence length
+      category: metric
+      definition_summary: Drafts per pass
+      original_definition_excerpt: ''
+      source_page: 130
+      related_concepts:
+      - Speculative decoding
+      - Draft token
+      - Target model
+      - Speculator
+    - id: c-draft-token-cost
+      name: Draft token cost
+      category: metric
+      definition_summary: Time to produce a draft
+      original_definition_excerpt: ''
+      source_page: 130
+      related_concepts:
+      - Speculative decoding
+      - Draft token
+      - Target model
+      - Speculator
+    theory:
+      mechanisms:
+      - 'Draft, validate, accept the valid prefix plus one new token: N+1 tokens per pass'
+      - Rejecting one draft rejects all after it
+      why_it_matters: Uses idle compute during bandwidth-bound decode
+      limitations_and_assumptions:
+      - Acceptance drops deeper in the draft and at higher temperature, and varies by subject
+      - Disabled at high batch sizes
+      performance_implications:
+      - Improves TPS/ITL only, not TTFT
+    formulas:
+    - eq-specdec
+    examples:
+    - description: 'Sudoku: checking is easier than solving'
+      concept: Validation vs generation
+      numerical_inputs: []
+      outcome: Intuition for why drafting pays off
+      source_page: 129
+    figures:
+    - fig-05-003
+    tables: []
+    prerequisites:
+    - 2.4.2
+    - '2.2'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Predict speed-up from acceptance rate and draft length
+    playground_opportunities:
+    - pg-specdec
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 5.2.1
+      title: Draft-Target Speculative Decoding
+      source_pages:
+        start: 131
+        end: 132
+      concepts:
+      - id: c-draft-model
+        name: Draft model
+        category: speculation
+        definition_summary: Separate small model proposing tokens
+        original_definition_excerpt: ''
+        source_page: 131
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Usually a smaller sibling sharing the tokenizer; at least 10x smaller; can be fine-tuned or
+          distilled to agree more
+        why_it_matters: Quick to set up with no training
+        limitations_and_assumptions:
+        - 'Highest overhead: extra weights, KV, prefill and coordination'
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '5.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Choose a draft model
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 5.2.2
+      title: Medusa
+      source_pages:
+        start: 132
+        end: 133
+      concepts:
+      - id: c-medusa
+        name: Medusa
+        category: speculation
+        definition_summary: Extra decoder heads on the target model produce drafts
+        original_definition_excerpt: ''
+        source_page: 132
+        related_concepts:
+        - Decoder head
+      - id: c-decoder-head
+        name: Decoder head
+        category: architecture
+        definition_summary: Output head producing a token
+        original_definition_excerpt: ''
+        source_page: 132
+        related_concepts:
+        - Medusa
+      theory:
+        mechanisms:
+        - Two to four added heads generate sequential drafts, validated on the next pass
+        why_it_matters: Removes the separate draft model
+        limitations_and_assumptions:
+        - Requires fine-tuning; limited count and acceptance; rarely used now
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures:
+      - fig-05-004
+      tables: []
+      prerequisites:
+      - 5.2.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Contrast Medusa with draft-target
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 5.2.3
+      title: EAGLE
+      source_pages:
+        start: 133
+        end: 134
+      concepts:
+      - id: c-eagle
+        name: EAGLE
+        category: speculation
+        definition_summary: Purpose-built draft model fed the target's hidden states
+        original_definition_excerpt: ''
+        source_page: 133
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Takes hidden states from early, middle and late layers
+        - Attaches to the target module, avoiding CPU round trips
+        why_it_matters: General-purpose default with high acceptance
+        limitations_and_assumptions:
+        - Needs training; lower batch sizes reduce throughput and raise cost
+        performance_implications:
+        - Up to eight draft tokens, twice Medusa; often under 1B parameters
+      formulas: []
+      examples:
+      - description: Off-the-shelf Qwen 0.5B as a drafter on B200
+        concept: Why purpose-built
+        numerical_inputs: []
+        outcome: Inefficient with low acceptance
+        source_page: 133
+      figures:
+      - fig-05-005
+      tables: []
+      prerequisites:
+      - 5.2.1
+      - 2.2.2
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Explain the role of hidden states
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 5.2.4
+      title: N-gram Speculation and Lookahead Decoding
+      source_pages:
+        start: 134
+        end: 136
+      concepts:
+      - id: c-n-gram-speculation
+        name: N-gram speculation
+        category: speculation
+        definition_summary: Draft from sequences seen in the input, no model
+        original_definition_excerpt: ''
+        source_page: 134
+        related_concepts:
+        - N-gram dictionary
+        - Lookahead Decoding
+      - id: c-n-gram-dictionary
+        name: N-gram dictionary
+        category: speculation
+        definition_summary: Maps a starting token to an observed token sequence
+        original_definition_excerpt: ''
+        source_page: 134
+        related_concepts:
+        - N-gram speculation
+        - Lookahead Decoding
+      - id: c-lookahead-decoding
+        name: Lookahead Decoding
+        category: speculation
+        definition_summary: Builds n-grams during inference
+        original_definition_excerpt: ''
+        source_page: 135
+        related_concepts:
+        - N-gram speculation
+        - N-gram dictionary
+      theory:
+        mechanisms:
+        - Dictionary built during prefill; matching suffixes become drafts
+        why_it_matters: Very effective when output resembles input
+        limitations_and_assumptions:
+        - Poor when output differs from input; Lookahead costs extra compute
+        performance_implications:
+        - Sequences can exceed 10 tokens; beats EAGLE on code editing
+      formulas: []
+      examples: []
+      figures:
+      - fig-05-006
+      tables: []
+      prerequisites:
+      - '5.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Trace an n-gram lookup
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '5.3'
+    title: Caching
+    source_pages:
+      start: 136
+      end: 142
+    concepts:
+    - id: c-kv-cache
+      name: KV cache
+      category: memory
+      definition_summary: Per-token keys and values kept to avoid recomputation
+      original_definition_excerpt: ''
+      source_page: 136
+      related_concepts: []
+    theory:
+      mechanisms:
+      - Per-request caching is default; re-use across requests adds value
+      why_it_matters: Without it each token would recompute the whole history
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites:
+    - 2.2.3
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Separate in-request caching from cross-request re-use
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 5.3.1
+      title: Prefix Caching and KV Cache Re-Use
+      source_pages:
+        start: 136
+        end: 139
+      concepts:
+      - id: c-prefix-caching
+        name: Prefix caching
+        category: technique
+        definition_summary: Re-use KV for the shared start of prompts to skip prefill
+        original_definition_excerpt: ''
+        source_page: 137
+        related_concepts:
+        - Prefix
+        - CacheBlend / LMCache
+      - id: c-prefix
+        name: Prefix
+        category: caching
+        definition_summary: Run of identical tokens from the start
+        original_definition_excerpt: ''
+        source_page: 137
+        related_concepts:
+        - Prefix caching
+        - CacheBlend / LMCache
+      - id: c-cacheblend-lmcache
+        name: CacheBlend / LMCache
+        category: tool
+        definition_summary: Support non-prefix re-use
+        original_definition_excerpt: ''
+        source_page: 138
+        related_concepts:
+        - Prefix caching
+        - Prefix
+      theory:
+        mechanisms:
+        - Match ends at the first differing token
+        - Put novel content as late as possible
+        why_it_matters: Cuts TTFT and cost
+        limitations_and_assumptions:
+        - Mid-prompt re-use needs position correction and recomputation
+        performance_implications:
+        - 'Can skip thousands of tokens: system prompts, code context, documents, multi-turn chat'
+        - Explains cheaper cache-hit API pricing
+      formulas: []
+      examples:
+      - description: Two prompts beginning 'Weather in'
+        concept: Prefix match
+        numerical_inputs:
+        - 4 tokens each
+        outcome: First two reused; matching 4th token is not
+        source_page: 137
+      - description: Differing first token
+        concept: No match
+        numerical_inputs: []
+        outcome: Nothing reused
+        source_page: 138
+      figures:
+      - fig-05-007
+      - fig-05-008
+      tables: []
+      prerequisites:
+      - '5.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Compute reusable tokens between prompts
+        - Reorder a prompt for cache hits
+      playground_opportunities:
+      - pg-kv-prefix
+      extraction_status: text_complete_visuals_pending
+    - id: 5.3.2
+      title: Where to Store the KV Cache
+      source_pages:
+        start: 139
+        end: 140
+      concepts:
+      - id: c-kv-cache-offloading
+        name: KV cache offloading
+        category: technique
+        definition_summary: Moving cache blocks to slower, larger tiers
+        original_definition_excerpt: ''
+        source_page: 139
+        related_concepts:
+        - G1–G4 tiers
+        - KVBM (KV Block Manager)
+      - id: c-g1-g4-tiers
+        name: G1–G4 tiers
+        category: memory_hierarchy
+        definition_summary: GPU VRAM, host RAM, local SSD, networked SSD
+        original_definition_excerpt: ''
+        source_page: 139
+        related_concepts:
+        - KV cache offloading
+        - KVBM (KV Block Manager)
+      - id: c-kvbm-kv-block-manager
+        name: KVBM (KV Block Manager)
+        category: tool
+        definition_summary: Dynamo API moving blocks between tiers
+        original_definition_excerpt: ''
+        source_page: 140
+        related_concepts:
+        - KV cache offloading
+        - G1–G4 tiers
+      theory:
+        mechanisms:
+        - Keep hot blocks in fast tiers, cold blocks in slow ones
+        why_it_matters: VRAM fills quickly, causing cache misses
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - G1 TB/s; G2 10s–100s GB/s; G3 5–10 GB/s; G4 GB/s
+      formulas:
+      - eq-kv-alloc
+      examples:
+      - description: KV allocation on a B200
+        concept: Free-memory fraction
+        numerical_inputs:
+        - 180 GB VRAM
+        - 100 GB weights and buffers
+        - 80% of remainder
+        outcome: 64 GB for KV cache
+        source_page: 139
+      figures:
+      - fig-05-009
+      tables:
+      - tbl-016
+      prerequisites:
+      - 5.3.1
+      - 3.1.2
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Budget KV memory
+        - Place blocks across tiers
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 5.3.3
+      title: Cache-Aware Routing
+      source_pages:
+        start: 140
+        end: 141
+      concepts:
+      - id: c-replica
+        name: Replica
+        category: infrastructure
+        definition_summary: One copy of the inference service
+        original_definition_excerpt: ''
+        source_page: 140
+        related_concepts:
+        - Cache-aware routing
+        - Global KV cache
+      - id: c-cache-aware-routing
+        name: Cache-aware routing
+        category: routing
+        definition_summary: Send requests to the replica holding the prefix
+        original_definition_excerpt: ''
+        source_page: 140
+        related_concepts:
+        - Replica
+        - Global KV cache
+      - id: c-global-kv-cache
+        name: Global KV cache
+        category: caching
+        definition_summary: Shared G4 cache across replicas
+        original_definition_excerpt: ''
+        source_page: 140
+        related_concepts:
+        - Replica
+        - Cache-aware routing
+      theory:
+        mechanisms:
+        - Keep a conversation on one replica; add a shared store so entries survive scale-down
+        why_it_matters: Load-only routing wastes prefix caches
+        limitations_and_assumptions:
+        - Global cache reads are slower than a hot local one
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures:
+      - fig-05-010
+      tables: []
+      prerequisites:
+      - 5.3.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Route requests to maximise hits
+      playground_opportunities:
+      - pg-cache-route
+      extraction_status: text_complete_visuals_pending
+    - id: 5.3.4
+      title: Long Context Handling
+      source_pages:
+        start: 141
+        end: 142
+      concepts:
+      - id: c-long-context
+        name: Long context
+        category: caching
+        definition_summary: Sequences whose KV cache causes serving problems
+        original_definition_excerpt: ''
+        source_page: 141
+        related_concepts:
+        - RoPE
+        - Chunked prefill
+      - id: c-rope
+        name: RoPE
+        category: positional_encoding
+        definition_summary: Scaling technique for longer context windows
+        original_definition_excerpt: ''
+        source_page: 141
+        related_concepts:
+        - Long context
+        - Chunked prefill
+      - id: c-chunked-prefill
+        name: Chunked prefill
+        category: technique
+        definition_summary: Run long input in chunks alongside decode
+        original_definition_excerpt: ''
+        source_page: 141
+        related_concepts:
+        - Long context
+        - RoPE
+      theory:
+        mechanisms:
+        - 'General tools: FlashAttention, PagedAttention, chunked prefill; beyond that add GPUs'
+        why_it_matters: Long inputs can dominate VRAM
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Problems often appear past 32K, 64K or 128K tokens
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - 5.3.2
+      - '2.5'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Plan for long-context requests
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '5.4'
+    title: Model Parallelism
+    source_pages:
+      start: 142
+      end: 148
+    concepts:
+    - id: c-model-parallelism
+      name: Model parallelism
+      category: parallelism
+      definition_summary: Splitting a model across GPUs
+      original_definition_excerpt: ''
+      source_page: 142
+      related_concepts:
+      - Pipeline Parallelism (PP)
+      - Tensor Parallelism (TP)
+      - Expert Parallelism (EP)
+      - Context Parallelism
+    - id: c-pipeline-parallelism-pp
+      name: Pipeline Parallelism (PP)
+      category: parallelism
+      definition_summary: Split by layers
+      original_definition_excerpt: ''
+      source_page: 143
+      related_concepts:
+      - Model parallelism
+      - Tensor Parallelism (TP)
+      - Expert Parallelism (EP)
+      - Context Parallelism
+    - id: c-tensor-parallelism-tp
+      name: Tensor Parallelism (TP)
+      category: parallelism
+      definition_summary: Split tensors within layers
+      original_definition_excerpt: ''
+      source_page: 143
+      related_concepts:
+      - Model parallelism
+      - Pipeline Parallelism (PP)
+      - Expert Parallelism (EP)
+      - Context Parallelism
+    - id: c-expert-parallelism-ep
+      name: Expert Parallelism (EP)
+      category: parallelism
+      definition_summary: Whole experts on different GPUs
+      original_definition_excerpt: ''
+      source_page: 143
+      related_concepts:
+      - Model parallelism
+      - Pipeline Parallelism (PP)
+      - Tensor Parallelism (TP)
+      - Context Parallelism
+    - id: c-context-parallelism
+      name: Context Parallelism
+      category: parallelism
+      definition_summary: Split the attention context
+      original_definition_excerpt: ''
+      source_page: 144
+      related_concepts:
+      - Model parallelism
+      - Pipeline Parallelism (PP)
+      - Tensor Parallelism (TP)
+      - Expert Parallelism (EP)
+    - id: c-topology-aware-parallelism
+      name: Topology-aware parallelism
+      category: parallelism
+      definition_summary: Designing around interconnect bandwidth
+      original_definition_excerpt: ''
+      source_page: 143
+      related_concepts:
+      - Model parallelism
+      - Pipeline Parallelism (PP)
+      - Tensor Parallelism (TP)
+      - Expert Parallelism (EP)
+    theory:
+      mechanisms:
+      - Minimum GPU count follows from weights plus KV allocation, rounded to an instance size
+      - Use more than the minimum for bigger caches and lower latency
+      why_it_matters: Frontier models do not fit one GPU
+      limitations_and_assumptions:
+      - Inter-GPU communication limits scaling
+      performance_implications:
+      - 'FP8: about 1 GB per billion parameters'
+      - KV often takes 80% or more of VRAM left after weights
+    formulas:
+    - eq-weights-fp8
+    - eq-gpu-count
+    examples:
+    - description: DeepSeek-V3.1 on B200
+      concept: Sizing
+      numerical_inputs:
+      - 671B parameters
+      outcome: 4 GPUs (720 GB) load weights but cannot serve; 8 needed
+      source_page: 142
+    figures:
+    - fig-05-011
+    tables:
+    - tbl-017
+    prerequisites:
+    - 3.3.1
+    - '5.3'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Estimate minimum GPU count
+    playground_opportunities:
+    - pg-vram
+    - pg-parallel
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 5.4.1
+      title: Tensor Parallelism for Lower Latency
+      source_pages:
+        start: 144
+        end: 145
+      concepts:
+      - id: c-all-reduce
+        name: All-reduce
+        category: communication
+        definition_summary: Combine partial results across GPUs after each layer
+        original_definition_excerpt: ''
+        source_page: 145
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Each layer is split; weight reads and matmul are shared, then results synchronised
+        why_it_matters: Default multi-GPU strategy, lowers per-user latency
+        limitations_and_assumptions:
+        - Synchronisation overhead; needs NVLink-class links
+        performance_implications:
+        - Improves per-user TPS for large models and long sequences
+      formulas: []
+      examples: []
+      figures:
+      - fig-05-012
+      - fig-05-013
+      tables: []
+      prerequisites:
+      - '5.4'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Trace a TP forward step
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 5.4.2
+      title: Expert Parallelism for Higher Throughput
+      source_pages:
+        start: 145
+        end: 146
+      concepts:
+      - id: c-ep8-notation
+        name: EP8 notation
+        category: parallelism
+        definition_summary: Experts spread over eight GPUs
+        original_definition_excerpt: ''
+        source_page: 145
+        related_concepts:
+        - Combined TP and EP
+      - id: c-combined-tp-and-ep
+        name: Combined TP and EP
+        category: parallelism
+        definition_summary: TP for attention, EP for MoE layers
+        original_definition_excerpt: ''
+        source_page: 146
+        related_concepts:
+        - EP8 notation
+      theory:
+        mechanisms:
+        - Router replicated on each GPU; tokens move between experts; no per-layer collection
+        why_it_matters: Raises total throughput cheaply
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Less communication than TP; scales to multi-node
+        - Per-token time unchanged
+      formulas: []
+      examples:
+      - description: 128 experts on 8 GPUs
+        concept: EP
+        numerical_inputs:
+        - 128 experts
+        - EP8
+        outcome: 16 experts per GPU
+        source_page: 145
+      figures:
+      - fig-05-014
+      - fig-05-015
+      tables: []
+      prerequisites:
+      - '5.4'
+      - 2.2.4
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Distribute experts and compare with TP
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 5.4.3
+      title: Multi-Node Inference
+      source_pages:
+        start: 146
+        end: 148
+      concepts:
+      - id: c-multi-node-inference
+        name: Multi-node inference
+        category: parallelism
+        definition_summary: Serving across more than eight GPUs over InfiniBand
+        original_definition_excerpt: ''
+        source_page: 146
+        related_concepts:
+        - TP8PP2
+        - EP16
+      - id: c-tp8pp2
+        name: TP8PP2
+        category: parallelism
+        definition_summary: TP8 per node with two pipeline stages
+        original_definition_excerpt: ''
+        source_page: 147
+        related_concepts:
+        - Multi-node inference
+        - EP16
+      - id: c-ep16
+        name: EP16
+        category: parallelism
+        definition_summary: Experts over sixteen GPUs
+        original_definition_excerpt: ''
+        source_page: 147
+        related_concepts:
+        - Multi-node inference
+        - TP8PP2
+      theory:
+        mechanisms:
+        - 'Dense: TP inside nodes, PP between. MoE: TP+PP for latency or EP for throughput'
+        why_it_matters: Needed for huge models or context
+        limitations_and_assumptions:
+        - TP across InfiniBand communicates too much
+        - Extra nodes are usually better spent on replicas or disaggregation
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures:
+      - fig-05-016
+      tables: []
+      prerequisites:
+      - 5.4.1
+      - 5.4.2
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Pick a multi-node layout
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '5.5'
+    title: Disaggregation
+    source_pages:
+      start: 148
+      end: 152
+    concepts:
+    - id: c-disaggregation
+      name: Disaggregation
+      category: technique
+      definition_summary: Prefill and decode on separate engines and hardware
+      original_definition_excerpt: ''
+      source_page: 148
+      related_concepts: []
+    theory:
+      mechanisms:
+      - Combines phase-specific bottlenecks, specialisation and interconnect-aware parallelism
+      why_it_matters: Heavy batched traffic makes the phases interfere
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites:
+    - '2.4'
+    - '5.4'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Explain phase interference
+    playground_opportunities:
+    - pg-disagg
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 5.5.1
+      title: How Disaggregation Works
+      source_pages:
+        start: 148
+        end: 149
+      concepts:
+      - id: c-prefill-engine
+        name: Prefill engine
+        category: serving
+        definition_summary: Builds KV cache and first token
+        original_definition_excerpt: ''
+        source_page: 148
+        related_concepts:
+        - Decode engine
+        - Conditional disaggregation
+      - id: c-decode-engine
+        name: Decode engine
+        category: serving
+        definition_summary: Generates the remaining tokens
+        original_definition_excerpt: ''
+        source_page: 148
+        related_concepts:
+        - Prefill engine
+        - Conditional disaggregation
+      - id: c-conditional-disaggregation
+        name: Conditional disaggregation
+        category: technique
+        definition_summary: Decode engine handles cached or short inputs itself
+        original_definition_excerpt: ''
+        source_page: 148
+        related_concepts:
+        - Prefill engine
+        - Decode engine
+      theory:
+        mechanisms:
+        - Prefill computes cache and first token, transfers KV over interconnect, decode continues
+        why_it_matters: Each engine can be tuned separately, e.g. lower TP on prefill
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Conditional form suits real traffic better
+      formulas: []
+      examples: []
+      figures:
+      - fig-05-017
+      tables: []
+      prerequisites:
+      - '5.5'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Trace a disaggregated request
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 5.5.2
+      title: When to Use Disaggregation
+      source_pages:
+        start: 149
+        end: 150
+      concepts:
+      - id: c-prefill-heavy-traffic
+        name: Prefill-heavy traffic
+        category: workload
+        definition_summary: Long inputs relative to outputs
+        original_definition_excerpt: ''
+        source_page: 149
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Use when volume is 100M–1B+ tokens/day, model is at least ~100B parameters and traffic is prefill
+          heavy
+        why_it_matters: Avoids paying for hardware with little gain
+        limitations_and_assumptions:
+        - Otherwise scale replicas horizontally
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: Frontier LLM in a code editor
+        concept: Ideal workload
+        numerical_inputs:
+        - trillion-parameter model
+        - large varied code context
+        outcome: Textbook case
+        source_page: 150
+      figures: []
+      tables: []
+      prerequisites:
+      - 5.5.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Apply the three criteria
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 5.5.3
+      title: Dynamic Disaggregation with NVIDIA Dynamo
+      source_pages:
+        start: 150
+        end: 152
+      concepts:
+      - id: c-dynamic-disaggregation
+        name: Dynamic disaggregation
+        category: technique
+        definition_summary: Engine counts adjustable at runtime
+        original_definition_excerpt: ''
+        source_page: 150
+        related_concepts:
+        - xPyD
+        - Prefill queue
+        - NIXL
+      - id: c-xpyd
+        name: xPyD
+        category: notation
+        definition_summary: x prefill and y decode engines, e.g. 5P3D
+        original_definition_excerpt: ''
+        source_page: 150
+        related_concepts:
+        - Dynamic disaggregation
+        - Prefill queue
+        - NIXL
+      - id: c-prefill-queue
+        name: Prefill queue
+        category: serving
+        definition_summary: Holds requests when prefill engines are saturated
+        original_definition_excerpt: ''
+        source_page: 150
+        related_concepts:
+        - Dynamic disaggregation
+        - xPyD
+        - NIXL
+      - id: c-nixl
+        name: NIXL
+        category: transfer
+        definition_summary: KV transfer between engines
+        original_definition_excerpt: ''
+        source_page: 150
+        related_concepts:
+        - Dynamic disaggregation
+        - xPyD
+        - Prefill queue
+      theory:
+        mechanisms:
+        - Routing thresholds on uncached input length and queue size; KV layout transpose when TP differs
+        why_it_matters: Traffic mix changes over time
+        limitations_and_assumptions:
+        - 'New bottlenecks: prefill queue growth and decode-side KV exhaustion'
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - 5.5.1
+      - '4.4'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Rebalance xPyD from queue signals
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending

@@ -1,0 +1,952 @@
+concept_edges:
+- source: Neural networks
+  relationship: composed_into
+  target: Transformer blocks
+  explanation: Blocks are the hidden layers
+  source_refs:
+  - section: '2.1'
+    page: 42
+  - section: 2.2.2
+    page: 50
+  basis: relationship synthesised by extractor from the cited sections
+- source: Matmul
+  relationship: fundamental_to
+  target: Linear layer
+  explanation: Linear layers are matmul plus bias
+  source_refs:
+  - section: 2.1.1
+    page: 44
+  basis: relationship synthesised by extractor from the cited sections
+- source: Activation function
+  relationship: enables
+  target: Deep multi-layer networks
+  explanation: Stops linear layers collapsing
+  source_refs:
+  - section: 2.1.2
+    page: 44
+  basis: relationship synthesised by extractor from the cited sections
+- source: Transformer blocks
+  relationship: contain
+  target: Attention
+  explanation: Attention is a block sublayer
+  source_refs:
+  - section: 2.2.2
+    page: 50
+  - section: 2.2.3
+    page: 52
+  basis: relationship synthesised by extractor from the cited sections
+- source: Attention
+  relationship: uses
+  target: KV cache
+  explanation: Stored keys and values avoid recomputation
+  source_refs:
+  - section: 2.2.3
+    page: 52
+  - section: '5.3'
+    page: 136
+  basis: relationship synthesised by extractor from the cited sections
+- source: Prefill
+  relationship: builds
+  target: KV cache
+  explanation: Cache created from the input
+  source_refs:
+  - section: '2.2'
+    page: 46
+  - section: '5.3'
+    page: 136
+  basis: relationship synthesised by extractor from the cited sections
+- source: Decode
+  relationship: reads_and_extends
+  target: KV cache
+  explanation: Each new token appends
+  source_refs:
+  - section: '2.2'
+    page: 46
+  - section: '5.3'
+    page: 136
+  basis: relationship synthesised by extractor from the cited sections
+- source: Prefill
+  relationship: determines
+  target: TTFT
+  explanation: Compute-bound input processing
+  source_refs:
+  - section: '1.4'
+    page: 35
+  - section: 2.4.2
+    page: 63
+  basis: relationship synthesised by extractor from the cited sections
+- source: Decode
+  relationship: determines
+  target: TPS
+  explanation: Bandwidth-bound generation loop
+  source_refs:
+  - section: '1.4'
+    page: 35
+  - section: 2.4.2
+    page: 63
+  basis: relationship synthesised by extractor from the cited sections
+- source: Ops:byte ratio
+  relationship: diagnoses_with
+  target: Arithmetic intensity
+  explanation: Compare to find the limit
+  source_refs:
+  - section: 2.4.1
+    page: 62
+  basis: relationship synthesised by extractor from the cited sections
+- source: Memory bandwidth
+  relationship: limits
+  target: Decode
+  explanation: Weights reloaded per token
+  source_refs:
+  - section: 2.4.2
+    page: 63
+  - section: 3.1.2
+    page: 76
+  basis: relationship synthesised by extractor from the cited sections
+- source: Compute (FLOPS)
+  relationship: limits
+  target: Prefill
+  explanation: Large matrix-matrix work
+  source_refs:
+  - section: 2.4.2
+    page: 63
+  - section: 3.1.1
+    page: 74
+  basis: relationship synthesised by extractor from the cited sections
+- source: Compute (FLOPS)
+  relationship: limits
+  target: Image and video generation
+  explanation: Full latent attention each step
+  source_refs:
+  - section: 2.4.3
+    page: 67
+  - section: '6.6'
+    page: 173
+  basis: relationship synthesised by extractor from the cited sections
+- source: VRAM capacity
+  relationship: limits
+  target: Model size and KV headroom
+  explanation: Weights plus cache must fit
+  source_refs:
+  - section: 3.1.2
+    page: 76
+  - section: '5.4'
+    page: 142
+  basis: relationship synthesised by extractor from the cited sections
+- source: Quantization
+  relationship: relieves
+  target: Memory bandwidth
+  explanation: Fewer bytes per value
+  source_refs:
+  - section: '5.1'
+    page: 120
+  basis: relationship synthesised by extractor from the cited sections
+- source: Quantization
+  relationship: increases
+  target: Compute (FLOPS)
+  explanation: Lower-precision Tensor Cores
+  source_refs:
+  - section: '5.1'
+    page: 120
+  - section: 3.1.1
+    page: 74
+  basis: relationship synthesised by extractor from the cited sections
+- source: Quantization
+  relationship: risks
+  target: Output quality
+  explanation: Precision errors compound
+  source_refs:
+  - section: 5.1.3
+    page: 128
+  basis: relationship synthesised by extractor from the cited sections
+- source: Dynamic range
+  relationship: governs
+  target: Quantization quality
+  explanation: Outliers must be representable
+  source_refs:
+  - section: 5.1.1
+    page: 121
+  basis: relationship synthesised by extractor from the cited sections
+- source: Microscaling formats
+  relationship: improves
+  target: Quantization quality
+  explanation: Block-wise scales
+  source_refs:
+  - section: 3.2.3
+    page: 81
+  - section: 5.1.1
+    page: 121
+  basis: relationship synthesised by extractor from the cited sections
+- source: CUDA
+  relationship: underlies
+  target: PyTorch
+  explanation: Framework abstracts CUDA
+  source_refs:
+  - section: '4.1'
+    page: 96
+  - section: '4.2'
+    page: 101
+  basis: relationship synthesised by extractor from the cited sections
+- source: PyTorch
+  relationship: underlies
+  target: Inference engines
+  explanation: Engines are PyTorch backed
+  source_refs:
+  - section: '4.2'
+    page: 101
+  - section: '4.3'
+    page: 105
+  basis: relationship synthesised by extractor from the cited sections
+- source: Kernel fusion
+  relationship: reduces
+  target: Memory traffic
+  explanation: Removes intermediate round trips
+  source_refs:
+  - section: 4.1.3
+    page: 100
+  basis: relationship synthesised by extractor from the cited sections
+- source: FlashAttention
+  relationship: optimizes
+  target: Attention
+  explanation: Lossless memory-aware kernels
+  source_refs:
+  - section: '2.5'
+    page: 67
+  - section: '4.1'
+    page: 96
+  basis: relationship synthesised by extractor from the cited sections
+- source: PagedAttention
+  relationship: manages
+  target: KV cache
+  explanation: Paged, non-contiguous storage
+  source_refs:
+  - section: '2.5'
+    page: 67
+  - section: 5.3.4
+    page: 141
+  basis: relationship synthesised by extractor from the cited sections
+- source: Inference engines
+  relationship: orchestrated_by
+  target: NVIDIA Dynamo
+  explanation: Distributed layer above engines
+  source_refs:
+  - section: '4.3'
+    page: 105
+  - section: '4.4'
+    page: 111
+  basis: relationship synthesised by extractor from the cited sections
+- source: Idle compute in decode
+  relationship: enables
+  target: Speculative decoding
+  explanation: Spare cycles verify drafts
+  source_refs:
+  - section: '5.2'
+    page: 129
+  basis: relationship synthesised by extractor from the cited sections
+- source: Batch size
+  relationship: reduces_headroom_for
+  target: Speculative decoding
+  explanation: Compute saturates
+  source_refs:
+  - section: '5.2'
+    page: 129
+  - section: 7.2.1
+    page: 186
+  basis: relationship synthesised by extractor from the cited sections
+- source: Hidden states
+  relationship: input_to
+  target: EAGLE
+  explanation: Drafter reads target layers
+  source_refs:
+  - section: 5.2.3
+    page: 133
+  basis: relationship synthesised by extractor from the cited sections
+- source: Prefix caching
+  relationship: reduces
+  target: TTFT
+  explanation: Skips prefill for shared prefix
+  source_refs:
+  - section: 5.3.1
+    page: 136
+  basis: relationship synthesised by extractor from the cited sections
+- source: Prefix caching
+  relationship: requires
+  target: Cache-aware routing
+  explanation: Hits depend on replica choice
+  source_refs:
+  - section: 5.3.3
+    page: 140
+  - section: 7.2.3
+    page: 190
+  basis: relationship synthesised by extractor from the cited sections
+- source: Quantization
+  relationship: expands
+  target: KV cache capacity
+  explanation: Smaller entries
+  source_refs:
+  - section: 5.1.2
+    page: 125
+  - section: 5.3.2
+    page: 139
+  basis: relationship synthesised by extractor from the cited sections
+- source: NVLink
+  relationship: enables
+  target: Tensor Parallelism
+  explanation: Per-layer all-reduce needs bandwidth
+  source_refs:
+  - section: 3.3.1
+    page: 84
+  - section: 5.4.1
+    page: 144
+  basis: relationship synthesised by extractor from the cited sections
+- source: Mixture of Experts
+  relationship: enables
+  target: Expert Parallelism
+  explanation: Experts are separable shards
+  source_refs:
+  - section: 2.2.4
+    page: 53
+  - section: 5.4.2
+    page: 145
+  basis: relationship synthesised by extractor from the cited sections
+- source: Model parallelism
+  relationship: includes
+  target: Tensor Parallelism
+  explanation: One of three main forms
+  source_refs:
+  - section: '5.4'
+    page: 142
+  basis: relationship synthesised by extractor from the cited sections
+- source: Tensor Parallelism
+  relationship: limited_across
+  target: Multi-node inference
+  explanation: InfiniBand too slow for heavy sync
+  source_refs:
+  - section: 5.4.3
+    page: 146
+  basis: relationship synthesised by extractor from the cited sections
+- source: Grace CPU link
+  relationship: accelerates
+  target: KV cache offloading
+  explanation: Faster host memory access
+  source_refs:
+  - section: 3.2.5
+    page: 82
+  - section: 5.3.2
+    page: 139
+  basis: relationship synthesised by extractor from the cited sections
+- source: Prefill and decode bottlenecks
+  relationship: motivate
+  target: Disaggregation
+  explanation: Specialise and isolate phases
+  source_refs:
+  - section: 2.4.2
+    page: 63
+  - section: '5.5'
+    page: 148
+  basis: relationship synthesised by extractor from the cited sections
+- source: KV cache transfer
+  relationship: cost_of
+  target: Disaggregation
+  explanation: Cache crosses the interconnect
+  source_refs:
+  - section: 5.5.1
+    page: 148
+  basis: relationship synthesised by extractor from the cited sections
+- source: Disaggregation
+  relationship: introduces
+  target: Prefill queue bottleneck
+  explanation: New place to saturate
+  source_refs:
+  - section: 5.5.3
+    page: 150
+  basis: relationship synthesised by extractor from the cited sections
+- source: Context Parallelism
+  relationship: accelerates
+  target: Video generation
+  explanation: Splits attention context
+  source_refs:
+  - section: 6.6.2
+    page: 176
+  basis: relationship synthesised by extractor from the cited sections
+- source: Latent space
+  relationship: makes_feasible
+  target: Image and video generation
+  explanation: Far fewer values to attend over
+  source_refs:
+  - section: '2.3'
+    page: 55
+  basis: relationship synthesised by extractor from the cited sections
+- source: Denoising steps
+  relationship: drives
+  target: Image generation latency
+  explanation: Linear in step count
+  source_refs:
+  - section: 6.5.2
+    page: 172
+  basis: relationship synthesised by extractor from the cited sections
+- source: Continuous batching
+  relationship: raises
+  target: Throughput
+  explanation: Token-level slot filling
+  source_refs:
+  - section: 7.2.1
+    page: 186
+  basis: relationship synthesised by extractor from the cited sections
+- source: Batch size
+  relationship: matches
+  target: Concurrency target
+  explanation: Replica and autoscaler settings align
+  source_refs:
+  - section: 7.2.1
+    page: 186
+  basis: relationship synthesised by extractor from the cited sections
+- source: Concurrency target
+  relationship: drives
+  target: Autoscaling
+  explanation: Full replicas trigger scale-up
+  source_refs:
+  - section: '7.2'
+    page: 183
+  - section: 7.2.1
+    page: 186
+  basis: relationship synthesised by extractor from the cited sections
+- source: Autoscaling
+  relationship: limited_by
+  target: Cold starts
+  explanation: Slow starts force over-provisioning
+  source_refs:
+  - section: 7.2.2
+    page: 188
+  basis: relationship synthesised by extractor from the cited sections
+- source: Queueing
+  relationship: enables
+  target: Scale to zero
+  explanation: Hold requests while starting
+  source_refs:
+  - section: 7.2.4
+    page: 192
+  basis: relationship synthesised by extractor from the cited sections
+- source: Load balancing
+  relationship: complemented_by
+  target: Queueing
+  explanation: Overflow must wait somewhere
+  source_refs:
+  - section: 7.2.3
+    page: 190
+  basis: relationship synthesised by extractor from the cited sections
+- source: Autoscaling
+  relationship: extends_to
+  target: Multi-cloud capacity management
+  explanation: Global scheduling
+  source_refs:
+  - section: '7.2'
+    page: 183
+  - section: '7.3'
+    page: 193
+  basis: relationship synthesised by extractor from the cited sections
+- source: Evals
+  relationship: gate
+  target: Quantization
+  explanation: Baseline detects quality loss
+  source_refs:
+  - section: 1.3.1
+    page: 31
+  - section: 5.1.3
+    page: 128
+  basis: relationship synthesised by extractor from the cited sections
+- source: Traffic volume
+  relationship: unlocks
+  target: Advanced optimizations
+  explanation: Parallelism, KV routing, disaggregation need scale
+  source_refs:
+  - section: '5'
+    page: 117
+  - section: '4.4'
+    page: 111
+  basis: relationship synthesised by extractor from the cited sections
+topic_prerequisites:
+- topic: 1.2.1
+  requires:
+  - '1.2'
+  basis: inferred
+- topic: 1.3.2
+  requires:
+  - 1.3.1
+  basis: inferred
+- topic: 1.3.3
+  requires:
+  - 1.3.2
+  basis: inferred
+- topic: 1.4.1
+  requires:
+  - '1.4'
+  basis: inferred
+- topic: 2.1.1
+  requires:
+  - '2.1'
+  basis: inferred
+- topic: 2.1.2
+  requires:
+  - 2.1.1
+  basis: inferred
+- topic: 2.2.1
+  requires:
+  - '2.2'
+  basis: inferred
+- topic: 2.2.2
+  requires:
+  - 2.1.2
+  - '2.2'
+  basis: inferred
+- topic: 2.2.3
+  requires:
+  - 2.2.2
+  basis: inferred
+- topic: 2.2.4
+  requires:
+  - 2.2.2
+  basis: inferred
+- topic: '2.3'
+  requires:
+  - '2.1'
+  basis: inferred
+- topic: 2.3.1
+  requires:
+  - '2.3'
+  basis: inferred
+- topic: 2.3.2
+  requires:
+  - '2.3'
+  - 1.3.3
+  basis: inferred
+- topic: 2.3.3
+  requires:
+  - '2.3'
+  basis: inferred
+- topic: 2.4.1
+  requires:
+  - '2.4'
+  basis: inferred
+- topic: 2.4.2
+  requires:
+  - 2.4.1
+  - 2.2.3
+  basis: inferred
+- topic: 2.4.3
+  requires:
+  - 2.4.2
+  - '2.3'
+  basis: inferred
+- topic: '2.5'
+  requires:
+  - 2.2.3
+  - 2.4.2
+  basis: inferred
+- topic: 3.1.1
+  requires:
+  - '3.1'
+  basis: inferred
+- topic: 3.1.2
+  requires:
+  - 3.1.1
+  basis: inferred
+- topic: 3.2.1
+  requires:
+  - '3.2'
+  basis: inferred
+- topic: 3.2.2
+  requires:
+  - '3.2'
+  basis: inferred
+- topic: 3.2.3
+  requires:
+  - 3.2.1
+  basis: inferred
+- topic: 3.2.4
+  requires:
+  - 3.2.3
+  - '2.4'
+  basis: inferred
+- topic: 3.2.5
+  requires:
+  - 3.1.2
+  basis: inferred
+- topic: 3.3.1
+  requires:
+  - '3.3'
+  basis: inferred
+- topic: 3.3.2
+  requires:
+  - 3.1.2
+  basis: inferred
+- topic: 3.5.1
+  requires:
+  - '3.5'
+  - 2.2.4
+  basis: inferred
+- topic: 3.5.2
+  requires:
+  - '3.5'
+  basis: inferred
+- topic: '4.1'
+  requires:
+  - 3.1.1
+  basis: inferred
+- topic: 4.1.1
+  requires:
+  - '4.1'
+  basis: inferred
+- topic: 4.1.2
+  requires:
+  - 4.1.1
+  - '3.2'
+  basis: inferred
+- topic: 4.1.3
+  requires:
+  - '4.1'
+  - '2.4'
+  basis: inferred
+- topic: '4.2'
+  requires:
+  - '4.1'
+  basis: inferred
+- topic: 4.2.1
+  requires:
+  - '4.2'
+  - 4.1.3
+  basis: inferred
+- topic: 4.2.3
+  requires:
+  - 4.2.2
+  basis: inferred
+- topic: 4.2.4
+  requires:
+  - 4.2.1
+  basis: inferred
+- topic: '4.3'
+  requires:
+  - '4.2'
+  basis: inferred
+- topic: 4.3.1
+  requires:
+  - '4.3'
+  basis: inferred
+- topic: 4.3.2
+  requires:
+  - '4.3'
+  basis: inferred
+- topic: 4.3.3
+  requires:
+  - '4.3'
+  basis: inferred
+- topic: '4.4'
+  requires:
+  - '4.3'
+  basis: inferred
+- topic: '4.5'
+  requires:
+  - '1.4'
+  basis: inferred
+- topic: 4.5.1
+  requires:
+  - '4.5'
+  basis: inferred
+- topic: 4.5.2
+  requires:
+  - '4.5'
+  basis: inferred
+- topic: 4.5.3
+  requires:
+  - '4.5'
+  - 4.1.3
+  basis: inferred
+- topic: '5'
+  requires:
+  - '2.4'
+  basis: inferred
+- topic: '5.1'
+  requires:
+  - 2.4.2
+  - 3.2.3
+  basis: inferred
+- topic: 5.1.1
+  requires:
+  - '5.1'
+  basis: inferred
+- topic: 5.1.2
+  requires:
+  - 5.1.1
+  basis: inferred
+- topic: 5.1.3
+  requires:
+  - 5.1.2
+  - 1.3.1
+  basis: inferred
+- topic: '5.2'
+  requires:
+  - 2.4.2
+  - '2.2'
+  basis: inferred
+- topic: 5.2.1
+  requires:
+  - '5.2'
+  basis: inferred
+- topic: 5.2.2
+  requires:
+  - 5.2.1
+  basis: inferred
+- topic: 5.2.3
+  requires:
+  - 5.2.1
+  - 2.2.2
+  basis: inferred
+- topic: 5.2.4
+  requires:
+  - '5.2'
+  basis: inferred
+- topic: '5.3'
+  requires:
+  - 2.2.3
+  basis: inferred
+- topic: 5.3.1
+  requires:
+  - '5.3'
+  basis: inferred
+- topic: 5.3.2
+  requires:
+  - 5.3.1
+  - 3.1.2
+  basis: inferred
+- topic: 5.3.3
+  requires:
+  - 5.3.1
+  basis: inferred
+- topic: 5.3.4
+  requires:
+  - 5.3.2
+  - '2.5'
+  basis: inferred
+- topic: '5.4'
+  requires:
+  - 3.3.1
+  - '5.3'
+  basis: inferred
+- topic: 5.4.1
+  requires:
+  - '5.4'
+  basis: inferred
+- topic: 5.4.2
+  requires:
+  - '5.4'
+  - 2.2.4
+  basis: inferred
+- topic: 5.4.3
+  requires:
+  - 5.4.1
+  - 5.4.2
+  basis: inferred
+- topic: '5.5'
+  requires:
+  - '2.4'
+  - '5.4'
+  basis: inferred
+- topic: 5.5.1
+  requires:
+  - '5.5'
+  basis: inferred
+- topic: 5.5.2
+  requires:
+  - 5.5.1
+  basis: inferred
+- topic: 5.5.3
+  requires:
+  - 5.5.1
+  - '4.4'
+  basis: inferred
+- topic: '6'
+  requires:
+  - '2'
+  basis: inferred
+- topic: '6.1'
+  requires:
+  - '2.2'
+  - '5.3'
+  basis: inferred
+- topic: 6.1.1
+  requires:
+  - '6.1'
+  basis: inferred
+- topic: 6.1.2
+  requires:
+  - '6.1'
+  basis: inferred
+- topic: '6.2'
+  requires:
+  - '2.1'
+  basis: inferred
+- topic: 6.2.1
+  requires:
+  - '6.2'
+  basis: inferred
+- topic: 6.2.2
+  requires:
+  - 6.2.1
+  - '5.1'
+  basis: inferred
+- topic: '6.3'
+  requires:
+  - '2.1'
+  - 3.3.2
+  basis: inferred
+- topic: 6.3.1
+  requires:
+  - '6.3'
+  basis: inferred
+- topic: 6.3.2
+  requires:
+  - 6.3.1
+  basis: inferred
+- topic: 6.3.3
+  requires:
+  - '6.3'
+  basis: inferred
+- topic: '6.4'
+  requires:
+  - '2.2'
+  - '5.1'
+  basis: inferred
+- topic: 6.4.1
+  requires:
+  - '6.4'
+  - 7.5.3
+  basis: inferred
+- topic: 6.4.2
+  requires:
+  - '6.3'
+  - '6.4'
+  basis: inferred
+- topic: '6.5'
+  requires:
+  - '2.3'
+  - 2.4.3
+  basis: inferred
+- topic: 6.5.1
+  requires:
+  - '6.5'
+  - 4.1.3
+  basis: inferred
+- topic: 6.5.2
+  requires:
+  - '6.5'
+  - '2.3'
+  basis: inferred
+- topic: '6.6'
+  requires:
+  - 2.3.3
+  - '6.5'
+  basis: inferred
+- topic: 6.6.1
+  requires:
+  - '6.6'
+  - '5.1'
+  basis: inferred
+- topic: 6.6.2
+  requires:
+  - '6.6'
+  - 5.4.1
+  basis: inferred
+- topic: '7'
+  requires:
+  - '1.4'
+  basis: inferred
+- topic: 7.1.1
+  requires:
+  - '7.1'
+  basis: inferred
+- topic: 7.1.2
+  requires:
+  - '7.1'
+  basis: inferred
+- topic: '7.2'
+  requires:
+  - '7.1'
+  basis: inferred
+- topic: 7.2.1
+  requires:
+  - '7.2'
+  basis: inferred
+- topic: 7.2.2
+  requires:
+  - '7.2'
+  basis: inferred
+- topic: 7.2.3
+  requires:
+  - 7.2.1
+  - 5.3.3
+  basis: inferred
+- topic: 7.2.4
+  requires:
+  - 7.2.2
+  - 7.2.3
+  basis: inferred
+- topic: 7.2.5
+  requires:
+  - '7.2'
+  basis: inferred
+- topic: '7.3'
+  requires:
+  - '7.2'
+  basis: inferred
+- topic: 7.3.1
+  requires:
+  - '7.3'
+  basis: inferred
+- topic: 7.3.2
+  requires:
+  - '7.3'
+  basis: inferred
+- topic: 7.3.3
+  requires:
+  - '7.3'
+  basis: inferred
+- topic: 7.3.4
+  requires:
+  - '7.3'
+  basis: inferred
+- topic: '7.4'
+  requires:
+  - '4.5'
+  basis: inferred
+- topic: 7.4.1
+  requires:
+  - '7.4'
+  - '7.2'
+  basis: inferred
+- topic: 7.4.2
+  requires:
+  - '1.1'
+  - 7.2.1
+  basis: inferred
+- topic: 7.4.3
+  requires:
+  - 1.4.1
+  - '7.2'
+  basis: inferred
+- topic: '7.5'
+  requires:
+  - 1.4.2
+  basis: inferred
+- topic: 7.5.1
+  requires:
+  - '7.5'
+  basis: inferred
+- topic: 7.5.2
+  requires:
+  - 1.2.2
+  - 7.2.3
+  basis: inferred
+- topic: 7.5.3
+  requires:
+  - '7.5'
+  basis: inferred

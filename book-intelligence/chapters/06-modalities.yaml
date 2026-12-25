@@ -1,0 +1,1081 @@
+chapter:
+  id: '06'
+  number: 6
+  title: Modalities
+  source_pages:
+    start: 153
+    end: 176
+  introduction:
+    id: '6'
+    title: Modalities
+    source_pages:
+      start: 153
+      end: 176
+    concepts:
+    - id: c-modality
+      name: Modality
+      category: overview
+      definition_summary: Input and output types of a model
+      original_definition_excerpt: ''
+      source_page: 155
+      related_concepts:
+      - Time to first word / sentence
+    - id: c-time-to-first-word-sentence
+      name: Time to first word / sentence
+      category: metric
+      definition_summary: Meaningful latency metric for speech output
+      original_definition_excerpt: ''
+      source_page: 156
+      related_concepts:
+      - Modality
+    theory:
+      mechanisms:
+      - 'Two archetypes: autoregressive (VLM, embedding, ASR, TTS) and iterative denoising (image, video)'
+      why_it_matters: Metrics and techniques must be re-thought per modality
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables:
+    - tbl-018
+    prerequisites:
+    - '2'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Map a modality to an archetype
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+  sections:
+  - id: '6.1'
+    title: Vision Language Models
+    source_pages:
+      start: 156
+      end: 159
+    concepts:
+    - id: c-vision-language-model-vlm
+      name: Vision Language Model (VLM)
+      category: model_type
+      definition_summary: Images/video plus prompt in, text out
+      original_definition_excerpt: ''
+      source_page: 156
+      related_concepts:
+      - Vision encoder
+      - Downsampling
+    - id: c-vision-encoder
+      name: Vision encoder
+      category: architecture
+      definition_summary: Small model turning images into image tokens
+      original_definition_excerpt: ''
+      source_page: 156
+      related_concepts:
+      - Vision Language Model (VLM)
+      - Downsampling
+    - id: c-downsampling
+      name: Downsampling
+      category: optimization
+      definition_summary: Fewer visual tokens at lower resolution
+      original_definition_excerpt: ''
+      source_page: 158
+      related_concepts:
+      - Vision Language Model (VLM)
+      - Vision encoder
+    theory:
+      mechanisms:
+      - Images are patched, embedded and tokenized into the prefill sequence
+      - 'All Chapter 5 techniques apply: KV quantization, EAGLE, prefix caching for images, TP, disaggregation'
+      why_it_matters: Longer sequences and larger KV cache are the main challenge
+      limitations_and_assumptions:
+      - Encoder variety fragments runtime support
+      performance_implications:
+      - About 1,000 tokens per high-resolution image; high resolution about 4x low
+    formulas: []
+    examples:
+    - description: Mistral Large 3
+      concept: Size asymmetry
+      numerical_inputs:
+      - 2B vision encoder
+      - 673B LLM
+      outcome: Encoder tiny but critical
+      source_page: 157
+    figures:
+    - fig-06-001
+    tables: []
+    prerequisites:
+    - '2.2'
+    - '5.3'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Estimate visual token load
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 6.1.1
+      title: Video Processing for Vision Language Models
+      source_pages:
+        start: 158
+        end: 159
+      concepts:
+      - id: c-video-input-tokenization
+        name: Video input tokenization
+        category: multimodal
+        definition_summary: Frames plus time dimension encoded as tokens
+        original_definition_excerpt: ''
+        source_page: 158
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Process the whole clip in one call; reduce resolution and frame rate
+        why_it_matters: Motion is lost in independent frames
+        limitations_and_assumptions:
+        - Only very short clips; many VLMs cannot hear audio
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: Four seconds of cinematic video
+        concept: Token blow-up
+        numerical_inputs:
+        - 24 frames/s
+        - ~1,000 tokens per frame
+        outcome: Nearly 100,000 tokens
+        source_page: 158
+      figures: []
+      tables: []
+      prerequisites:
+      - '6.1'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Calculate video token counts
+      playground_opportunities:
+      - pg-video-tokens
+      extraction_status: text_complete_visuals_pending
+    - id: 6.1.2
+      title: Omni-Modal Models
+      source_pages:
+        start: 159
+        end: 159
+      concepts:
+      - id: c-omni-modal-model
+        name: Omni-modal model
+        category: model_type
+        definition_summary: Multiple input and output modalities
+        original_definition_excerpt: ''
+        source_page: 159
+        related_concepts:
+        - OCR
+      - id: c-ocr
+        name: OCR
+        category: tool
+        definition_summary: Dedicated text recognition models
+        original_definition_excerpt: ''
+        source_page: 159
+        related_concepts:
+        - Omni-modal model
+      theory:
+        mechanisms:
+        - VLM serving often means a multi-model preprocessing pipeline
+        why_it_matters: Breadth versus specialist speed and accuracy
+        limitations_and_assumptions:
+        - Specialists are often faster and better in domain
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '6.1'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Decide between omni and specialised models
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '6.2'
+    title: Embedding Models
+    source_pages:
+      start: 159
+      end: 162
+    concepts:
+    - id: c-embedding-model
+      name: Embedding model
+      category: model_type
+      definition_summary: Turns variable-length input into a fixed-length semantic vector
+      original_definition_excerpt: ''
+      source_page: 159
+      related_concepts:
+      - Semantic vector space
+      - Vector database
+      - RAG
+    - id: c-semantic-vector-space
+      name: Semantic vector space
+      category: representation
+      definition_summary: Space where distance reflects meaning
+      original_definition_excerpt: ''
+      source_page: 160
+      related_concepts:
+      - Embedding model
+      - Vector database
+      - RAG
+    - id: c-vector-database
+      name: Vector database
+      category: storage
+      definition_summary: Stores vectors for retrieval
+      original_definition_excerpt: ''
+      source_page: 160
+      related_concepts:
+      - Embedding model
+      - Semantic vector space
+      - RAG
+    - id: c-rag
+      name: RAG
+      category: application_pattern
+      definition_summary: Retrieval-augmented generation
+      original_definition_excerpt: ''
+      source_page: 160
+      related_concepts:
+      - Embedding model
+      - Semantic vector space
+      - Vector database
+    theory:
+      mechanisms:
+      - 'Two traffic profiles: bulk backfills and low-latency lookups; separate them at volume'
+      why_it_matters: Powers memory, search, RAG and recommendation
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures:
+    - fig-06-002
+    tables: []
+    prerequisites:
+    - '2.1'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Identify the traffic profile
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 6.2.1
+      title: Embedding Model Architecture
+      source_pages:
+        start: 160
+        end: 161
+      concepts:
+      - id: c-bert-style-embedder
+        name: BERT-style embedder
+        category: architecture
+        definition_summary: Encoder-only, usually under 1B parameters
+        original_definition_excerpt: ''
+        source_page: 160
+        related_concepts:
+        - LLM-based embedder
+        - Embedding dimensionality
+        - Matryoshka representation
+      - id: c-llm-based-embedder
+        name: LLM-based embedder
+        category: architecture
+        definition_summary: Repurposed LLM, generally up to 8B
+        original_definition_excerpt: ''
+        source_page: 160
+        related_concepts:
+        - BERT-style embedder
+        - Embedding dimensionality
+        - Matryoshka representation
+      - id: c-embedding-dimensionality
+        name: Embedding dimensionality
+        category: parameter
+        definition_summary: Output vector length
+        original_definition_excerpt: ''
+        source_page: 160
+        related_concepts:
+        - BERT-style embedder
+        - LLM-based embedder
+        - Matryoshka representation
+      - id: c-matryoshka-representation
+        name: Matryoshka representation
+        category: representation
+        definition_summary: Truncatable vectors retaining quality
+        original_definition_excerpt: ''
+        source_page: 161
+        related_concepts:
+        - BERT-style embedder
+        - LLM-based embedder
+        - Embedding dimensionality
+      theory:
+        mechanisms:
+        - Longer vectors hold more information
+        why_it_matters: Dimensionality is a quality versus storage/search-speed lever
+        limitations_and_assumptions:
+        - Vectors from different models are not comparable
+        performance_implications:
+        - Dimensionality barely affects inference time
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '6.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Trade vector size against cost
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 6.2.2
+      title: Embedding Model Inference
+      source_pages:
+        start: 161
+        end: 162
+      concepts:
+      - id: c-cosine-similarity
+        name: Cosine similarity
+        category: metric
+        definition_summary: Directional similarity of two vectors
+        original_definition_excerpt: ''
+        source_page: 162
+        related_concepts:
+        - TEI (Text Embedding Inference)
+        - Infinity
+        - XQA kernel
+      - id: c-tei-text-embedding-inference
+        name: TEI (Text Embedding Inference)
+        category: runtime
+        definition_summary: Hugging Face embedding server
+        original_definition_excerpt: ''
+        source_page: 161
+        related_concepts:
+        - Cosine similarity
+        - Infinity
+        - XQA kernel
+      - id: c-infinity
+        name: Infinity
+        category: runtime
+        definition_summary: Embedding runtime
+        original_definition_excerpt: ''
+        source_page: 161
+        related_concepts:
+        - Cosine similarity
+        - TEI (Text Embedding Inference)
+        - XQA kernel
+      - id: c-xqa-kernel
+        name: XQA kernel
+        category: kernel
+        definition_summary: TensorRT-LLM fast attention kernel
+        original_definition_excerpt: ''
+        source_page: 161
+        related_concepts:
+        - Cosine similarity
+        - TEI (Text Embedding Inference)
+        - Infinity
+      theory:
+        mechanisms:
+        - Parallel tokenization and batch management in front of the engine
+        - Check quantization by comparing outputs; aim for at least 99% similarity
+        why_it_matters: High-volume, latency-sensitive serving
+        limitations_and_assumptions:
+        - Prefix caching and disaggregation irrelevant; multi-GPU parallelism ineffective, so scale horizontally
+        - Needs strong queueing
+        performance_implications:
+        - TensorRT-LLM adapted is fastest; FP8 weights help with small loss
+        - Very large batch sizes
+      formulas:
+      - eq-cos
+      examples: []
+      figures:
+      - fig-06-003
+      tables: []
+      prerequisites:
+      - 6.2.1
+      - '5.1'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Validate a quantized embedder
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '6.3'
+    title: ASR Models
+    source_pages:
+      start: 162
+      end: 166
+    concepts:
+    - id: c-automatic-speech-recognition-asr
+      name: Automatic Speech Recognition (ASR)
+      category: model_type
+      definition_summary: Audio in, text out
+      original_definition_excerpt: ''
+      source_page: 162
+      related_concepts:
+      - Whisper
+      - Log-Mel spectrogram
+    - id: c-whisper
+      name: Whisper
+      category: model_example
+      definition_summary: Encoder-decoder ASR model, largest 1.55B
+      original_definition_excerpt: ''
+      source_page: 163
+      related_concepts:
+      - Automatic Speech Recognition (ASR)
+      - Log-Mel spectrogram
+    - id: c-log-mel-spectrogram
+      name: Log-Mel spectrogram
+      category: representation
+      definition_summary: Processed audio input to the encoder
+      original_definition_excerpt: ''
+      source_page: 163
+      related_concepts:
+      - Automatic Speech Recognition (ASR)
+      - Whisper
+    theory:
+      mechanisms:
+      - Decoder is an autoregressive transformer and takes most time; TensorRT-LLM gives in-flight batching
+      why_it_matters: Transcription and dictation
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - Runs very fast on MIG slices; Large and Turbo satisfy most budgets
+    formulas: []
+    examples: []
+    figures:
+    - fig-06-004
+    tables: []
+    prerequisites:
+    - '2.1'
+    - 3.3.2
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Locate the ASR bottleneck
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 6.3.1
+      title: Single-Chunk Latency Optimization
+      source_pages:
+        start: 163
+        end: 164
+      concepts:
+      - id: c-voice-activity-detection-vad
+        name: Voice Activity Detection (VAD)
+        category: model_type
+        definition_summary: Segments a stream into speech chunks
+        original_definition_excerpt: ''
+        source_page: 164
+        related_concepts:
+        - Streaming transcription
+        - Round-trip time
+      - id: c-streaming-transcription
+        name: Streaming transcription
+        category: serving
+        definition_summary: Audio in and text out continuously over WebSocket
+        original_definition_excerpt: ''
+        source_page: 164
+        related_concepts:
+        - Voice Activity Detection (VAD)
+        - Round-trip time
+      - id: c-round-trip-time
+        name: Round-trip time
+        category: metric
+        definition_summary: Time to transcribe one live chunk
+        original_definition_excerpt: ''
+        source_page: 163
+        related_concepts:
+        - Voice Activity Detection (VAD)
+        - Streaming transcription
+      theory:
+        mechanisms:
+        - VAD chunks the stream; previous chunk output can prefix the next when run on the same GPU
+        why_it_matters: Real-time gains come from orchestration and infrastructure, not the runtime
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Target 200 ms round trip (human reaction time)
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '6.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Design a live transcription path
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 6.3.2
+      title: Long File Latency Optimization
+      source_pages:
+        start: 164
+        end: 166
+      concepts:
+      - id: c-real-time-factor-rtf
+        name: Real-Time Factor (RTF)
+        category: metric
+        definition_summary: Audio duration divided by processing time
+        original_definition_excerpt: ''
+        source_page: 164
+        related_concepts:
+        - Chunk stitching
+        - Compression ratio check
+      - id: c-chunk-stitching
+        name: Chunk stitching
+        category: pipeline
+        definition_summary: Reassemble transcripts by timestamp
+        original_definition_excerpt: ''
+        source_page: 165
+        related_concepts:
+        - Real-Time Factor (RTF)
+        - Compression ratio check
+      - id: c-compression-ratio-check
+        name: Compression ratio check
+        category: quality
+        definition_summary: Detects repetition hallucinations
+        original_definition_excerpt: ''
+        source_page: 165
+        related_concepts:
+        - Real-Time Factor (RTF)
+        - Chunk stitching
+      theory:
+        mechanisms:
+        - Dedicated VAD removes silence and chunks; chunks run in parallel on GPUs/MIGs with in-flight
+          batching
+        - Fix bad chunks by raising temperature or re-chunking
+        why_it_matters: Whisper takes only 30-second chunks
+        limitations_and_assumptions:
+        - Parallelism drops previous-chunk prefixing
+        performance_implications:
+        - Under four seconds per hour of audio claimed; RTF scales about linearly with GPUs
+      formulas:
+      - eq-rtf
+      examples:
+      - description: Human typist transcribing 1 hour in 30 minutes
+        concept: RTF
+        numerical_inputs:
+        - 60 min audio
+        - 30 min work
+        outcome: RTF 2X
+        source_page: 164
+      figures:
+      - fig-06-005
+      tables: []
+      prerequisites:
+      - 6.3.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Compute RTF
+      playground_opportunities:
+      - pg-asr-pipeline
+      extraction_status: text_complete_visuals_pending
+    - id: 6.3.3
+      title: Diarization
+      source_pages:
+        start: 166
+        end: 166
+      concepts:
+      - id: c-diarization
+        name: Diarization
+        category: task
+        definition_summary: Who speaks when
+        original_definition_excerpt: ''
+        source_page: 166
+        related_concepts:
+        - pyannote
+      - id: c-pyannote
+        name: pyannote
+        category: tool
+        definition_summary: Classic ML diarization pipeline
+        original_definition_excerpt: ''
+        source_page: 166
+        related_concepts:
+        - Diarization
+      theory:
+        mechanisms:
+        - Segmentation, embedding and clustering models run as a pipeline; PyTorch compilation helps
+        why_it_matters: Adjacent need to transcription
+        limitations_and_assumptions:
+        - At least twice as slow as transcription
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '6.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Describe the diarization pipeline
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '6.4'
+    title: TTS Models
+    source_pages:
+      start: 166
+      end: 169
+    concepts:
+    - id: c-text-to-speech-tts
+      name: Text-to-speech (TTS)
+      category: model_type
+      definition_summary: Text in, speech out
+      original_definition_excerpt: ''
+      source_page: 166
+      related_concepts:
+      - Orpheus TTS
+      - Audio tokens
+      - Audio decoder
+      - TTFB
+    - id: c-orpheus-tts
+      name: Orpheus TTS
+      category: model_example
+      definition_summary: 3B model derived from Llama 3.2
+      original_definition_excerpt: ''
+      source_page: 167
+      related_concepts:
+      - Text-to-speech (TTS)
+      - Audio tokens
+      - Audio decoder
+      - TTFB
+    - id: c-audio-tokens
+      name: Audio tokens
+      category: representation
+      definition_summary: Vocabulary extension encoding audio
+      original_definition_excerpt: ''
+      source_page: 167
+      related_concepts:
+      - Text-to-speech (TTS)
+      - Orpheus TTS
+      - Audio decoder
+      - TTFB
+    - id: c-audio-decoder
+      name: Audio decoder
+      category: architecture
+      definition_summary: Turns audio tokens into waveform
+      original_definition_excerpt: ''
+      source_page: 167
+      related_concepts:
+      - Text-to-speech (TTS)
+      - Orpheus TTS
+      - Audio tokens
+      - TTFB
+    - id: c-ttfb
+      name: TTFB
+      category: metric
+      definition_summary: Time to first byte, the TTFT analogue
+      original_definition_excerpt: ''
+      source_page: 167
+      related_concepts:
+      - Text-to-speech (TTS)
+      - Orpheus TTS
+      - Audio tokens
+      - Audio decoder
+    - id: c-time-to-first-sentence
+      name: Time to first sentence
+      category: metric
+      definition_summary: Time to first meaningful phrase
+      original_definition_excerpt: ''
+      source_page: 167
+      related_concepts:
+      - Text-to-speech (TTS)
+      - Orpheus TTS
+      - Audio tokens
+      - Audio decoder
+    theory:
+      mechanisms:
+      - LLM generates audio tokens; a compiled PyTorch decoder uses dynamic batching with a short timeout
+      - FP8 weights and KV, TensorRT-LLM, MIG slices
+      why_it_matters: LLM techniques carry over
+      limitations_and_assumptions:
+      - Audio decoder cannot use in-flight batching
+      performance_implications:
+      - TTFB as low as about 150 ms on one H100
+      - 80–100 tokens/s suffices for real time; extra capacity should raise concurrency
+    formulas: []
+    examples: []
+    figures:
+    - fig-06-006
+    tables: []
+    prerequisites:
+    - '2.2'
+    - '5.1'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Turn TPS into concurrent real-time streams
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 6.4.1
+      title: Streaming Real-Time Text to Speech
+      source_pages:
+        start: 168
+        end: 168
+      concepts:
+      - id: c-streaming-tts
+        name: Streaming TTS
+        category: serving
+        definition_summary: Continuous synthesis over WebSockets
+        original_definition_excerpt: ''
+        source_page: 168
+        related_concepts:
+        - SNAC
+      - id: c-snac
+        name: SNAC
+        category: audio_decoder
+        definition_summary: Compiled audio decoder used with TTS
+        original_definition_excerpt: ''
+        source_page: 168
+        related_concepts:
+        - Streaming TTS
+      theory:
+        mechanisms:
+        - Match batch size to active WebSocket count at measured real-time capacity
+        why_it_matters: Streaming is the largest remaining gain
+        limitations_and_assumptions:
+        - Quality degrades past about 30 s of input
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '6.4'
+      - 7.5.3
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Configure concurrency for streaming TTS
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 6.4.2
+      title: Speech-to-Speech Models
+      source_pages:
+        start: 168
+        end: 169
+      concepts:
+      - id: c-speech-to-speech-model
+        name: Speech-to-speech model
+        category: model_type
+        definition_summary: Audio in, audio out in one model
+        original_definition_excerpt: ''
+        source_page: 168
+        related_concepts:
+        - Cascading pipeline
+      - id: c-cascading-pipeline
+        name: Cascading pipeline
+        category: pipeline
+        definition_summary: ASR then LLM then TTS, with VAD and embeddings
+        original_definition_excerpt: ''
+        source_page: 168
+        related_concepts:
+        - Speech-to-speech model
+      theory:
+        mechanisms:
+        - Unification possible because the three share similar decoders
+        why_it_matters: Emerging alternative to cascades
+        limitations_and_assumptions:
+        - No commercially viable open model at publication; closed ones weaker and costlier than cascades
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures:
+      - fig-06-007
+      tables: []
+      prerequisites:
+      - '6.3'
+      - '6.4'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Compare cascade and speech-to-speech
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '6.5'
+    title: Image Generation Models
+    source_pages:
+      start: 169
+      end: 173
+    concepts:
+    - id: c-image-generation-model
+      name: Image generation model
+      category: model_type
+      definition_summary: Iterative-denoising pipeline in latent space
+      original_definition_excerpt: ''
+      source_page: 170
+      related_concepts: []
+    theory:
+      mechanisms:
+      - Much implementation happens directly in PyTorch or TensorRT
+      why_it_matters: Different architecture, tooling and constraints from LLMs
+      limitations_and_assumptions:
+      - Quality hard to evaluate automatically; human preference needed
+      performance_implications:
+      - 10–20x smaller than frontier LLMs; compute bound
+      - Strong direct quality/speed trade-offs
+    formulas: []
+    examples: []
+    figures:
+    - fig-06-008
+    tables: []
+    prerequisites:
+    - '2.3'
+    - 2.4.3
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Contrast with LLM serving
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 6.5.1
+      title: Image Generation Kernel Optimization
+      source_pages:
+        start: 170
+        end: 172
+      concepts:
+      - id: c-rmsnorm
+        name: RMSNorm
+        category: kernel
+        definition_summary: Normalisation function worth fusing
+        original_definition_excerpt: ''
+        source_page: 171
+        related_concepts:
+        - Compiled engine caching
+      - id: c-compiled-engine-caching
+        name: Compiled engine caching
+        category: cold_start
+        definition_summary: Reuse Torch compilation output
+        original_definition_excerpt: ''
+        source_page: 171
+        related_concepts:
+        - RMSNorm
+      theory:
+        mechanisms:
+        - 'Three routes: SGLang Diffusion, TensorRT, PyTorch'
+        - Attention kernel first (FlashAttention 3/4), fuse small kernels, quantize linear GEMMs to 8-bit
+        why_it_matters: Reaching the compute bound needs memory-efficient kernels
+        limitations_and_assumptions:
+        - Compile takes minutes and is GPU specific
+        performance_implications:
+        - Linear layers in FP8 access 2x FLOPS
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '6.5'
+      - 4.1.3
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Prioritise image kernel work
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 6.5.2
+      title: One Weird Trick for Faster Image Generation
+      source_pages:
+        start: 172
+        end: 173
+      concepts:
+      - id: c-classifier-free-guidance-skipping
+        name: Classifier-free guidance skipping
+        category: technique
+        definition_summary: Drop the guidance pass in late steps
+        original_definition_excerpt: ''
+        source_page: 172
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Outline is set early, so later steps can skip one of the two passes
+        why_it_matters: Fewer passes without fewer steps
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - 'Skipping the last 20 of 50 steps: 100 to 80 passes, quality generally stays high'
+      formulas:
+      - eq-cfg-passes
+      examples:
+      - description: 50-step generation with guidance off for last 20
+        concept: Guidance skipping
+        numerical_inputs:
+        - 50 steps
+        - 20 unguided
+        outcome: 80 forward passes
+        source_page: 172
+      figures:
+      - fig-06-009
+      tables: []
+      prerequisites:
+      - '6.5'
+      - '2.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Count passes under a guidance schedule
+      playground_opportunities:
+      - pg-diffusion-passes
+      extraction_status: text_complete_visuals_pending
+  - id: '6.6'
+    title: Video Generation Models
+    source_pages:
+      start: 173
+      end: 176
+    concepts:
+    - id: c-video-generation-model
+      name: Video generation model
+      category: model_type
+      definition_summary: Denoising over width, height and time
+      original_definition_excerpt: ''
+      source_page: 173
+      related_concepts: []
+    theory:
+      mechanisms:
+      - Same techniques as image generation plus more; prefer Blackwell
+      why_it_matters: Most demanding modality
+      limitations_and_assumptions:
+      - Batching cannot trade latency for throughput; only a faster model helps
+      performance_implications:
+      - ~50 steps; attention 70–80% of compute time; batch size 1 on 8 GPUs
+    formulas: []
+    examples: []
+    figures:
+    - fig-06-010
+    tables: []
+    prerequisites:
+    - 2.3.3
+    - '6.5'
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Explain the video bottleneck
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 6.6.1
+      title: Attention Optimization and Quantization
+      source_pages:
+        start: 174
+        end: 176
+      concepts:
+      - id: c-timestep-based-caching
+        name: Timestep-based caching
+        category: technique
+        definition_summary: Reuse outputs to skip steps
+        original_definition_excerpt: ''
+        source_page: 174
+        related_concepts:
+        - Transformer-based caching
+        - Selective quantization
+        - SageAttention
+      - id: c-transformer-based-caching
+        name: Transformer-based caching
+        category: technique
+        definition_summary: Reuse hidden states to skip layers
+        original_definition_excerpt: ''
+        source_page: 174
+        related_concepts:
+        - Timestep-based caching
+        - Selective quantization
+        - SageAttention
+      - id: c-selective-quantization
+        name: Selective quantization
+        category: technique
+        definition_summary: Vary precision by step or layer
+        original_definition_excerpt: ''
+        source_page: 175
+        related_concepts:
+        - Timestep-based caching
+        - Transformer-based caching
+        - SageAttention
+      - id: c-sageattention
+        name: SageAttention
+        category: kernel
+        definition_summary: 8-bit attention kernel
+        original_definition_excerpt: ''
+        source_page: 175
+        related_concepts:
+        - Timestep-based caching
+        - Transformer-based caching
+        - Selective quantization
+      theory:
+        mechanisms:
+        - Test FlashAttention, DeepGEMM, CuTe, CUTLASS
+        - Quantize attention with blockwise microscaling; keep early steps and first/last layers high
+          precision
+        why_it_matters: Attention dominates compute
+        limitations_and_assumptions:
+        - Caching quality ranges from negligible loss to unusable
+        performance_implications:
+        - Attention re-use can give 30–40% speed-up
+        - Quantization buys FLOPS here rather than bandwidth
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '6.6'
+      - '5.1'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Design a step/layer precision schedule
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 6.6.2
+      title: Context Parallelism
+      source_pages:
+        start: 176
+        end: 176
+      concepts:
+      - id: c-context-parallelism
+        name: Context Parallelism
+        category: parallelism
+        definition_summary: Weights replicated, attention context split
+        original_definition_excerpt: ''
+        source_page: 176
+        related_concepts:
+        - Ring attention
+      - id: c-ring-attention
+        name: Ring attention
+        category: parallelism
+        definition_summary: GPUs pass partial results in a ring
+        original_definition_excerpt: ''
+        source_page: 176
+        related_concepts:
+        - Context Parallelism
+      theory:
+        mechanisms:
+        - Independent attention heads can also be split; VAE decode (3–5% of time) can run across GPUs
+        why_it_matters: Critical as videos and models grow
+        limitations_and_assumptions:
+        - Replicating weights costs memory; feasible on B200
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures:
+      - fig-06-011
+      tables: []
+      prerequisites:
+      - '6.6'
+      - 5.4.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Contrast CP with TP
+      playground_opportunities:
+      - pg-context-parallel
+      extraction_status: text_complete_visuals_pending

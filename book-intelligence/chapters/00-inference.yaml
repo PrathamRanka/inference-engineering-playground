@@ -1,0 +1,171 @@
+chapter:
+  id: '00'
+  number: 0
+  title: Inference
+  source_pages:
+    start: 15
+    end: 22
+  introduction:
+    id: '0'
+    title: Inference
+    source_pages:
+      start: 17
+      end: 22
+    concepts:
+    - id: c-training
+      name: Training
+      category: lifecycle
+      definition_summary: Learning model weights from data
+      original_definition_excerpt: ''
+      source_page: 17
+      related_concepts:
+      - Inference
+      - Runtime
+      - Infrastructure
+      - Tooling
+    - id: c-inference
+      name: Inference
+      category: lifecycle
+      definition_summary: Serving generative models in production; second lifecycle phase
+      original_definition_excerpt: ''
+      source_page: 17
+      related_concepts:
+      - Training
+      - Runtime
+      - Infrastructure
+      - Tooling
+    - id: c-runtime
+      name: Runtime
+      category: stack_layer
+      definition_summary: Optimizing one model on one GPU-backed instance (one or several GPUs)
+      original_definition_excerpt: ''
+      source_page: 17
+      related_concepts:
+      - Training
+      - Inference
+      - Infrastructure
+      - Tooling
+    - id: c-infrastructure
+      name: Infrastructure
+      category: stack_layer
+      definition_summary: Scaling across clusters, regions and clouds with high uptime
+      original_definition_excerpt: ''
+      source_page: 17
+      related_concepts:
+      - Training
+      - Inference
+      - Runtime
+      - Tooling
+    - id: c-tooling
+      name: Tooling
+      category: stack_layer
+      definition_summary: Abstraction and developer experience for inference engineers
+      original_definition_excerpt: ''
+      source_page: 17
+      related_concepts:
+      - Training
+      - Inference
+      - Runtime
+      - Infrastructure
+    - id: c-batching
+      name: Batching
+      category: technique
+      definition_summary: Processing requests together, interleaved token by token
+      original_definition_excerpt: ''
+      source_page: 19
+      related_concepts:
+      - Training
+      - Inference
+      - Runtime
+      - Infrastructure
+    - id: c-caching
+      name: Caching
+      category: technique
+      definition_summary: Re-using KV cache across requests with shared prefixes
+      original_definition_excerpt: ''
+      source_page: 19
+      related_concepts:
+      - Training
+      - Inference
+      - Runtime
+      - Infrastructure
+    - id: c-quantization
+      name: Quantization
+      category: technique
+      definition_summary: Lowering precision of selected model parts
+      original_definition_excerpt: ''
+      source_page: 19
+      related_concepts:
+      - Training
+      - Inference
+      - Runtime
+      - Infrastructure
+    - id: c-speculation
+      name: Speculation
+      category: technique
+      definition_summary: Drafting and validating tokens to emit more than one per forward pass
+      original_definition_excerpt: ''
+      source_page: 19
+      related_concepts:
+      - Training
+      - Inference
+      - Runtime
+      - Infrastructure
+    - id: c-parallelism
+      name: Parallelism
+      category: technique
+      definition_summary: Using several GPUs without adding new bottlenecks
+      original_definition_excerpt: ''
+      source_page: 19
+      related_concepts:
+      - Training
+      - Inference
+      - Runtime
+      - Infrastructure
+    - id: c-disaggregation
+      name: Disaggregation
+      category: technique
+      definition_summary: Running prefill and decode on independently scaling workers
+      original_definition_excerpt: ''
+      source_page: 19
+      related_concepts:
+      - Training
+      - Inference
+      - Runtime
+      - Infrastructure
+    theory:
+      mechanisms:
+      - Three layers (runtime, infrastructure, tooling) have to work together
+      - 'Infrastructure concerns evolve with scale: autoscaling, then capacity across regions and clouds,
+        then one unified global compute pool'
+      - Capacity-driven constraints start at roughly a few hundred GPUs
+      - Developer experience sits between a black box (weights in, API out) and raw compute primitives
+      why_it_matters: Generative inference cannot be made fast and reliable just by putting weights on
+        GPUs
+      limitations_and_assumptions:
+      - Runtime optimization alone cannot absorb unlimited traffic
+      - Naive multi-cloud produces capacity silos
+      performance_implications:
+      - Running near end users lowers end-to-end latency
+      - Classic ML inference (e.g. XGBoost on CPU) is much simpler than generative inference
+    formulas: []
+    examples:
+    - description: Early Baseten ran XGBoost models on lightweight CPUs
+      concept: Classic ML versus generative inference
+      numerical_inputs: []
+      outcome: A simple stack was sufficient
+      source_page: 17
+    figures:
+    - fig-00-001
+    - fig-00-002
+    - fig-00-003
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Name the three layers of an inference stack and what each owns
+      - Describe how infrastructure problems change with scale
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+  sections: []

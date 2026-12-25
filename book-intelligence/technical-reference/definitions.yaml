@@ -1,0 +1,2242 @@
+note: Paraphrased; no quotations. Glossary entries are in appendices/appendix-a-glossary.yaml.
+definitions:
+- term: Training
+  essential_meaning: Learning model weights from data
+  printed_page: 17
+  topic_id: '0'
+  exact_quote: null
+- term: Inference
+  essential_meaning: Serving generative models in production; second lifecycle phase
+  printed_page: 17
+  topic_id: '0'
+  exact_quote: null
+- term: Runtime
+  essential_meaning: Optimizing one model on one GPU-backed instance (one or several GPUs)
+  printed_page: 17
+  topic_id: '0'
+  exact_quote: null
+- term: Infrastructure
+  essential_meaning: Scaling across clusters, regions and clouds with high uptime
+  printed_page: 17
+  topic_id: '0'
+  exact_quote: null
+- term: Tooling
+  essential_meaning: Abstraction and developer experience for inference engineers
+  printed_page: 17
+  topic_id: '0'
+  exact_quote: null
+- term: Batching
+  essential_meaning: Processing requests together, interleaved token by token
+  printed_page: 19
+  topic_id: '0'
+  exact_quote: null
+- term: Caching
+  essential_meaning: Re-using KV cache across requests with shared prefixes
+  printed_page: 19
+  topic_id: '0'
+  exact_quote: null
+- term: Quantization
+  essential_meaning: Lowering precision of selected model parts
+  printed_page: 19
+  topic_id: '0'
+  exact_quote: null
+- term: Speculation
+  essential_meaning: Drafting and validating tokens to emit more than one per forward pass
+  printed_page: 19
+  topic_id: '0'
+  exact_quote: null
+- term: Parallelism
+  essential_meaning: Using several GPUs without adding new bottlenecks
+  printed_page: 19
+  topic_id: '0'
+  exact_quote: null
+- term: Disaggregation
+  essential_meaning: Running prefill and decode on independently scaling workers
+  printed_page: 19
+  topic_id: '0'
+  exact_quote: null
+- term: Latency budget
+  essential_meaning: How fast the product must respond end to end
+  printed_page: 26
+  topic_id: '1'
+  exact_quote: null
+- term: Unit economics
+  essential_meaning: Acceptable spend per request, user or month
+  printed_page: 26
+  topic_id: '1'
+  exact_quote: null
+- term: Usage patterns
+  essential_meaning: Concurrency and time-of-day shape of traffic
+  printed_page: 26
+  topic_id: '1'
+  exact_quote: null
+- term: Shared inference
+  essential_meaning: Public API endpoint billed by consumption
+  printed_page: 26
+  topic_id: '1.1'
+  exact_quote: null
+- term: Dedicated deployment
+  essential_meaning: Rented or owned GPUs serving only your application, billed by GPU time
+  printed_page: 26
+  topic_id: '1.1'
+  exact_quote: null
+- term: Vertical AI-native application
+  essential_meaning: App where AI creates a specific user experience, e.g. code editor or support agent
+  printed_page: 28
+  topic_id: '1.2'
+  exact_quote: null
+- term: Inference platform
+  essential_meaning: Platform that must serve any model and use case
+  printed_page: 28
+  topic_id: '1.2'
+  exact_quote: null
+- term: Foundation model API
+  essential_meaning: Self-trained model sold via a public shared API
+  printed_page: 28
+  topic_id: '1.2'
+  exact_quote: null
+- term: AI-native application
+  essential_meaning: Product whose core experience depends on generative models
+  printed_page: 28
+  topic_id: 1.2.1
+  exact_quote: null
+- term: Online inference
+  essential_meaning: Real-time serving for a waiting user; optimize latency
+  printed_page: 29
+  topic_id: 1.2.2
+  exact_quote: null
+- term: Offline inference
+  essential_meaning: Batch jobs; optimize throughput and cost
+  printed_page: 29
+  topic_id: 1.2.2
+  exact_quote: null
+- term: Data sovereignty
+  essential_meaning: Whether user data may be processed in the GPU's geography
+  printed_page: 30
+  topic_id: 1.2.3
+  exact_quote: null
+- term: User privacy
+  essential_meaning: Keeping inputs and outputs private and secure
+  printed_page: 30
+  topic_id: 1.2.3
+  exact_quote: null
+- term: Regulatory compliance
+  essential_meaning: You and providers meet applicable rules
+  printed_page: 30
+  topic_id: 1.2.3
+  exact_quote: null
+- term: Model selection
+  essential_meaning: Choosing the smallest, easiest-to-run model that is smart enough
+  printed_page: 31
+  topic_id: '1.3'
+  exact_quote: null
+- term: Evals
+  essential_meaning: Systematic product-specific measurement of model intelligence
+  printed_page: 31
+  topic_id: 1.3.1
+  exact_quote: null
+- term: Intelligence benchmark
+  essential_meaning: Standard task suite such as MMLU or SWE-bench
+  printed_page: 32
+  topic_id: 1.3.1
+  exact_quote: null
+- term: Goodhart's Law
+  essential_meaning: A measure used as a target stops measuring well
+  printed_page: 32
+  topic_id: 1.3.1
+  exact_quote: null
+- term: Elo rating
+  essential_meaning: Head-to-head win-rate score for comparing models
+  printed_page: 32
+  topic_id: 1.3.1
+  exact_quote: null
+- term: Fine-tuning
+  essential_meaning: Adapting a pretrained model with new data; weights change, architecture does not
+  printed_page: 32
+  topic_id: 1.3.2
+  exact_quote: null
+- term: Foundation model
+  essential_meaning: Pretrained general model used as a base
+  printed_page: 32
+  topic_id: 1.3.2
+  exact_quote: null
+- term: Distillation
+  essential_meaning: Training a small student on a large teacher's probability distributions
+  printed_page: 33
+  topic_id: 1.3.3
+  exact_quote: null
+- term: Teacher model
+  essential_meaning: Large model being emulated
+  printed_page: 33
+  topic_id: 1.3.3
+  exact_quote: null
+- term: Student model
+  essential_meaning: Smaller model learning to emulate
+  printed_page: 33
+  topic_id: 1.3.3
+  exact_quote: null
+- term: Time to first token (TTFT)
+  essential_meaning: Delay until the first streamed output token; tied to prefill
+  printed_page: 35
+  topic_id: '1.4'
+  exact_quote: null
+- term: Tokens per second (TPS)
+  essential_meaning: Token rate, per user (latency) or for the whole service (throughput)
+  printed_page: 35
+  topic_id: '1.4'
+  exact_quote: null
+- term: Perceived TPS
+  essential_meaning: Per-user rate after the first token
+  printed_page: 35
+  topic_id: '1.4'
+  exact_quote: null
+- term: Total TPS
+  essential_meaning: All tokens per second generated by the service
+  printed_page: 35
+  topic_id: '1.4'
+  exact_quote: null
+- term: Inter-token latency (ITL)
+  essential_meaning: Time between successive tokens
+  printed_page: 35
+  topic_id: '1.4'
+  exact_quote: null
+- term: Latency percentile
+  essential_meaning: Latency threshold below which a given share of requests complete
+  printed_page: 36
+  topic_id: 1.4.1
+  exact_quote: null
+- term: P50
+  essential_meaning: Median; 1 in 2 slower
+  printed_page: 37
+  topic_id: 1.4.1
+  exact_quote: null
+- term: P90
+  essential_meaning: 1 in 10 slower
+  printed_page: 37
+  topic_id: 1.4.1
+  exact_quote: null
+- term: P95
+  essential_meaning: 1 in 20 slower
+  printed_page: 37
+  topic_id: 1.4.1
+  exact_quote: null
+- term: P99
+  essential_meaning: 1 in 100 slower
+  printed_page: 37
+  topic_id: 1.4.1
+  exact_quote: null
+- term: Inference time
+  essential_meaning: On-GPU time generating tokens
+  printed_page: 37
+  topic_id: 1.4.2
+  exact_quote: null
+- term: End-to-end latency
+  essential_meaning: Includes network and queueing time
+  printed_page: 37
+  topic_id: 1.4.2
+  exact_quote: null
+- term: Transformer
+  essential_meaning: Neural network using attention to relate parts of a sequence
+  printed_page: 41
+  topic_id: '2'
+  exact_quote: null
+- term: Autoregressive token generation
+  essential_meaning: Predict the next token from the sequence so far
+  printed_page: 41
+  topic_id: '2'
+  exact_quote: null
+- term: Iterative denoising
+  essential_meaning: Refine random noise toward an output via diffusion
+  printed_page: 41
+  topic_id: '2'
+  exact_quote: null
+- term: Node (neuron)
+  essential_meaning: Multiplies input by weights, adds bias, returns result
+  printed_page: 42
+  topic_id: '2.1'
+  exact_quote: null
+- term: Layer
+  essential_meaning: Group of independent nodes fed by the previous layer
+  printed_page: 42
+  topic_id: '2.1'
+  exact_quote: null
+- term: Hidden state
+  essential_meaning: Output of a hidden layer
+  printed_page: 42
+  topic_id: '2.1'
+  exact_quote: null
+- term: Dimensionality
+  essential_meaning: Size of the internal vectors
+  printed_page: 42
+  topic_id: '2.1'
+  exact_quote: null
+- term: Encoder
+  essential_meaning: Turns input into an internal representation
+  printed_page: 43
+  topic_id: '2.1'
+  exact_quote: null
+- term: Decoder
+  essential_meaning: Generates output from an internal representation
+  printed_page: 43
+  topic_id: '2.1'
+  exact_quote: null
+- term: Matmul
+  essential_meaning: Matrix multiplication; the core neural network operation
+  printed_page: 44
+  topic_id: 2.1.1
+  exact_quote: null
+- term: Linear layer
+  essential_meaning: Weight matrix applied to a vector plus a bias
+  printed_page: 44
+  topic_id: 2.1.1
+  exact_quote: null
+- term: Activation function
+  essential_meaning: Nonlinear, mostly differentiable function between linear layers
+  printed_page: 45
+  topic_id: 2.1.2
+  exact_quote: null
+- term: ReLU
+  essential_meaning: Returns x if positive, else zero
+  printed_page: 45
+  topic_id: 2.1.2
+  exact_quote: null
+- term: SiLU
+  essential_meaning: Named activation used in modern models
+  printed_page: 45
+  topic_id: 2.1.2
+  exact_quote: null
+- term: Swish
+  essential_meaning: Named activation used in modern models
+  printed_page: 45
+  topic_id: 2.1.2
+  exact_quote: null
+- term: SwiGLU
+  essential_meaning: Named activation used in modern models
+  printed_page: 45
+  topic_id: 2.1.2
+  exact_quote: null
+- term: Token
+  essential_meaning: Integer standing for a chunk of text
+  printed_page: 46
+  topic_id: '2.2'
+  exact_quote: null
+- term: Tokenizer
+  essential_meaning: Mapping between strings and token ids; no neural network
+  printed_page: 47
+  topic_id: '2.2'
+  exact_quote: null
+- term: Vocabulary
+  essential_meaning: Full token-string mapping, usually over 100,000 entries
+  printed_page: 47
+  topic_id: '2.2'
+  exact_quote: null
+- term: Context window
+  essential_meaning: Maximum tokens across input, reasoning and output per request
+  printed_page: 47
+  topic_id: '2.2'
+  exact_quote: null
+- term: Chat template
+  essential_meaning: Model-specific serialization of messages and tools into one sequence
+  printed_page: 47
+  topic_id: '2.2'
+  exact_quote: null
+- term: Prefill
+  essential_meaning: Process the input and build the KV cache
+  printed_page: 47
+  topic_id: '2.2'
+  exact_quote: null
+- term: Decode
+  essential_meaning: Generate tokens autoregressively by forward passes
+  printed_page: 48
+  topic_id: '2.2'
+  exact_quote: null
+- term: Logits
+  essential_meaning: One unnormalised score per vocabulary entry
+  printed_page: 48
+  topic_id: '2.2'
+  exact_quote: null
+- term: Temperature
+  essential_meaning: Rescales logits before normalisation
+  printed_page: 48
+  topic_id: '2.2'
+  exact_quote: null
+- term: Top-k
+  essential_meaning: Sample among the k most likely tokens
+  printed_page: 48
+  topic_id: '2.2'
+  exact_quote: null
+- term: Top-p
+  essential_meaning: Sample from the smallest set whose probability reaches p
+  printed_page: 48
+  topic_id: '2.2'
+  exact_quote: null
+- term: Logit biasing
+  essential_meaning: Constrains logits to enforce structured output
+  printed_page: 49
+  topic_id: '2.2'
+  exact_quote: null
+- term: Stop token
+  essential_meaning: Special token ending generation
+  printed_page: 49
+  topic_id: '2.2'
+  exact_quote: null
+- term: Model architecture
+  essential_meaning: Training-time choices of component shapes, described in config.json
+  printed_page: 49
+  topic_id: 2.2.1
+  exact_quote: null
+- term: config.json
+  essential_meaning: File describing architecture and layer dimensions
+  printed_page: 49
+  topic_id: 2.2.1
+  exact_quote: null
+- term: LoRA
+  essential_meaning: 'Low-rank adaptation: changes behaviour, not architecture'
+  printed_page: 49
+  topic_id: 2.2.1
+  exact_quote: null
+- term: Causal language model
+  essential_meaning: Predicts the next token from previous ones only
+  printed_page: 50
+  topic_id: 2.2.1
+  exact_quote: null
+- term: Masked language model
+  essential_meaning: Fills a blank using context on both sides
+  printed_page: 50
+  topic_id: 2.2.1
+  exact_quote: null
+- term: Embedding layer
+  essential_meaning: Input layer mapping tokens to vectors
+  printed_page: 50
+  topic_id: 2.2.2
+  exact_quote: null
+- term: Transformer block
+  essential_meaning: Repeated hidden layer with attention, feed-forward and normalisation
+  printed_page: 50
+  topic_id: 2.2.2
+  exact_quote: null
+- term: LM head
+  essential_meaning: Output layer mapping hidden states to vocabulary logits
+  printed_page: 50
+  topic_id: 2.2.2
+  exact_quote: null
+- term: Feed-forward network
+  essential_meaning: Multi-layer perceptron inside each block
+  printed_page: 51
+  topic_id: 2.2.2
+  exact_quote: null
+- term: Attention
+  essential_meaning: Relates a token to other tokens in the sequence
+  printed_page: 52
+  topic_id: 2.2.3
+  exact_quote: null
+- term: Scaled dot-product attention
+  essential_meaning: Standard attention form over Q, K, V
+  printed_page: 52
+  topic_id: 2.2.3
+  exact_quote: null
+- term: Queries (Q)
+  essential_meaning: Representation of the token being generated or updated
+  printed_page: 52
+  topic_id: 2.2.3
+  exact_quote: null
+- term: Keys (K)
+  essential_meaning: Representations of prior tokens
+  printed_page: 52
+  topic_id: 2.2.3
+  exact_quote: null
+- term: Values (V)
+  essential_meaning: Computed attention values of prior tokens
+  printed_page: 52
+  topic_id: 2.2.3
+  exact_quote: null
+- term: Multi-head attention
+  essential_meaning: Parallel independent attention operations
+  printed_page: 52
+  topic_id: 2.2.3
+  exact_quote: null
+- term: Self-attention
+  essential_meaning: Q, K, V from one sequence
+  printed_page: 53
+  topic_id: 2.2.3
+  exact_quote: null
+- term: Cross-attention
+  essential_meaning: Q from a different sequence than K and V
+  printed_page: 53
+  topic_id: 2.2.3
+  exact_quote: null
+- term: KV cache
+  essential_meaning: Stored keys and values of previous tokens
+  printed_page: 53
+  topic_id: 2.2.3
+  exact_quote: null
+- term: Network density
+  essential_meaning: How many connections exist between layers
+  printed_page: 53
+  topic_id: 2.2.4
+  exact_quote: null
+- term: Mixture of Experts (MoE)
+  essential_meaning: Linear layers split into many experts, few activated per input
+  printed_page: 53
+  topic_id: 2.2.4
+  exact_quote: null
+- term: Expert router
+  essential_meaning: Small model choosing experts at each layer for each token
+  printed_page: 54
+  topic_id: 2.2.4
+  exact_quote: null
+- term: Expert Parallelism
+  essential_meaning: Spreading experts across GPUs
+  printed_page: 54
+  topic_id: 2.2.4
+  exact_quote: null
+- term: Text encoder
+  essential_meaning: Turns the prompt into conditioning
+  printed_page: 55
+  topic_id: '2.3'
+  exact_quote: null
+- term: Denoising model
+  essential_meaning: Iterates from noise to image
+  printed_page: 55
+  topic_id: '2.3'
+  exact_quote: null
+- term: Variational Autoencoder (VAE)
+  essential_meaning: Converts latent space to pixels
+  printed_page: 55
+  topic_id: '2.3'
+  exact_quote: null
+- term: Latent space
+  essential_meaning: Low-dimensional representation where denoising happens
+  printed_page: 55
+  topic_id: '2.3'
+  exact_quote: null
+- term: ControlNet
+  essential_meaning: Outline/edge guidance for outputs
+  printed_page: 55
+  topic_id: '2.3'
+  exact_quote: null
+- term: Guidance scale
+  essential_meaning: Weighting between conditioned and unconditioned passes
+  printed_page: 56
+  topic_id: '2.3'
+  exact_quote: null
+- term: Negative prompt
+  essential_meaning: What should not appear
+  printed_page: 56
+  topic_id: '2.3'
+  exact_quote: null
+- term: Number of steps
+  essential_meaning: Denoising iterations; speed versus quality
+  printed_page: 56
+  topic_id: '2.3'
+  exact_quote: null
+- term: Diffusion transformer
+  essential_meaning: Transformer operating on image data rather than text tokens
+  printed_page: 57
+  topic_id: 2.3.1
+  exact_quote: null
+- term: Patch
+  essential_meaning: Small image region embedded into latent space
+  printed_page: 57
+  topic_id: 2.3.1
+  exact_quote: null
+- term: SDXL
+  essential_meaning: Older base-plus-refiner diffusion pipeline
+  printed_page: 57
+  topic_id: 2.3.1
+  exact_quote: null
+- term: Qwen Image
+  essential_meaning: Modern larger image pipeline
+  printed_page: 58
+  topic_id: 2.3.1
+  exact_quote: null
+- term: Few-step image generation
+  essential_meaning: Images in eight or fewer steps
+  printed_page: 59
+  topic_id: 2.3.2
+  exact_quote: null
+- term: Latent consistency
+  essential_meaning: Predict the target latent directly, repeated 2–4 times
+  printed_page: 59
+  topic_id: 2.3.2
+  exact_quote: null
+- term: Adversarial and progressive distillation
+  essential_meaning: Train a small model to match a larger one in fewer steps
+  printed_page: 59
+  topic_id: 2.3.2
+  exact_quote: null
+- term: Framewise video generation
+  essential_meaning: Generate each frame from the previous one
+  printed_page: 59
+  topic_id: 2.3.3
+  exact_quote: null
+- term: Error accumulation
+  essential_meaning: Small early errors compound across frames
+  printed_page: 60
+  topic_id: 2.3.3
+  exact_quote: null
+- term: World model
+  essential_meaning: Related generative rendering research area
+  printed_page: 60
+  topic_id: 2.3.3
+  exact_quote: null
+- term: Self Forcing
+  essential_meaning: Iterative generation technique that keeps a global quality view
+  printed_page: 60
+  topic_id: 2.3.3
+  exact_quote: null
+- term: Compute
+  essential_meaning: Floating-point operations per second
+  printed_page: 61
+  topic_id: '2.4'
+  exact_quote: null
+- term: Memory bandwidth
+  essential_meaning: Bytes moved per second
+  printed_page: 61
+  topic_id: '2.4'
+  exact_quote: null
+- term: Bottleneck
+  essential_meaning: One resource saturated while another idles
+  printed_page: 61
+  topic_id: '2.4'
+  exact_quote: null
+- term: Compute bound
+  essential_meaning: Limited by FLOPS
+  printed_page: 61
+  topic_id: '2.4'
+  exact_quote: null
+- term: Memory bound
+  essential_meaning: Limited by bandwidth
+  printed_page: 61
+  topic_id: '2.4'
+  exact_quote: null
+- term: Ops:byte ratio
+  essential_meaning: Hardware compute rate divided by memory bandwidth
+  printed_page: 62
+  topic_id: 2.4.1
+  exact_quote: null
+- term: Arithmetic (operational) intensity
+  essential_meaning: Work divided by memory traffic for an algorithm
+  printed_page: 62
+  topic_id: 2.4.1
+  exact_quote: null
+- term: Roofline model
+  essential_meaning: Plot of performance against bandwidth and compute ceilings
+  printed_page: 62
+  topic_id: 2.4.1
+  exact_quote: null
+- term: Attention kernel cost
+  essential_meaning: Attention is the most expensive operation in both phases
+  printed_page: 64
+  topic_id: 2.4.2
+  exact_quote: null
+- term: FlashAttention
+  essential_meaning: Hand-fused kernels cutting memory reads and writes
+  printed_page: 68
+  topic_id: '2.5'
+  exact_quote: null
+- term: PagedAttention
+  essential_meaning: KV cache split into pages with a lookup table
+  printed_page: 68
+  topic_id: '2.5'
+  exact_quote: null
+- term: Sliding window attention
+  essential_meaning: Attend only to the last w tokens
+  printed_page: 68
+  topic_id: '2.5'
+  exact_quote: null
+- term: Gated attention
+  essential_meaning: Layers approximating attention over some context chunks in linear time
+  printed_page: 69
+  topic_id: '2.5'
+  exact_quote: null
+- term: Linear attention
+  essential_meaning: Linear-time approximation of softmax attention
+  printed_page: 69
+  topic_id: '2.5'
+  exact_quote: null
+- term: Compressed attention
+  essential_meaning: Compresses older context, keeps recent tokens
+  printed_page: 69
+  topic_id: '2.5'
+  exact_quote: null
+- term: Multi-latent attention
+  essential_meaning: Approximates attention in a low-dimensional latent space
+  printed_page: 69
+  topic_id: '2.5'
+  exact_quote: null
+- term: Mamba / state-space model
+  essential_meaning: Recurrent state update replacing self-attention
+  printed_page: 69
+  topic_id: '2.5'
+  exact_quote: null
+- term: Hybrid model
+  essential_meaning: Mixes state-space and transformer blocks
+  printed_page: 69
+  topic_id: '2.5'
+  exact_quote: null
+- term: Accelerator
+  essential_meaning: Hardware built to load terabytes and do trillions of operations per second
+  printed_page: 73
+  topic_id: '3'
+  exact_quote: null
+- term: Datacenter / workstation / personal GPUs
+  essential_meaning: Three GPU market classes
+  printed_page: 73
+  topic_id: '3'
+  exact_quote: null
+- term: Cloud / on-premise / air-gapped
+  essential_meaning: Three ways to run datacenter GPU inference
+  printed_page: 73
+  topic_id: '3'
+  exact_quote: null
+- term: Rack
+  essential_meaning: Standardised chassis with power, network and cooling
+  printed_page: 73
+  topic_id: '3'
+  exact_quote: null
+- term: GPU
+  essential_meaning: Throughput machine for uniform, massively parallel work
+  printed_page: 74
+  topic_id: '3.1'
+  exact_quote: null
+- term: Streaming Multiprocessor (SM)
+  essential_meaning: GPU unit containing multiple cores
+  printed_page: 74
+  topic_id: 3.1.1
+  exact_quote: null
+- term: CUDA Core
+  essential_meaning: Scalar arithmetic unit
+  printed_page: 74
+  topic_id: 3.1.1
+  exact_quote: null
+- term: Tensor Core
+  essential_meaning: Vector and matrix unit
+  printed_page: 75
+  topic_id: 3.1.1
+  exact_quote: null
+- term: Special Function Unit (SFU)
+  essential_meaning: Accelerates sin, cos, log and similar
+  printed_page: 75
+  topic_id: 3.1.1
+  exact_quote: null
+- term: Matrix Multiply and Accumulate (MMA)
+  essential_meaning: Multiply two matrices and add to a third
+  printed_page: 75
+  topic_id: 3.1.1
+  exact_quote: null
+- term: Thread
+  essential_meaning: Concurrent execution unit; tens to hundreds of thousands per GPU
+  printed_page: 75
+  topic_id: 3.1.1
+  exact_quote: null
+- term: FLOPS
+  essential_meaning: Floating-point operations per second
+  printed_page: 75
+  topic_id: 3.1.1
+  exact_quote: null
+- term: Dense vs sparse FLOPS
+  essential_meaning: All elements used, or 2:4 structured sparsity skipping zeros
+  printed_page: 75
+  topic_id: 3.1.1
+  exact_quote: null
+- term: VRAM
+  essential_meaning: On-board GPU memory
+  printed_page: 76
+  topic_id: 3.1.2
+  exact_quote: null
+- term: HBM3 / HBM3e / HBM4
+  essential_meaning: High-bandwidth memory generations used as VRAM
+  printed_page: 76
+  topic_id: 3.1.2
+  exact_quote: null
+- term: DRAM
+  essential_meaning: Off-chip general memory, gigabyte scale
+  printed_page: 76
+  topic_id: 3.1.2
+  exact_quote: null
+- term: SRAM
+  essential_meaning: Faster on-chip memory, KB–MB scale
+  printed_page: 76
+  topic_id: 3.1.2
+  exact_quote: null
+- term: L0, L1, L2 cache
+  essential_meaning: Instruction cache; shared memory per SM; global cache
+  printed_page: 76
+  topic_id: 3.1.2
+  exact_quote: null
+- term: VRAM bandwidth
+  essential_meaning: Peak transfer rate between VRAM and cores
+  printed_page: 76
+  topic_id: 3.1.2
+  exact_quote: null
+- term: Out of memory (OOM)
+  essential_meaning: Weights or runtime state do not fit
+  printed_page: 77
+  topic_id: 3.1.2
+  exact_quote: null
+- term: GPU architecture generation
+  essential_meaning: Letter in a GPU name; new one every 1–2 years
+  printed_page: 78
+  topic_id: '3.2'
+  exact_quote: null
+- term: GPU model number
+  essential_meaning: Number within a generation; larger generally means more powerful
+  printed_page: 78
+  topic_id: '3.2'
+  exact_quote: null
+- term: Hopper
+  essential_meaning: 2022 generation (H100, H200) introducing FP8
+  printed_page: 79
+  topic_id: 3.2.1
+  exact_quote: null
+- term: FP8 Tensor Core
+  essential_meaning: 8-bit floating-point matrix unit
+  printed_page: 79
+  topic_id: 3.2.1
+  exact_quote: null
+- term: FlashAttention 3
+  essential_meaning: Hopper-optimised attention kernel using asynchrony
+  printed_page: 80
+  topic_id: 3.2.1
+  exact_quote: null
+- term: Ada Lovelace
+  essential_meaning: Graphics-oriented generation (L4, L40) released alongside Hopper
+  printed_page: 80
+  topic_id: 3.2.2
+  exact_quote: null
+- term: NVLink (absence)
+  essential_meaning: Lovelace GPUs lack NVLink
+  printed_page: 80
+  topic_id: 3.2.2
+  exact_quote: null
+- term: Pipeline Parallelism
+  essential_meaning: The inefficient fallback for multi-GPU on Lovelace
+  printed_page: 80
+  topic_id: 3.2.2
+  exact_quote: null
+- term: Blackwell
+  essential_meaning: Late-2024 generation (B200, B300) with FP4 and microscaling formats
+  printed_page: 81
+  topic_id: 3.2.3
+  exact_quote: null
+- term: FP4
+  essential_meaning: 4-bit floating point
+  printed_page: 81
+  topic_id: 3.2.3
+  exact_quote: null
+- term: Microscaling formats
+  essential_meaning: MXFP8, MXFP4, NVFP4 with block scale factors
+  printed_page: 81
+  topic_id: 3.2.3
+  exact_quote: null
+- term: FlashAttention 4
+  essential_meaning: Blackwell kernel built on tiled asynchronous pipelines
+  printed_page: 81
+  topic_id: 3.2.3
+  exact_quote: null
+- term: Rubin
+  essential_meaning: Next generation due 2026, with HBM4
+  printed_page: 81
+  topic_id: 3.2.4
+  exact_quote: null
+- term: CPX
+  essential_meaning: Separate Rubin chip for compute-bound work such as prefill
+  printed_page: 82
+  topic_id: 3.2.4
+  exact_quote: null
+- term: Feynman
+  essential_meaning: Generation expected 2028
+  printed_page: 82
+  topic_id: 3.2.4
+  exact_quote: null
+- term: Grace CPU
+  essential_meaning: NVIDIA Arm CPU paired with GPUs in GH200/GB200
+  printed_page: 82
+  topic_id: 3.2.5
+  exact_quote: null
+- term: Vera CPU
+  essential_meaning: Grace successor for Rubin
+  printed_page: 82
+  topic_id: 3.2.5
+  exact_quote: null
+- term: NVLink Chip-to-Chip
+  essential_meaning: CPU–GPU link up to 900 GB/s bidirectional
+  printed_page: 82
+  topic_id: 3.2.5
+  exact_quote: null
+- term: CPU offloading
+  essential_meaning: Keeping LoRA weights or KV cache in host memory
+  printed_page: 83
+  topic_id: 3.2.5
+  exact_quote: null
+- term: Instance
+  essential_meaning: VM with GPUs, CPU, host memory, storage, network and interconnect
+  printed_page: 83
+  topic_id: '3.3'
+  exact_quote: null
+- term: SXM vs PCIe
+  essential_meaning: GPU form factors; A100 SXM has about 5% more bandwidth
+  printed_page: 83
+  topic_id: '3.3'
+  exact_quote: null
+- term: Node
+  essential_meaning: Eight interconnected GPUs
+  printed_page: 84
+  topic_id: 3.3.1
+  exact_quote: null
+- term: NVLink
+  essential_meaning: 'One-to-one GPU link: up to 1800 GB/s Blackwell, 900 GB/s Hopper'
+  printed_page: 84
+  topic_id: 3.3.1
+  exact_quote: null
+- term: NVSwitch
+  essential_meaning: All-to-all layer over NVLink within a node
+  printed_page: 84
+  topic_id: 3.3.1
+  exact_quote: null
+- term: InfiniBand
+  essential_meaning: Node-to-node link, up to 400 Gb/s per NIC
+  printed_page: 84
+  topic_id: 3.3.1
+  exact_quote: null
+- term: NIC
+  essential_meaning: Network interface controller
+  printed_page: 84
+  topic_id: 3.3.1
+  exact_quote: null
+- term: NVL72
+  essential_meaning: Rack of 72 Blackwell GPUs and 36 Grace CPUs
+  printed_page: 85
+  topic_id: 3.3.1
+  exact_quote: null
+- term: NVL144 CPX
+  essential_meaning: Vera Rubin rack-scale successor
+  printed_page: 85
+  topic_id: 3.3.1
+  exact_quote: null
+- term: Multi-Instance GPU (MIG)
+  essential_meaning: Hardware partitioning of A100/H100/H200/B200 into up to seven instances
+  printed_page: 86
+  topic_id: 3.3.2
+  exact_quote: null
+- term: Alternative accelerators
+  essential_meaning: AMD, AWS, Cerebras, Etched, Furiosa, Google, Groq, Qualcomm, SambaNova products
+  printed_page: 87
+  topic_id: '3.4'
+  exact_quote: null
+- term: ASIC
+  essential_meaning: Application-specific integrated circuit
+  printed_page: 88
+  topic_id: '3.4'
+  exact_quote: null
+- term: TPU / LPU / RDU / WSE
+  essential_meaning: Named vendor accelerator designs
+  printed_page: 88
+  topic_id: '3.4'
+  exact_quote: null
+- term: Local (edge / on-device) inference
+  essential_meaning: Running models on the end user's device
+  printed_page: 89
+  topic_id: '3.5'
+  exact_quote: null
+- term: Unified memory
+  essential_meaning: Apple design sharing one memory pool between CPU and GPU
+  printed_page: 90
+  topic_id: 3.5.1
+  exact_quote: null
+- term: Ollama / llama.cpp
+  essential_meaning: Run quantized open models locally
+  printed_page: 90
+  topic_id: 3.5.1
+  exact_quote: null
+- term: WebLLM
+  essential_meaning: Browser inference library
+  printed_page: 91
+  topic_id: 3.5.1
+  exact_quote: null
+- term: AI Edge SDK / ML Kit GenAI
+  essential_meaning: Android edge inference tooling
+  printed_page: 91
+  topic_id: 3.5.2
+  exact_quote: null
+- term: Foundation Models / Core ML
+  essential_meaning: Apple on-device frameworks
+  printed_page: 91
+  topic_id: 3.5.2
+  exact_quote: null
+- term: Inference software stack
+  essential_meaning: CUDA, frameworks, engines, Dynamo at rising abstraction
+  printed_page: 95
+  topic_id: '4'
+  exact_quote: null
+- term: CUDA
+  essential_meaning: NVIDIA's parallel computing platform and programming model
+  printed_page: 96
+  topic_id: '4.1'
+  exact_quote: null
+- term: CUDA kernel
+  essential_meaning: User-defined parallel function on the GPU
+  printed_page: 96
+  topic_id: '4.1'
+  exact_quote: null
+- term: CUDA graph
+  essential_meaning: DAG of kernels and GPU operations for repeated workflows
+  printed_page: 96
+  topic_id: '4.1'
+  exact_quote: null
+- term: CUDA driver
+  essential_meaning: Low-level application–GPU interface
+  printed_page: 96
+  topic_id: '4.1'
+  exact_quote: null
+- term: CUDA runtime
+  essential_meaning: Developer API for launching kernels and managing memory
+  printed_page: 96
+  topic_id: '4.1'
+  exact_quote: null
+- term: nvcc
+  essential_meaning: Compiler splitting CPU and GPU code
+  printed_page: 97
+  topic_id: '4.1'
+  exact_quote: null
+- term: BLAS
+  essential_meaning: Standard linear algebra operations specification
+  printed_page: 98
+  topic_id: 4.1.1
+  exact_quote: null
+- term: cuBLAS
+  essential_meaning: CUDA implementation of BLAS
+  printed_page: 98
+  topic_id: 4.1.1
+  exact_quote: null
+- term: cuDNN
+  essential_meaning: CUDA neural network primitives
+  printed_page: 98
+  topic_id: 4.1.1
+  exact_quote: null
+- term: GEMM
+  essential_meaning: General matrix-matrix multiplication; most used in inference
+  printed_page: 98
+  topic_id: 4.1.1
+  exact_quote: null
+- term: CUTLASS
+  essential_meaning: C++ templates for high-performance kernels
+  printed_page: 98
+  topic_id: 4.1.1
+  exact_quote: null
+- term: CuTe
+  essential_meaning: Tiled tensor operation abstractions
+  printed_page: 98
+  topic_id: 4.1.1
+  exact_quote: null
+- term: FlashInfer
+  essential_meaning: LLM kernels including attention and fused sampling
+  printed_page: 98
+  topic_id: 4.1.1
+  exact_quote: null
+- term: Kernel selection
+  essential_meaning: Choosing the best kernel among options
+  printed_page: 98
+  topic_id: 4.1.2
+  exact_quote: null
+- term: DeepGEMM
+  essential_meaning: DeepSeek FP8 GEMM kernels for Hopper, later Blackwell
+  printed_page: 99
+  topic_id: 4.1.2
+  exact_quote: null
+- term: Kernel fusion
+  essential_meaning: Re-implementing several kernels as one to avoid memory round trips
+  printed_page: 100
+  topic_id: 4.1.3
+  exact_quote: null
+- term: Deep learning framework
+  essential_meaning: Bridge between raw CUDA and inference engines
+  printed_page: 101
+  topic_id: '4.2'
+  exact_quote: null
+- term: TensorFlow
+  essential_meaning: 2010s ML framework, now out of favour
+  printed_page: 101
+  topic_id: '4.2'
+  exact_quote: null
+- term: JAX
+  essential_meaning: Simpler research framework
+  printed_page: 101
+  topic_id: '4.2'
+  exact_quote: null
+- term: PyTorch
+  essential_meaning: Python tensor library underlying generative AI training and inference
+  printed_page: 102
+  topic_id: 4.2.1
+  exact_quote: null
+- term: autograd
+  essential_meaning: Automatic gradient computation
+  printed_page: 103
+  topic_id: 4.2.1
+  exact_quote: null
+- term: torch.compile
+  essential_meaning: Targets a GPU and applies kernel selection and fusion
+  printed_page: 103
+  topic_id: 4.2.1
+  exact_quote: null
+- term: safetensors
+  essential_meaning: Weights-only format without executable code, memory-mappable
+  printed_page: 103
+  topic_id: 4.2.2
+  exact_quote: null
+- term: bin
+  essential_meaning: General format that may execute code on load
+  printed_page: 103
+  topic_id: 4.2.2
+  exact_quote: null
+- term: ONNX
+  essential_meaning: Stores weights together with the execution graph
+  printed_page: 104
+  topic_id: 4.2.2
+  exact_quote: null
+- term: Memory mapping
+  essential_meaning: Load files without allocating all memory
+  printed_page: 104
+  topic_id: 4.2.2
+  exact_quote: null
+- term: ONNX Runtime
+  essential_meaning: Open runtime executing ONNX across many GPUs
+  printed_page: 104
+  topic_id: 4.2.3
+  exact_quote: null
+- term: TensorRT
+  essential_meaning: NVIDIA compiler/runtime, NVIDIA only
+  printed_page: 104
+  topic_id: 4.2.3
+  exact_quote: null
+- term: Multi-Latent Attention (MLA)
+  essential_meaning: DeepSeek V3 attention variant that is hard to export
+  printed_page: 104
+  topic_id: 4.2.3
+  exact_quote: null
+- term: Transformers
+  essential_meaning: Hugging Face reference implementations of transformer models
+  printed_page: 105
+  topic_id: 4.2.4
+  exact_quote: null
+- term: Diffusers
+  essential_meaning: Hugging Face reference image/video pipelines
+  printed_page: 105
+  topic_id: 4.2.4
+  exact_quote: null
+- term: Model card
+  essential_meaning: Model documentation with sample code
+  printed_page: 105
+  topic_id: 4.2.4
+  exact_quote: null
+- term: Inference engine
+  essential_meaning: Configurable high-performance serving runtime
+  printed_page: 105
+  topic_id: '4.3'
+  exact_quote: null
+- term: Continuous batching
+  essential_meaning: Token-level batching built into all three engines
+  printed_page: 106
+  topic_id: '4.3'
+  exact_quote: null
+- term: vLLM Omni
+  essential_meaning: vLLM multimodal extension
+  printed_page: 106
+  topic_id: '4.3'
+  exact_quote: null
+- term: SGLang Diffusion
+  essential_meaning: SGLang image/video extension
+  printed_page: 106
+  topic_id: '4.3'
+  exact_quote: null
+- term: vLLM
+  essential_meaning: Broadest hardware and model support; from UC Berkeley
+  printed_page: 106
+  topic_id: 4.3.1
+  exact_quote: null
+- term: vllm serve
+  essential_meaning: Server command configured with flags
+  printed_page: 107
+  topic_id: 4.3.1
+  exact_quote: null
+- term: SGLang
+  essential_meaning: Fast backend with flexible frontend; strong for MoE
+  printed_page: 108
+  topic_id: 4.3.2
+  exact_quote: null
+- term: sglang.launch_server
+  essential_meaning: Server launch command
+  printed_page: 108
+  topic_id: 4.3.2
+  exact_quote: null
+- term: TensorRT-LLM
+  essential_meaning: NVIDIA engine with highest performance and steeper learning curve
+  printed_page: 109
+  topic_id: 4.3.3
+  exact_quote: null
+- term: TensorRT-LLM V0 vs V1
+  essential_meaning: V0 is a TensorRT plugin; V1 is PyTorch based
+  printed_page: 109
+  topic_id: 4.3.3
+  exact_quote: null
+- term: In-flight batching
+  essential_meaning: NVIDIA's name for continuous batching
+  printed_page: 110
+  topic_id: 4.3.3
+  exact_quote: null
+- term: Chunked prefill
+  essential_meaning: Splitting long inputs
+  printed_page: 110
+  topic_id: 4.3.3
+  exact_quote: null
+- term: trtllm-serve
+  essential_meaning: Server command, with config.yaml
+  printed_page: 110
+  topic_id: 4.3.3
+  exact_quote: null
+- term: NVIDIA Dynamo
+  essential_meaning: Distributed serving layer over vLLM, SGLang or TensorRT-LLM (March 2025)
+  printed_page: 111
+  topic_id: '4.4'
+  exact_quote: null
+- term: KV cache re-use
+  essential_meaning: Keep KV across requests and route by prefix
+  printed_page: 111
+  topic_id: '4.4'
+  exact_quote: null
+- term: Multi-node parallelism
+  essential_meaning: Two or more nodes per replica, usually with Expert Parallelism
+  printed_page: 111
+  topic_id: '4.4'
+  exact_quote: null
+- term: SLA-based planner
+  essential_meaning: Scales prefill and decode workers to TTFT/TPS targets
+  printed_page: 111
+  topic_id: '4.4'
+  exact_quote: null
+- term: Benchmarking
+  essential_meaning: Measuring performance under a defined workload
+  printed_page: 112
+  topic_id: '4.5'
+  exact_quote: null
+- term: Shadowing
+  essential_meaning: Copying production requests to the test system
+  printed_page: 112
+  topic_id: '4.5'
+  exact_quote: null
+- term: Input / output sequence length (ISL/OSL)
+  essential_meaning: Prompt and response token counts
+  printed_page: 113
+  topic_id: '4.5'
+  exact_quote: null
+- term: Traffic jitter
+  essential_meaning: Randomising arrivals to mimic real use
+  printed_page: 113
+  topic_id: '4.5'
+  exact_quote: null
+- term: genai-bench
+  essential_meaning: SGLang team CLI and dashboard benchmarker
+  printed_page: 113
+  topic_id: 4.5.1
+  exact_quote: null
+- term: GenAI-Perf
+  essential_meaning: NVIDIA client-side latency/throughput tool
+  printed_page: 113
+  topic_id: 4.5.1
+  exact_quote: null
+- term: Locust
+  essential_meaning: General open-source load tester
+  printed_page: 113
+  topic_id: 4.5.1
+  exact_quote: null
+- term: Baseline benchmark
+  essential_meaning: Reference measurement before optimizing
+  printed_page: 114
+  topic_id: 4.5.2
+  exact_quote: null
+- term: Profiling
+  essential_meaning: Breaking latency down to show where time goes
+  printed_page: 114
+  topic_id: 4.5.3
+  exact_quote: null
+- term: PyTorch Profiler
+  essential_meaning: Step-level CPU, GPU time and memory
+  printed_page: 115
+  topic_id: 4.5.3
+  exact_quote: null
+- term: Nsight Systems
+  essential_meaning: System-wide tracing across GPUs
+  printed_page: 115
+  topic_id: 4.5.3
+  exact_quote: null
+- term: Nsight Compute
+  essential_meaning: Per-kernel analysis
+  printed_page: 115
+  topic_id: 4.5.3
+  exact_quote: null
+- term: Five techniques
+  essential_meaning: Quantization, speculation, caching, parallelism, disaggregation
+  printed_page: 120
+  topic_id: '5'
+  exact_quote: null
+- term: Quantization
+  essential_meaning: Moving weights and other values to a lower-precision format
+  printed_page: 120
+  topic_id: '5.1'
+  exact_quote: null
+- term: Native number format
+  essential_meaning: Precision the model was trained in, usually BF16 or FP16
+  printed_page: 120
+  topic_id: '5.1'
+  exact_quote: null
+- term: Post-training quantization
+  essential_meaning: Lowering precision of finished weights
+  printed_page: 120
+  topic_id: '5.1'
+  exact_quote: null
+- term: Precision error
+  essential_meaning: Representation error that compounds
+  printed_page: 121
+  topic_id: '5.1'
+  exact_quote: null
+- term: Precision
+  essential_meaning: Bits per value
+  printed_page: 122
+  topic_id: 5.1.1
+  exact_quote: null
+- term: Type
+  essential_meaning: Integer or floating point
+  printed_page: 122
+  topic_id: 5.1.1
+  exact_quote: null
+- term: Scale factor
+  essential_meaning: Multiplier mapping low precision back to higher
+  printed_page: 122
+  topic_id: 5.1.1
+  exact_quote: null
+- term: Dynamic range
+  essential_meaning: Span between smallest and largest representable values
+  printed_page: 122
+  topic_id: 5.1.1
+  exact_quote: null
+- term: Granularity
+  essential_meaning: How finely scale factors are applied
+  printed_page: 122
+  topic_id: 5.1.1
+  exact_quote: null
+- term: Sign, exponent, mantissa
+  essential_meaning: Parts of a floating-point value
+  printed_page: 122
+  topic_id: 5.1.1
+  exact_quote: null
+- term: E4M3
+  essential_meaning: 'FP8 layout: 4 exponent, 3 mantissa, 1 sign bit'
+  printed_page: 123
+  topic_id: 5.1.1
+  exact_quote: null
+- term: Tensor / channel / block level
+  essential_meaning: Scope of one scale factor
+  printed_page: 123
+  topic_id: 5.1.1
+  exact_quote: null
+- term: MXFP8 / MXFP4
+  essential_meaning: Block scale every 32 values
+  printed_page: 124
+  topic_id: 5.1.1
+  exact_quote: null
+- term: NVFP4
+  essential_meaning: Block size 16 plus a 32-bit global scale
+  printed_page: 124
+  topic_id: 5.1.1
+  exact_quote: null
+- term: GGUF
+  essential_meaning: Popular binary format for highly quantized local models
+  printed_page: 124
+  topic_id: 5.1.1
+  exact_quote: null
+- term: Dynamic quantization
+  essential_meaning: 'As used here: mixed precisions across model parts, giving averages like 1.58-bit'
+  printed_page: 124
+  topic_id: 5.1.1
+  exact_quote: null
+- term: BF16
+  essential_meaning: 16-bit brain floating point
+  printed_page: 121
+  topic_id: 5.1.1
+  exact_quote: null
+- term: FP8
+  essential_meaning: 8-bit floating point
+  printed_page: 121
+  topic_id: 5.1.1
+  exact_quote: null
+- term: INT8 / INT4
+  essential_meaning: Integer formats with low dynamic range
+  printed_page: 121
+  topic_id: 5.1.1
+  exact_quote: null
+- term: Quantization-aware training
+  essential_meaning: Train weights and scales together for a target precision
+  printed_page: 125
+  topic_id: 5.1.2
+  exact_quote: null
+- term: Calibration
+  essential_meaning: Choosing scales to preserve accuracy
+  printed_page: 125
+  topic_id: 5.1.2
+  exact_quote: null
+- term: TensorRT Model Optimizer (ModelOpt)
+  essential_meaning: Open-source post-training quantization, pruning, distillation, sparsity
+  printed_page: 125
+  topic_id: 5.1.2
+  exact_quote: null
+- term: Weights-only quantization
+  essential_meaning: Quantize weights, keep KV and attention
+  printed_page: 128
+  topic_id: 5.1.2
+  exact_quote: null
+- term: Perplexity
+  essential_meaning: How surprised the model is by expected sequences; lower is better
+  printed_page: 128
+  topic_id: 5.1.3
+  exact_quote: null
+- term: Zero perceptible quality loss
+  essential_meaning: Production standard for quantization
+  printed_page: 128
+  topic_id: 5.1.3
+  exact_quote: null
+- term: Speculative decoding
+  essential_meaning: Validate drafted tokens so one target pass yields several
+  printed_page: 129
+  topic_id: '5.2'
+  exact_quote: null
+- term: Draft token
+  essential_meaning: Proposed token awaiting validation
+  printed_page: 129
+  topic_id: '5.2'
+  exact_quote: null
+- term: Target model
+  essential_meaning: Model being accelerated; validates drafts
+  printed_page: 129
+  topic_id: '5.2'
+  exact_quote: null
+- term: Speculator
+  essential_meaning: Mechanism producing drafts
+  printed_page: 129
+  topic_id: '5.2'
+  exact_quote: null
+- term: Token acceptance rate
+  essential_meaning: Share of drafts accepted
+  printed_page: 130
+  topic_id: '5.2'
+  exact_quote: null
+- term: Draft sequence length
+  essential_meaning: Drafts per pass
+  printed_page: 130
+  topic_id: '5.2'
+  exact_quote: null
+- term: Draft token cost
+  essential_meaning: Time to produce a draft
+  printed_page: 130
+  topic_id: '5.2'
+  exact_quote: null
+- term: Draft model
+  essential_meaning: Separate small model proposing tokens
+  printed_page: 131
+  topic_id: 5.2.1
+  exact_quote: null
+- term: Medusa
+  essential_meaning: Extra decoder heads on the target model produce drafts
+  printed_page: 132
+  topic_id: 5.2.2
+  exact_quote: null
+- term: Decoder head
+  essential_meaning: Output head producing a token
+  printed_page: 132
+  topic_id: 5.2.2
+  exact_quote: null
+- term: EAGLE
+  essential_meaning: Purpose-built draft model fed the target's hidden states
+  printed_page: 133
+  topic_id: 5.2.3
+  exact_quote: null
+- term: N-gram speculation
+  essential_meaning: Draft from sequences seen in the input, no model
+  printed_page: 134
+  topic_id: 5.2.4
+  exact_quote: null
+- term: N-gram dictionary
+  essential_meaning: Maps a starting token to an observed token sequence
+  printed_page: 134
+  topic_id: 5.2.4
+  exact_quote: null
+- term: Lookahead Decoding
+  essential_meaning: Builds n-grams during inference
+  printed_page: 135
+  topic_id: 5.2.4
+  exact_quote: null
+- term: KV cache
+  essential_meaning: Per-token keys and values kept to avoid recomputation
+  printed_page: 136
+  topic_id: '5.3'
+  exact_quote: null
+- term: Prefix caching
+  essential_meaning: Re-use KV for the shared start of prompts to skip prefill
+  printed_page: 137
+  topic_id: 5.3.1
+  exact_quote: null
+- term: Prefix
+  essential_meaning: Run of identical tokens from the start
+  printed_page: 137
+  topic_id: 5.3.1
+  exact_quote: null
+- term: CacheBlend / LMCache
+  essential_meaning: Support non-prefix re-use
+  printed_page: 138
+  topic_id: 5.3.1
+  exact_quote: null
+- term: KV cache offloading
+  essential_meaning: Moving cache blocks to slower, larger tiers
+  printed_page: 139
+  topic_id: 5.3.2
+  exact_quote: null
+- term: G1–G4 tiers
+  essential_meaning: GPU VRAM, host RAM, local SSD, networked SSD
+  printed_page: 139
+  topic_id: 5.3.2
+  exact_quote: null
+- term: KVBM (KV Block Manager)
+  essential_meaning: Dynamo API moving blocks between tiers
+  printed_page: 140
+  topic_id: 5.3.2
+  exact_quote: null
+- term: Replica
+  essential_meaning: One copy of the inference service
+  printed_page: 140
+  topic_id: 5.3.3
+  exact_quote: null
+- term: Cache-aware routing
+  essential_meaning: Send requests to the replica holding the prefix
+  printed_page: 140
+  topic_id: 5.3.3
+  exact_quote: null
+- term: Global KV cache
+  essential_meaning: Shared G4 cache across replicas
+  printed_page: 140
+  topic_id: 5.3.3
+  exact_quote: null
+- term: Long context
+  essential_meaning: Sequences whose KV cache causes serving problems
+  printed_page: 141
+  topic_id: 5.3.4
+  exact_quote: null
+- term: RoPE
+  essential_meaning: Scaling technique for longer context windows
+  printed_page: 141
+  topic_id: 5.3.4
+  exact_quote: null
+- term: Chunked prefill
+  essential_meaning: Run long input in chunks alongside decode
+  printed_page: 141
+  topic_id: 5.3.4
+  exact_quote: null
+- term: Model parallelism
+  essential_meaning: Splitting a model across GPUs
+  printed_page: 142
+  topic_id: '5.4'
+  exact_quote: null
+- term: Pipeline Parallelism (PP)
+  essential_meaning: Split by layers
+  printed_page: 143
+  topic_id: '5.4'
+  exact_quote: null
+- term: Tensor Parallelism (TP)
+  essential_meaning: Split tensors within layers
+  printed_page: 143
+  topic_id: '5.4'
+  exact_quote: null
+- term: Expert Parallelism (EP)
+  essential_meaning: Whole experts on different GPUs
+  printed_page: 143
+  topic_id: '5.4'
+  exact_quote: null
+- term: Context Parallelism
+  essential_meaning: Split the attention context
+  printed_page: 144
+  topic_id: '5.4'
+  exact_quote: null
+- term: Topology-aware parallelism
+  essential_meaning: Designing around interconnect bandwidth
+  printed_page: 143
+  topic_id: '5.4'
+  exact_quote: null
+- term: All-reduce
+  essential_meaning: Combine partial results across GPUs after each layer
+  printed_page: 145
+  topic_id: 5.4.1
+  exact_quote: null
+- term: EP8 notation
+  essential_meaning: Experts spread over eight GPUs
+  printed_page: 145
+  topic_id: 5.4.2
+  exact_quote: null
+- term: Combined TP and EP
+  essential_meaning: TP for attention, EP for MoE layers
+  printed_page: 146
+  topic_id: 5.4.2
+  exact_quote: null
+- term: Multi-node inference
+  essential_meaning: Serving across more than eight GPUs over InfiniBand
+  printed_page: 146
+  topic_id: 5.4.3
+  exact_quote: null
+- term: TP8PP2
+  essential_meaning: TP8 per node with two pipeline stages
+  printed_page: 147
+  topic_id: 5.4.3
+  exact_quote: null
+- term: EP16
+  essential_meaning: Experts over sixteen GPUs
+  printed_page: 147
+  topic_id: 5.4.3
+  exact_quote: null
+- term: Disaggregation
+  essential_meaning: Prefill and decode on separate engines and hardware
+  printed_page: 148
+  topic_id: '5.5'
+  exact_quote: null
+- term: Prefill engine
+  essential_meaning: Builds KV cache and first token
+  printed_page: 148
+  topic_id: 5.5.1
+  exact_quote: null
+- term: Decode engine
+  essential_meaning: Generates the remaining tokens
+  printed_page: 148
+  topic_id: 5.5.1
+  exact_quote: null
+- term: Conditional disaggregation
+  essential_meaning: Decode engine handles cached or short inputs itself
+  printed_page: 148
+  topic_id: 5.5.1
+  exact_quote: null
+- term: Prefill-heavy traffic
+  essential_meaning: Long inputs relative to outputs
+  printed_page: 149
+  topic_id: 5.5.2
+  exact_quote: null
+- term: Dynamic disaggregation
+  essential_meaning: Engine counts adjustable at runtime
+  printed_page: 150
+  topic_id: 5.5.3
+  exact_quote: null
+- term: xPyD
+  essential_meaning: x prefill and y decode engines, e.g. 5P3D
+  printed_page: 150
+  topic_id: 5.5.3
+  exact_quote: null
+- term: Prefill queue
+  essential_meaning: Holds requests when prefill engines are saturated
+  printed_page: 150
+  topic_id: 5.5.3
+  exact_quote: null
+- term: NIXL
+  essential_meaning: KV transfer between engines
+  printed_page: 150
+  topic_id: 5.5.3
+  exact_quote: null
+- term: Modality
+  essential_meaning: Input and output types of a model
+  printed_page: 155
+  topic_id: '6'
+  exact_quote: null
+- term: Time to first word / sentence
+  essential_meaning: Meaningful latency metric for speech output
+  printed_page: 156
+  topic_id: '6'
+  exact_quote: null
+- term: Vision Language Model (VLM)
+  essential_meaning: Images/video plus prompt in, text out
+  printed_page: 156
+  topic_id: '6.1'
+  exact_quote: null
+- term: Vision encoder
+  essential_meaning: Small model turning images into image tokens
+  printed_page: 156
+  topic_id: '6.1'
+  exact_quote: null
+- term: Downsampling
+  essential_meaning: Fewer visual tokens at lower resolution
+  printed_page: 158
+  topic_id: '6.1'
+  exact_quote: null
+- term: Video input tokenization
+  essential_meaning: Frames plus time dimension encoded as tokens
+  printed_page: 158
+  topic_id: 6.1.1
+  exact_quote: null
+- term: Omni-modal model
+  essential_meaning: Multiple input and output modalities
+  printed_page: 159
+  topic_id: 6.1.2
+  exact_quote: null
+- term: OCR
+  essential_meaning: Dedicated text recognition models
+  printed_page: 159
+  topic_id: 6.1.2
+  exact_quote: null
+- term: Embedding model
+  essential_meaning: Turns variable-length input into a fixed-length semantic vector
+  printed_page: 159
+  topic_id: '6.2'
+  exact_quote: null
+- term: Semantic vector space
+  essential_meaning: Space where distance reflects meaning
+  printed_page: 160
+  topic_id: '6.2'
+  exact_quote: null
+- term: Vector database
+  essential_meaning: Stores vectors for retrieval
+  printed_page: 160
+  topic_id: '6.2'
+  exact_quote: null
+- term: RAG
+  essential_meaning: Retrieval-augmented generation
+  printed_page: 160
+  topic_id: '6.2'
+  exact_quote: null
+- term: BERT-style embedder
+  essential_meaning: Encoder-only, usually under 1B parameters
+  printed_page: 160
+  topic_id: 6.2.1
+  exact_quote: null
+- term: LLM-based embedder
+  essential_meaning: Repurposed LLM, generally up to 8B
+  printed_page: 160
+  topic_id: 6.2.1
+  exact_quote: null
+- term: Embedding dimensionality
+  essential_meaning: Output vector length
+  printed_page: 160
+  topic_id: 6.2.1
+  exact_quote: null
+- term: Matryoshka representation
+  essential_meaning: Truncatable vectors retaining quality
+  printed_page: 161
+  topic_id: 6.2.1
+  exact_quote: null
+- term: Cosine similarity
+  essential_meaning: Directional similarity of two vectors
+  printed_page: 162
+  topic_id: 6.2.2
+  exact_quote: null
+- term: TEI (Text Embedding Inference)
+  essential_meaning: Hugging Face embedding server
+  printed_page: 161
+  topic_id: 6.2.2
+  exact_quote: null
+- term: Infinity
+  essential_meaning: Embedding runtime
+  printed_page: 161
+  topic_id: 6.2.2
+  exact_quote: null
+- term: XQA kernel
+  essential_meaning: TensorRT-LLM fast attention kernel
+  printed_page: 161
+  topic_id: 6.2.2
+  exact_quote: null
+- term: Automatic Speech Recognition (ASR)
+  essential_meaning: Audio in, text out
+  printed_page: 162
+  topic_id: '6.3'
+  exact_quote: null
+- term: Whisper
+  essential_meaning: Encoder-decoder ASR model, largest 1.55B
+  printed_page: 163
+  topic_id: '6.3'
+  exact_quote: null
+- term: Log-Mel spectrogram
+  essential_meaning: Processed audio input to the encoder
+  printed_page: 163
+  topic_id: '6.3'
+  exact_quote: null
+- term: Voice Activity Detection (VAD)
+  essential_meaning: Segments a stream into speech chunks
+  printed_page: 164
+  topic_id: 6.3.1
+  exact_quote: null
+- term: Streaming transcription
+  essential_meaning: Audio in and text out continuously over WebSocket
+  printed_page: 164
+  topic_id: 6.3.1
+  exact_quote: null
+- term: Round-trip time
+  essential_meaning: Time to transcribe one live chunk
+  printed_page: 163
+  topic_id: 6.3.1
+  exact_quote: null
+- term: Real-Time Factor (RTF)
+  essential_meaning: Audio duration divided by processing time
+  printed_page: 164
+  topic_id: 6.3.2
+  exact_quote: null
+- term: Chunk stitching
+  essential_meaning: Reassemble transcripts by timestamp
+  printed_page: 165
+  topic_id: 6.3.2
+  exact_quote: null
+- term: Compression ratio check
+  essential_meaning: Detects repetition hallucinations
+  printed_page: 165
+  topic_id: 6.3.2
+  exact_quote: null
+- term: Diarization
+  essential_meaning: Who speaks when
+  printed_page: 166
+  topic_id: 6.3.3
+  exact_quote: null
+- term: pyannote
+  essential_meaning: Classic ML diarization pipeline
+  printed_page: 166
+  topic_id: 6.3.3
+  exact_quote: null
+- term: Text-to-speech (TTS)
+  essential_meaning: Text in, speech out
+  printed_page: 166
+  topic_id: '6.4'
+  exact_quote: null
+- term: Orpheus TTS
+  essential_meaning: 3B model derived from Llama 3.2
+  printed_page: 167
+  topic_id: '6.4'
+  exact_quote: null
+- term: Audio tokens
+  essential_meaning: Vocabulary extension encoding audio
+  printed_page: 167
+  topic_id: '6.4'
+  exact_quote: null
+- term: Audio decoder
+  essential_meaning: Turns audio tokens into waveform
+  printed_page: 167
+  topic_id: '6.4'
+  exact_quote: null
+- term: TTFB
+  essential_meaning: Time to first byte, the TTFT analogue
+  printed_page: 167
+  topic_id: '6.4'
+  exact_quote: null
+- term: Time to first sentence
+  essential_meaning: Time to first meaningful phrase
+  printed_page: 167
+  topic_id: '6.4'
+  exact_quote: null
+- term: Streaming TTS
+  essential_meaning: Continuous synthesis over WebSockets
+  printed_page: 168
+  topic_id: 6.4.1
+  exact_quote: null
+- term: SNAC
+  essential_meaning: Compiled audio decoder used with TTS
+  printed_page: 168
+  topic_id: 6.4.1
+  exact_quote: null
+- term: Speech-to-speech model
+  essential_meaning: Audio in, audio out in one model
+  printed_page: 168
+  topic_id: 6.4.2
+  exact_quote: null
+- term: Cascading pipeline
+  essential_meaning: ASR then LLM then TTS, with VAD and embeddings
+  printed_page: 168
+  topic_id: 6.4.2
+  exact_quote: null
+- term: Image generation model
+  essential_meaning: Iterative-denoising pipeline in latent space
+  printed_page: 170
+  topic_id: '6.5'
+  exact_quote: null
+- term: RMSNorm
+  essential_meaning: Normalisation function worth fusing
+  printed_page: 171
+  topic_id: 6.5.1
+  exact_quote: null
+- term: Compiled engine caching
+  essential_meaning: Reuse Torch compilation output
+  printed_page: 171
+  topic_id: 6.5.1
+  exact_quote: null
+- term: Classifier-free guidance skipping
+  essential_meaning: Drop the guidance pass in late steps
+  printed_page: 172
+  topic_id: 6.5.2
+  exact_quote: null
+- term: Video generation model
+  essential_meaning: Denoising over width, height and time
+  printed_page: 173
+  topic_id: '6.6'
+  exact_quote: null
+- term: Timestep-based caching
+  essential_meaning: Reuse outputs to skip steps
+  printed_page: 174
+  topic_id: 6.6.1
+  exact_quote: null
+- term: Transformer-based caching
+  essential_meaning: Reuse hidden states to skip layers
+  printed_page: 174
+  topic_id: 6.6.1
+  exact_quote: null
+- term: Selective quantization
+  essential_meaning: Vary precision by step or layer
+  printed_page: 175
+  topic_id: 6.6.1
+  exact_quote: null
+- term: SageAttention
+  essential_meaning: 8-bit attention kernel
+  printed_page: 175
+  topic_id: 6.6.1
+  exact_quote: null
+- term: Context Parallelism
+  essential_meaning: Weights replicated, attention context split
+  printed_page: 176
+  topic_id: 6.6.2
+  exact_quote: null
+- term: Ring attention
+  essential_meaning: GPUs pass partial results in a ring
+  printed_page: 176
+  topic_id: 6.6.2
+  exact_quote: null
+- term: Production inference
+  essential_meaning: Scaling reliable inference under real traffic
+  printed_page: 179
+  topic_id: '7'
+  exact_quote: null
+- term: Containerization
+  essential_meaning: Packaging an app with dependencies
+  printed_page: 179
+  topic_id: '7.1'
+  exact_quote: null
+- term: Container
+  essential_meaning: Running isolated environment
+  printed_page: 180
+  topic_id: '7.1'
+  exact_quote: null
+- term: Image
+  essential_meaning: Executable package
+  printed_page: 180
+  topic_id: '7.1'
+  exact_quote: null
+- term: Dockerfile
+  essential_meaning: Build instructions
+  printed_page: 180
+  topic_id: '7.1'
+  exact_quote: null
+- term: Registry
+  essential_meaning: Image repository
+  printed_page: 180
+  topic_id: '7.1'
+  exact_quote: null
+- term: Image layers
+  essential_meaning: Base, additional and ephemeral container layers
+  printed_page: 180
+  topic_id: '7.1'
+  exact_quote: null
+- term: Version pinning
+  essential_meaning: Exact dependency versions for reproducible builds
+  printed_page: 182
+  topic_id: 7.1.1
+  exact_quote: null
+- term: NIM
+  essential_meaning: 'NVIDIA pre-built inference container: multi-LLM or LLM-specific'
+  printed_page: 183
+  topic_id: 7.1.2
+  exact_quote: null
+- term: Autoscaling
+  essential_meaning: Adjusting replica count to demand
+  printed_page: 185
+  topic_id: '7.2'
+  exact_quote: null
+- term: Kubernetes
+  essential_meaning: Container orchestration with control and worker planes
+  printed_page: 184
+  topic_id: '7.2'
+  exact_quote: null
+- term: Utilization-based scaling
+  essential_meaning: Uses GPU signals; lagging
+  printed_page: 185
+  topic_id: '7.2'
+  exact_quote: null
+- term: Traffic-based scaling
+  essential_meaning: Uses request counts; proactive
+  printed_page: 186
+  topic_id: '7.2'
+  exact_quote: null
+- term: Min / max replicas
+  essential_meaning: Floor and ceiling
+  printed_page: 186
+  topic_id: '7.2'
+  exact_quote: null
+- term: Autoscaling window
+  essential_meaning: Sliding measurement period
+  printed_page: 186
+  topic_id: '7.2'
+  exact_quote: null
+- term: Scale-down delay
+  essential_meaning: Wait before removing replicas
+  printed_page: 186
+  topic_id: '7.2'
+  exact_quote: null
+- term: Concurrency target
+  essential_meaning: Requests per replica
+  printed_page: 186
+  topic_id: '7.2'
+  exact_quote: null
+- term: Static batching
+  essential_meaning: Wait until batch is full
+  printed_page: 186
+  topic_id: 7.2.1
+  exact_quote: null
+- term: Dynamic batching
+  essential_meaning: Start when full or timer expires
+  printed_page: 186
+  topic_id: 7.2.1
+  exact_quote: null
+- term: Continuous batching
+  essential_meaning: Swap requests in at token level
+  printed_page: 186
+  topic_id: 7.2.1
+  exact_quote: null
+- term: Batch size
+  essential_meaning: Requests processed together; match concurrency target
+  printed_page: 188
+  topic_id: 7.2.1
+  exact_quote: null
+- term: Cold start
+  essential_meaning: Time to bring up a new replica
+  printed_page: 188
+  topic_id: 7.2.2
+  exact_quote: null
+- term: Warm pool
+  essential_meaning: Pre-provisioned nodes flexed between models
+  printed_page: 189
+  topic_id: 7.2.2
+  exact_quote: null
+- term: Engine cache
+  essential_meaning: Reuse compiled engines
+  printed_page: 190
+  topic_id: 7.2.2
+  exact_quote: null
+- term: Router
+  essential_meaning: Chooses where a request should go
+  printed_page: 190
+  topic_id: 7.2.3
+  exact_quote: null
+- term: Load balancer
+  essential_meaning: Evens requests across options
+  printed_page: 190
+  topic_id: 7.2.3
+  exact_quote: null
+- term: LoRA-aware routing
+  essential_meaning: Send to replica with the LoRA loaded
+  printed_page: 191
+  topic_id: 7.2.3
+  exact_quote: null
+- term: Queue / priority queue
+  essential_meaning: Holds excess requests, optionally by priority
+  printed_page: 191
+  topic_id: 7.2.3
+  exact_quote: null
+- term: Scale to zero
+  essential_meaning: No replicas when idle
+  printed_page: 192
+  topic_id: 7.2.4
+  exact_quote: null
+- term: Compound AI workload
+  essential_meaning: Multi-model, multi-stage pipeline
+  printed_page: 192
+  topic_id: 7.2.5
+  exact_quote: null
+- term: Independent component scaling
+  essential_meaning: Each stage sized and scaled separately
+  printed_page: 192
+  topic_id: 7.2.5
+  exact_quote: null
+- term: Multi-cloud capacity management
+  essential_meaning: Global bin packing across providers and regions
+  printed_page: 193
+  topic_id: '7.3'
+  exact_quote: null
+- term: Control plane (global)
+  essential_meaning: Deployment and global scaling decisions
+  printed_page: 194
+  topic_id: '7.3'
+  exact_quote: null
+- term: Workload plane
+  essential_meaning: Cluster serving traffic and scaling locally
+  printed_page: 195
+  topic_id: '7.3'
+  exact_quote: null
+- term: Hyperscaler / neocloud / reseller
+  essential_meaning: GPU provider classes
+  printed_page: 195
+  topic_id: 7.3.1
+  exact_quote: null
+- term: Reserved / on-demand / spot
+  essential_meaning: GPU purchase models
+  printed_page: 195
+  topic_id: 7.3.1
+  exact_quote: null
+- term: Geo-aware load balancing
+  essential_meaning: Global routing by proximity and spare capacity
+  printed_page: 196
+  topic_id: 7.3.2
+  exact_quote: null
+- term: Hardware failure rate
+  essential_meaning: GPUs fail often in production
+  printed_page: 196
+  topic_id: 7.3.3
+  exact_quote: null
+- term: Cordoning
+  essential_meaning: Removing unhealthy nodes from scheduling
+  printed_page: 197
+  topic_id: 7.3.3
+  exact_quote: null
+- term: Active-active
+  essential_meaning: Several regions serve live traffic
+  printed_page: 197
+  topic_id: 7.3.3
+  exact_quote: null
+- term: Active-passive
+  essential_meaning: Idle hot standby takes over
+  printed_page: 197
+  topic_id: 7.3.3
+  exact_quote: null
+- term: Data residency
+  essential_meaning: Data must be processed in-country
+  printed_page: 198
+  topic_id: 7.3.4
+  exact_quote: null
+- term: SOC 2 Type II / HIPAA
+  essential_meaning: Certification and regulation examples
+  printed_page: 198
+  topic_id: 7.3.4
+  exact_quote: null
+- term: Manual testing
+  essential_meaning: Scripted synthetic traffic
+  printed_page: 199
+  topic_id: '7.4'
+  exact_quote: null
+- term: Load testing
+  essential_meaning: High-volume scale test
+  printed_page: 199
+  topic_id: '7.4'
+  exact_quote: null
+- term: Shadow traffic
+  essential_meaning: Copied live traffic
+  printed_page: 199
+  topic_id: '7.4'
+  exact_quote: null
+- term: Blue-green deployment
+  essential_meaning: Two full environments with cutover
+  printed_page: 200
+  topic_id: 7.4.1
+  exact_quote: null
+- term: Canary deployment
+  essential_meaning: Gradual traffic shift with monitoring
+  printed_page: 200
+  topic_id: 7.4.1
+  exact_quote: null
+- term: Token-based cost
+  essential_meaning: Linear price per million tokens
+  printed_page: 201
+  topic_id: 7.4.2
+  exact_quote: null
+- term: Dedicated cost
+  essential_meaning: Function of batch size, traffic and sequence lengths
+  printed_page: 201
+  topic_id: 7.4.2
+  exact_quote: null
+- term: Total cost of ownership (TCO)
+  essential_meaning: GPU plus engineering cost
+  printed_page: 203
+  topic_id: 7.4.2
+  exact_quote: null
+- term: Observability
+  essential_meaning: Metrics, logs and alerting
+  printed_page: 203
+  topic_id: 7.4.3
+  exact_quote: null
+- term: Response codes
+  essential_meaning: 2XX/4XX/5XX counts
+  printed_page: 203
+  topic_id: 7.4.3
+  exact_quote: null
+- term: Queue depth
+  essential_meaning: Waiting requests
+  printed_page: 203
+  topic_id: 7.4.3
+  exact_quote: null
+- term: Audit log
+  essential_meaning: Record of service changes
+  printed_page: 204
+  topic_id: 7.4.3
+  exact_quote: null
+- term: Client
+  essential_meaning: Caller of the inference service
+  printed_page: 204
+  topic_id: '7.5'
+  exact_quote: null
+- term: OpenAI SDK
+  essential_meaning: De facto client standard
+  printed_page: 204
+  topic_id: '7.5'
+  exact_quote: null
+- term: Session re-use
+  essential_meaning: Reuse connections to avoid handshakes
+  printed_page: 205
+  topic_id: 7.5.1
+  exact_quote: null
+- term: TLS handshake
+  essential_meaning: Session setup cost of tens of milliseconds
+  printed_page: 205
+  topic_id: 7.5.1
+  exact_quote: null
+- term: Asynchronous inference
+  essential_meaning: Acknowledge now, deliver to a webhook later
+  printed_page: 205
+  topic_id: 7.5.2
+  exact_quote: null
+- term: Webhook
+  essential_meaning: Callback endpoint for results
+  printed_page: 205
+  topic_id: 7.5.2
+  exact_quote: null
+- term: Streaming
+  essential_meaning: Incremental delivery of input or output
+  printed_page: 205
+  topic_id: 7.5.3
+  exact_quote: null
+- term: WebSocket
+  essential_meaning: Bidirectional stream for unstructured data
+  printed_page: 206
+  topic_id: 7.5.3
+  exact_quote: null
+- term: gRPC
+  essential_meaning: Bidirectional schema-based stream
+  printed_page: 206
+  topic_id: 7.5.3
+  exact_quote: null
+- term: Baseten
+  essential_meaning: The author's inference infrastructure company (founded 2019)
+  printed_page: 208
+  topic_id: '7.6'
+  exact_quote: null
+- term: Closed model
+  essential_meaning: Proprietary model whose weights are not public
+  printed_page: 10
+  topic_id: P
+  exact_quote: null
+- term: Open model
+  essential_meaning: Model with publicly available weights; licence terms still need checking
+  printed_page: 10
+  topic_id: P
+  exact_quote: null

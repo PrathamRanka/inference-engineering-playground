@@ -1,0 +1,1082 @@
+chapter:
+  id: '03'
+  number: 3
+  title: Hardware
+  source_pages:
+    start: 71
+    end: 92
+  introduction:
+    id: '3'
+    title: Hardware
+    source_pages:
+      start: 71
+      end: 92
+    concepts:
+    - id: c-accelerator
+      name: Accelerator
+      category: hardware
+      definition_summary: Hardware built to load terabytes and do trillions of operations per second
+      original_definition_excerpt: ''
+      source_page: 73
+      related_concepts:
+      - Datacenter / workstation / personal GPUs
+      - Cloud / on-premise / air-gapped
+      - Rack
+    - id: c-datacenter-workstation-personal-gpus
+      name: Datacenter / workstation / personal GPUs
+      category: hardware
+      definition_summary: Three GPU market classes
+      original_definition_excerpt: ''
+      source_page: 73
+      related_concepts:
+      - Accelerator
+      - Cloud / on-premise / air-gapped
+      - Rack
+    - id: c-cloud-on-premise-air-gapped
+      name: Cloud / on-premise / air-gapped
+      category: deployment_mode
+      definition_summary: Three ways to run datacenter GPU inference
+      original_definition_excerpt: ''
+      source_page: 73
+      related_concepts:
+      - Accelerator
+      - Datacenter / workstation / personal GPUs
+      - Rack
+    - id: c-rack
+      name: Rack
+      category: hardware
+      definition_summary: Standardised chassis with power, network and cooling
+      original_definition_excerpt: ''
+      source_page: 73
+      related_concepts:
+      - Accelerator
+      - Datacenter / workstation / personal GPUs
+      - Cloud / on-premise / air-gapped
+    theory:
+      mechanisms:
+      - Datacenter GPUs matter for individual speed, GPU-to-GPU interconnect, standard configurations
+        and availability
+      why_it_matters: Hardware sets the limits inference works within
+      limitations_and_assumptions:
+      - Book centres on NVIDIA datacenter GPUs
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Choose a hosting mode
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+  sections:
+  - id: '3.1'
+    title: GPU Architecture
+    source_pages:
+      start: 74
+      end: 77
+    concepts:
+    - id: c-gpu
+      name: GPU
+      category: hardware
+      definition_summary: Throughput machine for uniform, massively parallel work
+      original_definition_excerpt: ''
+      source_page: 74
+      related_concepts: []
+    theory:
+      mechanisms:
+      - CPUs suit complex sequential work; GPUs apply one operation to thousands of data items
+      why_it_matters: Inference is vector and matrix multiplication
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Contrast CPU and GPU execution
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 3.1.1
+      title: Compute
+      source_pages:
+        start: 74
+        end: 76
+      concepts:
+      - id: c-streaming-multiprocessor-sm
+        name: Streaming Multiprocessor (SM)
+        category: gpu_compute
+        definition_summary: GPU unit containing multiple cores
+        original_definition_excerpt: ''
+        source_page: 74
+        related_concepts:
+        - CUDA Core
+        - Tensor Core
+        - Special Function Unit (SFU)
+        - Matrix Multiply and Accumulate (MMA)
+      - id: c-cuda-core
+        name: CUDA Core
+        category: gpu_compute
+        definition_summary: Scalar arithmetic unit
+        original_definition_excerpt: ''
+        source_page: 74
+        related_concepts:
+        - Streaming Multiprocessor (SM)
+        - Tensor Core
+        - Special Function Unit (SFU)
+        - Matrix Multiply and Accumulate (MMA)
+      - id: c-tensor-core
+        name: Tensor Core
+        category: gpu_compute
+        definition_summary: Vector and matrix unit
+        original_definition_excerpt: ''
+        source_page: 75
+        related_concepts:
+        - Streaming Multiprocessor (SM)
+        - CUDA Core
+        - Special Function Unit (SFU)
+        - Matrix Multiply and Accumulate (MMA)
+      - id: c-special-function-unit-sfu
+        name: Special Function Unit (SFU)
+        category: gpu_compute
+        definition_summary: Accelerates sin, cos, log and similar
+        original_definition_excerpt: ''
+        source_page: 75
+        related_concepts:
+        - Streaming Multiprocessor (SM)
+        - CUDA Core
+        - Tensor Core
+        - Matrix Multiply and Accumulate (MMA)
+      - id: c-matrix-multiply-and-accumulate-mma
+        name: Matrix Multiply and Accumulate (MMA)
+        category: instruction
+        definition_summary: Multiply two matrices and add to a third
+        original_definition_excerpt: ''
+        source_page: 75
+        related_concepts:
+        - Streaming Multiprocessor (SM)
+        - CUDA Core
+        - Tensor Core
+        - Special Function Unit (SFU)
+      - id: c-thread
+        name: Thread
+        category: gpu_compute
+        definition_summary: Concurrent execution unit; tens to hundreds of thousands per GPU
+        original_definition_excerpt: ''
+        source_page: 75
+        related_concepts:
+        - Streaming Multiprocessor (SM)
+        - CUDA Core
+        - Tensor Core
+        - Special Function Unit (SFU)
+      - id: c-flops
+        name: FLOPS
+        category: metric
+        definition_summary: Floating-point operations per second
+        original_definition_excerpt: ''
+        source_page: 75
+        related_concepts:
+        - Streaming Multiprocessor (SM)
+        - CUDA Core
+        - Tensor Core
+        - Special Function Unit (SFU)
+      - id: c-dense-vs-sparse-flops
+        name: Dense vs sparse FLOPS
+        category: metric
+        definition_summary: All elements used, or 2:4 structured sparsity skipping zeros
+        original_definition_excerpt: ''
+        source_page: 75
+        related_concepts:
+        - Streaming Multiprocessor (SM)
+        - CUDA Core
+        - Tensor Core
+        - Special Function Unit (SFU)
+      theory:
+        mechanisms:
+        - Measure inference compute by Tensor Core throughput; SFUs matter for softmax
+        why_it_matters: Spec-sheet literacy for hardware choice
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - FLOPS roughly double each time precision halves
+        - Sparse figures are often about double dense; inference is normally dense
+        - Compute limits prefill and image/video generation
+      formulas: []
+      examples:
+      - description: Precision scaling
+        concept: FLOPS vs precision
+        numerical_inputs:
+        - 1 PFLOPS at 16-bit
+        outcome: 2 PFLOPS at 8-bit
+        source_page: 76
+      figures:
+      - fig-03-001a
+      tables: []
+      prerequisites:
+      - '3.1'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Compare GPUs at identical precision and density
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 3.1.2
+      title: Memory and Caches
+      source_pages:
+        start: 76
+        end: 77
+      concepts:
+      - id: c-vram
+        name: VRAM
+        category: memory
+        definition_summary: On-board GPU memory
+        original_definition_excerpt: ''
+        source_page: 76
+        related_concepts:
+        - HBM3 / HBM3e / HBM4
+        - DRAM
+        - SRAM
+        - L0, L1, L2 cache
+      - id: c-hbm3-hbm3e-hbm4
+        name: HBM3 / HBM3e / HBM4
+        category: memory
+        definition_summary: High-bandwidth memory generations used as VRAM
+        original_definition_excerpt: ''
+        source_page: 76
+        related_concepts:
+        - VRAM
+        - DRAM
+        - SRAM
+        - L0, L1, L2 cache
+      - id: c-dram
+        name: DRAM
+        category: memory
+        definition_summary: Off-chip general memory, gigabyte scale
+        original_definition_excerpt: ''
+        source_page: 76
+        related_concepts:
+        - VRAM
+        - HBM3 / HBM3e / HBM4
+        - SRAM
+        - L0, L1, L2 cache
+      - id: c-sram
+        name: SRAM
+        category: memory
+        definition_summary: Faster on-chip memory, KB–MB scale
+        original_definition_excerpt: ''
+        source_page: 76
+        related_concepts:
+        - VRAM
+        - HBM3 / HBM3e / HBM4
+        - DRAM
+        - L0, L1, L2 cache
+      - id: c-l0-l1-l2-cache
+        name: L0, L1, L2 cache
+        category: memory
+        definition_summary: Instruction cache; shared memory per SM; global cache
+        original_definition_excerpt: ''
+        source_page: 76
+        related_concepts:
+        - VRAM
+        - HBM3 / HBM3e / HBM4
+        - DRAM
+        - SRAM
+      - id: c-vram-bandwidth
+        name: VRAM bandwidth
+        category: metric
+        definition_summary: Peak transfer rate between VRAM and cores
+        original_definition_excerpt: ''
+        source_page: 76
+        related_concepts:
+        - VRAM
+        - HBM3 / HBM3e / HBM4
+        - DRAM
+        - SRAM
+      - id: c-out-of-memory-oom
+        name: Out of memory (OOM)
+        category: failure
+        definition_summary: Weights or runtime state do not fit
+        original_definition_excerpt: ''
+        source_page: 77
+        related_concepts:
+        - VRAM
+        - HBM3 / HBM3e / HBM4
+        - DRAM
+        - SRAM
+      theory:
+        mechanisms:
+        - VRAM must hold weights plus at least 50% headroom for KV cache; more for long context, big batches
+          or video
+        why_it_matters: Capacity gates which models load; bandwidth gates decode speed
+        limitations_and_assumptions:
+        - Too little headroom causes slowness or OOM crashes
+        performance_implications:
+        - Memory bandwidth limits decode at low to medium batch size; H200 beats H100 here
+      formulas: []
+      examples:
+      - description: H100 cache sizes
+        concept: Cache hierarchy
+        numerical_inputs:
+        - 256 KB L1 per SM
+        - 50 MB total L2
+        outcome: Small on-chip versus large VRAM
+        source_page: 76
+      figures:
+      - fig-03-002
+      tables: []
+      prerequisites:
+      - 3.1.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Size VRAM for a model
+        - Order the memory hierarchy by speed
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '3.2'
+    title: GPU Architecture Generations
+    source_pages:
+      start: 77
+      end: 83
+    concepts:
+    - id: c-gpu-architecture-generation
+      name: GPU architecture generation
+      category: hardware
+      definition_summary: Letter in a GPU name; new one every 1–2 years
+      original_definition_excerpt: ''
+      source_page: 78
+      related_concepts:
+      - GPU model number
+    - id: c-gpu-model-number
+      name: GPU model number
+      category: hardware
+      definition_summary: Number within a generation; larger generally means more powerful
+      original_definition_excerpt: ''
+      source_page: 78
+      related_concepts:
+      - GPU architecture generation
+    theory:
+      mechanisms:
+      - Turing and Ampere remain in legacy or low-traffic use; most deployments use Lovelace, Hopper or
+        Blackwell
+      why_it_matters: Each generation adds speed and inference features
+      limitations_and_assumptions:
+      - Design lead time of years means new GPUs predate current model trends
+      performance_implications:
+      - Newer architectures are often more cost effective at scale
+    formulas: []
+    examples: []
+    figures:
+    - fig-03-001b
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Decode a GPU name
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 3.2.1
+      title: Hopper GPUs
+      source_pages:
+        start: 79
+        end: 80
+      concepts:
+      - id: c-hopper
+        name: Hopper
+        category: architecture_generation
+        definition_summary: 2022 generation (H100, H200) introducing FP8
+        original_definition_excerpt: ''
+        source_page: 79
+        related_concepts:
+        - FP8 Tensor Core
+        - FlashAttention 3
+      - id: c-fp8-tensor-core
+        name: FP8 Tensor Core
+        category: gpu_compute
+        definition_summary: 8-bit floating-point matrix unit
+        original_definition_excerpt: ''
+        source_page: 79
+        related_concepts:
+        - Hopper
+        - FlashAttention 3
+      - id: c-flashattention-3
+        name: FlashAttention 3
+        category: kernel
+        definition_summary: Hopper-optimised attention kernel using asynchrony
+        original_definition_excerpt: ''
+        source_page: 80
+        related_concepts:
+        - Hopper
+        - FP8 Tensor Core
+      theory:
+        mechanisms:
+        - Fourth-generation Tensor Cores, more and faster SMs, dynamic programming instructions, thread
+          block clusters, distributed shared memory
+        why_it_matters: Widely used, mature and right-sized
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - FP8 is twice as fast as FP16 on Tensor Cores and halves data moved; real speed-up is less than
+          2x
+      formulas: []
+      examples: []
+      figures: []
+      tables:
+      - tbl-007
+      prerequisites:
+      - '3.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - State what Hopper added
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 3.2.2
+      title: Ada Lovelace GPUs
+      source_pages:
+        start: 80
+        end: 81
+      concepts:
+      - id: c-ada-lovelace
+        name: Ada Lovelace
+        category: architecture_generation
+        definition_summary: Graphics-oriented generation (L4, L40) released alongside Hopper
+        original_definition_excerpt: ''
+        source_page: 80
+        related_concepts:
+        - NVLink (absence)
+        - Pipeline Parallelism
+      - id: c-nvlink-absence
+        name: NVLink (absence)
+        category: interconnect
+        definition_summary: Lovelace GPUs lack NVLink
+        original_definition_excerpt: ''
+        source_page: 80
+        related_concepts:
+        - Ada Lovelace
+        - Pipeline Parallelism
+      - id: c-pipeline-parallelism
+        name: Pipeline Parallelism
+        category: parallelism
+        definition_summary: The inefficient fallback for multi-GPU on Lovelace
+        original_definition_excerpt: ''
+        source_page: 80
+        related_concepts:
+        - Ada Lovelace
+        - NVLink (absence)
+      theory:
+        mechanisms:
+        - Supports FP8
+        why_it_matters: Cheap option for small models
+        limitations_and_assumptions:
+        - No NVLink, so used singly or with pipeline parallelism
+        - L40 is usually beaten by fractional H100 via MIG
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: L4 for text embeddings and computer vision
+        concept: Right-sizing
+        numerical_inputs: []
+        outcome: Cheap and convenient
+        source_page: 80
+      figures: []
+      tables:
+      - tbl-008
+      prerequisites:
+      - '3.2'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Judge when Lovelace fits
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 3.2.3
+      title: Blackwell GPUs
+      source_pages:
+        start: 81
+        end: 81
+      concepts:
+      - id: c-blackwell
+        name: Blackwell
+        category: architecture_generation
+        definition_summary: Late-2024 generation (B200, B300) with FP4 and microscaling formats
+        original_definition_excerpt: ''
+        source_page: 81
+        related_concepts:
+        - FP4
+        - Microscaling formats
+        - FlashAttention 4
+      - id: c-fp4
+        name: FP4
+        category: number_format
+        definition_summary: 4-bit floating point
+        original_definition_excerpt: ''
+        source_page: 81
+        related_concepts:
+        - Blackwell
+        - Microscaling formats
+        - FlashAttention 4
+      - id: c-microscaling-formats
+        name: Microscaling formats
+        category: number_format
+        definition_summary: MXFP8, MXFP4, NVFP4 with block scale factors
+        original_definition_excerpt: ''
+        source_page: 81
+        related_concepts:
+        - Blackwell
+        - FP4
+        - FlashAttention 4
+      - id: c-flashattention-4
+        name: FlashAttention 4
+        category: kernel
+        definition_summary: Blackwell kernel built on tiled asynchronous pipelines
+        original_definition_excerpt: ''
+        source_page: 81
+        related_concepts:
+        - Blackwell
+        - FP4
+        - Microscaling formats
+      theory:
+        mechanisms:
+        - Extends Hopper's asynchronous model with more tensor/global memory load-store features
+        why_it_matters: Highest performance for large LLMs and video
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables:
+      - tbl-009
+      prerequisites:
+      - 3.2.1
+      learning_objectives:
+        provenance: inferred
+        items:
+        - State what Blackwell added
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 3.2.4
+      title: Rubin GPUs
+      source_pages:
+        start: 81
+        end: 82
+      concepts:
+      - id: c-rubin
+        name: Rubin
+        category: architecture_generation
+        definition_summary: Next generation due 2026, with HBM4
+        original_definition_excerpt: ''
+        source_page: 81
+        related_concepts:
+        - CPX
+        - Feynman
+      - id: c-cpx
+        name: CPX
+        category: hardware
+        definition_summary: Separate Rubin chip for compute-bound work such as prefill
+        original_definition_excerpt: ''
+        source_page: 82
+        related_concepts:
+        - Rubin
+        - Feynman
+      - id: c-feynman
+        name: Feynman
+        category: architecture_generation
+        definition_summary: Generation expected 2028
+        original_definition_excerpt: ''
+        source_page: 82
+        related_concepts:
+        - Rubin
+        - CPX
+      theory:
+        mechanisms:
+        - HBM4 helps bandwidth-bound decode; CPX targets prefill in rack-scale systems
+        why_it_matters: Hardware is starting to specialise by inference phase
+        limitations_and_assumptions:
+        - Benchmark before judging; software support takes about a year
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - 3.2.3
+      - '2.4'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Link Rubin features to phases
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 3.2.5
+      title: Grace and Vera CPUs
+      source_pages:
+        start: 82
+        end: 83
+      concepts:
+      - id: c-grace-cpu
+        name: Grace CPU
+        category: cpu
+        definition_summary: NVIDIA Arm CPU paired with GPUs in GH200/GB200
+        original_definition_excerpt: ''
+        source_page: 82
+        related_concepts:
+        - Vera CPU
+        - NVLink Chip-to-Chip
+        - CPU offloading
+      - id: c-vera-cpu
+        name: Vera CPU
+        category: cpu
+        definition_summary: Grace successor for Rubin
+        original_definition_excerpt: ''
+        source_page: 82
+        related_concepts:
+        - Grace CPU
+        - NVLink Chip-to-Chip
+        - CPU offloading
+      - id: c-nvlink-chip-to-chip
+        name: NVLink Chip-to-Chip
+        category: interconnect
+        definition_summary: CPU–GPU link up to 900 GB/s bidirectional
+        original_definition_excerpt: ''
+        source_page: 82
+        related_concepts:
+        - Grace CPU
+        - Vera CPU
+        - CPU offloading
+      - id: c-cpu-offloading
+        name: CPU offloading
+        category: technique
+        definition_summary: Keeping LoRA weights or KV cache in host memory
+        original_definition_excerpt: ''
+        source_page: 83
+        related_concepts:
+        - Grace CPU
+        - Vera CPU
+        - NVLink Chip-to-Chip
+      theory:
+        mechanisms:
+        - Fast CPU–GPU link makes retrieving offloaded state much quicker
+        why_it_matters: Host memory is far larger than VRAM
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - Several times faster than PCIe
+      formulas: []
+      examples: []
+      figures:
+      - fig-03-003
+      tables: []
+      prerequisites:
+      - 3.1.2
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Explain why the CPU link matters
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+  - id: '3.3'
+    title: Instances
+    source_pages:
+      start: 83
+      end: 87
+    concepts:
+    - id: c-instance
+      name: Instance
+      category: cloud
+      definition_summary: VM with GPUs, CPU, host memory, storage, network and interconnect
+      original_definition_excerpt: ''
+      source_page: 83
+      related_concepts:
+      - SXM vs PCIe
+    - id: c-sxm-vs-pcie
+      name: SXM vs PCIe
+      category: form_factor
+      definition_summary: GPU form factors; A100 SXM has about 5% more bandwidth
+      original_definition_excerpt: ''
+      source_page: 83
+      related_concepts:
+      - Instance
+    theory:
+      mechanisms:
+      - Providers build instances differently
+      why_it_matters: Any component can become the bottleneck
+      limitations_and_assumptions:
+      - not_explicitly_covered
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Audit an instance spec
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 3.3.1
+      title: Multi-GPU Instances
+      source_pages:
+        start: 84
+        end: 86
+      concepts:
+      - id: c-node
+        name: Node
+        category: hardware
+        definition_summary: Eight interconnected GPUs
+        original_definition_excerpt: ''
+        source_page: 84
+        related_concepts:
+        - NVLink
+        - NVSwitch
+        - InfiniBand
+        - NIC
+      - id: c-nvlink
+        name: NVLink
+        category: interconnect
+        definition_summary: 'One-to-one GPU link: up to 1800 GB/s Blackwell, 900 GB/s Hopper'
+        original_definition_excerpt: ''
+        source_page: 84
+        related_concepts:
+        - Node
+        - NVSwitch
+        - InfiniBand
+        - NIC
+      - id: c-nvswitch
+        name: NVSwitch
+        category: interconnect
+        definition_summary: All-to-all layer over NVLink within a node
+        original_definition_excerpt: ''
+        source_page: 84
+        related_concepts:
+        - Node
+        - NVLink
+        - InfiniBand
+        - NIC
+      - id: c-infiniband
+        name: InfiniBand
+        category: interconnect
+        definition_summary: Node-to-node link, up to 400 Gb/s per NIC
+        original_definition_excerpt: ''
+        source_page: 84
+        related_concepts:
+        - Node
+        - NVLink
+        - NVSwitch
+        - NIC
+      - id: c-nic
+        name: NIC
+        category: interconnect
+        definition_summary: Network interface controller
+        original_definition_excerpt: ''
+        source_page: 84
+        related_concepts:
+        - Node
+        - NVLink
+        - NVSwitch
+        - InfiniBand
+      - id: c-nvl72
+        name: NVL72
+        category: hardware
+        definition_summary: Rack of 72 Blackwell GPUs and 36 Grace CPUs
+        original_definition_excerpt: ''
+        source_page: 85
+        related_concepts:
+        - Node
+        - NVLink
+        - NVSwitch
+        - InfiniBand
+      - id: c-nvl144-cpx
+        name: NVL144 CPX
+        category: hardware
+        definition_summary: Vera Rubin rack-scale successor
+        original_definition_excerpt: ''
+        source_page: 85
+        related_concepts:
+        - Node
+        - NVLink
+        - NVSwitch
+        - InfiniBand
+      theory:
+        mechanisms:
+        - Multiple GPUs serve models too large or too slow for one
+        - Beyond eight GPUs needs a node interconnect
+        why_it_matters: Relative bandwidths decide which parallelism works
+        limitations_and_assumptions:
+        - Interconnect varies by provider; verify before provisioning
+        performance_implications:
+        - InfiniBand is far slower than NVLink
+      formulas: []
+      examples: []
+      figures:
+      - fig-03-004
+      tables: []
+      prerequisites:
+      - '3.3'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Rank interconnects by bandwidth, minding GB/s versus Gb/s
+      playground_opportunities:
+      - pg-interconnect
+      extraction_status: text_complete_visuals_pending
+    - id: 3.3.2
+      title: Multi-Instance GPUs
+      source_pages:
+        start: 86
+        end: 87
+      concepts:
+      - id: c-multi-instance-gpu-mig
+        name: Multi-Instance GPU (MIG)
+        category: hardware_feature
+        definition_summary: Hardware partitioning of A100/H100/H200/B200 into up to seven instances
+        original_definition_excerpt: ''
+        source_page: 86
+        related_concepts: []
+      theory:
+        mechanisms:
+        - Each slice receives a share of CPU, RAM, storage and network
+        - Seven compute slices because SM counts are not powers of two; leftover SMs idle
+        why_it_matters: Avoids wasting a large GPU on a small model
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: Three-slice H100 MIG
+        concept: MIG
+        numerical_inputs:
+        - 3 of 7 compute slices
+        outcome: About 3/7 compute, up to 40 GB VRAM
+        source_page: 86
+      - description: Orpheus TTS 3B on two MIGs
+        concept: Fractional GPUs
+        numerical_inputs:
+        - 3B parameters
+        outcome: Sometimes better utilisation than one full GPU
+        source_page: 87
+      figures:
+      - fig-03-005
+      tables: []
+      prerequisites:
+      - 3.1.2
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Allocate MIG slices to a model
+      playground_opportunities:
+      - pg-mig
+      extraction_status: text_complete_visuals_pending
+  - id: '3.4'
+    title: Other Datacenter Accelerator Options
+    source_pages:
+      start: 87
+      end: 89
+    concepts:
+    - id: c-alternative-accelerators
+      name: Alternative accelerators
+      category: hardware
+      definition_summary: AMD, AWS, Cerebras, Etched, Furiosa, Google, Groq, Qualcomm, SambaNova products
+      original_definition_excerpt: ''
+      source_page: 87
+      related_concepts:
+      - ASIC
+      - TPU / LPU / RDU / WSE
+    - id: c-asic
+      name: ASIC
+      category: hardware
+      definition_summary: Application-specific integrated circuit
+      original_definition_excerpt: ''
+      source_page: 88
+      related_concepts:
+      - Alternative accelerators
+      - TPU / LPU / RDU / WSE
+    - id: c-tpu-lpu-rdu-wse
+      name: TPU / LPU / RDU / WSE
+      category: hardware
+      definition_summary: Named vendor accelerator designs
+      original_definition_excerpt: ''
+      source_page: 88
+      related_concepts:
+      - Alternative accelerators
+      - ASIC
+    theory:
+      mechanisms:
+      - Challengers compete on memory bandwidth, power efficiency or platform integration
+      why_it_matters: Competition widens datacenter options
+      limitations_and_assumptions:
+      - Missing CUDA means rebuilding the software stack; manufacturing and distribution are hard
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables:
+    - tbl-010
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Match an accelerator to its claimed edge
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics: []
+  - id: '3.5'
+    title: Local Inference
+    source_pages:
+      start: 89
+      end: 92
+    concepts:
+    - id: c-local-edge-on-device-inference
+      name: Local (edge / on-device) inference
+      category: deployment_mode
+      definition_summary: Running models on the end user's device
+      original_definition_excerpt: ''
+      source_page: 89
+      related_concepts: []
+    theory:
+      mechanisms:
+      - 'Hybrid future: small fast queries on device, heavy work in cloud'
+      why_it_matters: No network latency, offline independence, privacy, no developer GPU cost
+      limitations_and_assumptions:
+      - Weaker hardware, thermals, fragmented support, battery drain
+      - Median user devices lag enthusiasts'
+      performance_implications:
+      - not_explicitly_covered
+    formulas: []
+    examples: []
+    figures: []
+    tables: []
+    prerequisites: []
+    learning_objectives:
+      provenance: inferred
+      items:
+      - Weigh local against server inference
+    playground_opportunities: []
+    extraction_status: text_complete_visuals_pending
+    topics:
+    - id: 3.5.1
+      title: Desktop Inference
+      source_pages:
+        start: 90
+        end: 91
+      concepts:
+      - id: c-unified-memory
+        name: Unified memory
+        category: memory
+        definition_summary: Apple design sharing one memory pool between CPU and GPU
+        original_definition_excerpt: ''
+        source_page: 90
+        related_concepts:
+        - Ollama / llama.cpp
+        - WebLLM
+      - id: c-ollama-llama-cpp
+        name: Ollama / llama.cpp
+        category: tool
+        definition_summary: Run quantized open models locally
+        original_definition_excerpt: ''
+        source_page: 90
+        related_concepts:
+        - Unified memory
+        - WebLLM
+      - id: c-webllm
+        name: WebLLM
+        category: tool
+        definition_summary: Browser inference library
+        original_definition_excerpt: ''
+        source_page: 91
+        related_concepts:
+        - Unified memory
+        - Ollama / llama.cpp
+      theory:
+        mechanisms:
+        - MoE and aggressive quantization make 100B+ models feasible on high-end machines
+        - ComfyUI is popular for local image generation
+        why_it_matters: Capacity versus speed is the key choice
+        limitations_and_assumptions:
+        - not_explicitly_covered
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples:
+      - description: RTX 5090 versus Apple M3 Ultra
+        concept: Memory capacity vs bandwidth
+        numerical_inputs:
+        - 32 GB, 1,792 GB/s, about $5,000
+        - 512 GB, 819 GB/s, about $10,000
+        outcome: Apple holds bigger models; NVIDIA moves data faster
+        source_page: 90
+      figures: []
+      tables:
+      - tbl-011
+      prerequisites:
+      - '3.5'
+      - 2.2.4
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Pick desktop hardware for a model
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending
+    - id: 3.5.2
+      title: Mobile Inference
+      source_pages:
+        start: 91
+        end: 92
+      concepts:
+      - id: c-ai-edge-sdk-ml-kit-genai
+        name: AI Edge SDK / ML Kit GenAI
+        category: mobile_api
+        definition_summary: Android edge inference tooling
+        original_definition_excerpt: ''
+        source_page: 91
+        related_concepts:
+        - Foundation Models / Core ML
+      - id: c-foundation-models-core-ml
+        name: Foundation Models / Core ML
+        category: mobile_api
+        definition_summary: Apple on-device frameworks
+        original_definition_excerpt: ''
+        source_page: 91
+        related_concepts:
+        - AI Edge SDK / ML Kit GenAI
+      theory:
+        mechanisms:
+        - 'Good fits: transcription, speech synthesis, translation with small fine-tuned models'
+        why_it_matters: Most on-device workloads are mobile
+        limitations_and_assumptions:
+        - High-end phones struggle beyond 1–2B parameters
+        - Battery capacity
+        performance_implications:
+        - not_explicitly_covered
+      formulas: []
+      examples: []
+      figures: []
+      tables: []
+      prerequisites:
+      - '3.5'
+      learning_objectives:
+        provenance: inferred
+        items:
+        - Choose tasks suited to phones
+      playground_opportunities: []
+      extraction_status: text_complete_visuals_pending

@@ -1,0 +1,126 @@
+tradeoffs:
+- decision: Lower latency
+  gain: faster product
+  cost: more GPUs per user served
+  topic_id: 1.2.2
+  page: 29
+- decision: Move to dedicated inference
+  gain: control, unit economics, specialisation
+  cost: engineering surface, spend floor
+  topic_id: '1.1'
+  page: 26
+- decision: Smaller model
+  gain: speed and cost
+  cost: possible quality loss
+  topic_id: '1.3'
+  page: 31
+- decision: Larger batch size
+  gain: throughput
+  cost: per-user latency; less spare compute for speculation
+  topic_id: 7.2.1
+  page: 188
+- decision: Quantize further
+  gain: speed and memory
+  cost: quality risk
+  topic_id: '5.1'
+  page: 121
+- decision: Finer quantization granularity
+  gain: keeps outliers
+  cost: scale-factor storage and compute
+  topic_id: 5.1.1
+  page: 124
+- decision: Speculative decoding
+  gain: per-user TPS
+  cost: overhead, lower batch size, higher cost
+  topic_id: 5.2.3
+  page: 134
+- decision: More draft tokens
+  gain: more tokens per pass if accepted
+  cost: falling acceptance deeper in sequence
+  topic_id: '5.2'
+  page: 130
+- decision: Allocate more KV cache
+  gain: more cache hits, longer context
+  cost: VRAM; offload tiers are slower
+  topic_id: 5.3.2
+  page: 139
+- decision: More Tensor Parallelism
+  gain: per-user latency
+  cost: communication overhead
+  topic_id: 5.4.1
+  page: 145
+- decision: Expert Parallelism
+  gain: system throughput
+  cost: same per-token time, routing traffic
+  topic_id: 5.4.2
+  page: 145
+- decision: Disaggregation
+  gain: phase-specific tuning, less interference
+  cost: extra GPUs, KV transfer, complexity
+  topic_id: 5.5.2
+  page: 149
+- decision: Few-step image models
+  gain: 80-90% faster
+  cost: visibly lower quality
+  topic_id: 2.3.2
+  page: 59
+- decision: Skip guidance late
+  gain: fewer passes
+  cost: some prompt adherence risk
+  topic_id: 6.5.2
+  page: 172
+- decision: Video attention caching
+  gain: 30-40% faster
+  cost: possible unusable output
+  topic_id: 6.6.1
+  page: 174
+- decision: Lower visual resolution
+  gain: fewer tokens
+  cost: less detail
+  topic_id: '6.1'
+  page: 158
+- decision: Longer embeddings
+  gain: more information
+  cost: storage and search time
+  topic_id: 6.2.1
+  page: 160
+- decision: Parallel ASR chunks
+  gain: much higher RTF
+  cost: loses previous-chunk prefix
+  topic_id: 6.3.2
+  page: 165
+- decision: Long scale-down delay
+  gain: absorbs spikes
+  cost: idle spend
+  topic_id: '7.2'
+  page: 186
+- decision: Scale to zero
+  gain: no idle cost
+  cost: cold-start wait
+  topic_id: 7.2.4
+  page: 192
+- decision: Local inference
+  gain: privacy, no network
+  cost: weak hardware, battery, fragmentation
+  topic_id: '3.5'
+  page: 89
+- decision: Compiled engine
+  gain: performance
+  cost: minutes of build, hardware-locked cache
+  topic_id: 7.2.2
+  page: 190
+- decision: gRPC validation
+  gain: schema safety
+  cost: slightly slower
+  topic_id: 7.5.3
+  page: 207
+- decision: Torch/TensorRT-LLM specialisation
+  gain: best performance
+  cost: less flexibility of hardware and models
+  topic_id: '4.3'
+  page: 106
+- decision: Canary ramp speed
+  gain: fast rollout
+  cost: less time to catch faults
+  topic_id: 7.4.1
+  page: 201

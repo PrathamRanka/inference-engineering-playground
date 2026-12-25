@@ -1,0 +1,2009 @@
+figures:
+- id: fig-pre-001
+  chapter: P
+  topic_id: P
+  topic: Preface
+  type: chart
+  figure_number: P.1
+  printed_page: 10
+  caption: There are well over two million open models on Hugging Face, 25 times more models than five
+    years ago.
+  description: Open-model growth on Hugging Face
+  components:
+  - model count over time
+  relationships:
+  - Open-model growth on Hugging Face
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Growth line with 2M+ and 25x-in-five-years callouts; needs real data, do not estimate
+    points. Original artwork; dark, minimal editorial style.
+- id: fig-pre-002
+  chapter: P
+  topic_id: P
+  topic: Preface
+  type: chart
+  figure_number: P.2
+  printed_page: 11
+  caption: Open and closed models are both improving rapidly, unlocking and expanding access to new capabilities.
+  description: Both improve and cross capability thresholds
+  components:
+  - open models
+  - closed models
+  - capability thresholds
+  - time
+  relationships:
+  - Both improve and cross capability thresholds
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Two rising curves against horizontal capability lines; label as conceptual, no invented
+    scale. Original artwork; dark, minimal editorial style.
+- id: fig-pre-003
+  chapter: P
+  topic_id: P
+  topic: Preface
+  type: illustration
+  figure_number: P.3
+  printed_page: 12
+  caption: Customizing open models unlocks new capabilities while retaining control over latency, reliability,
+    and economics.
+  description: Customization adds capability while keeping control
+  components:
+  - custom open model
+  - latency
+  - reliability
+  - economics
+  relationships:
+  - Customization adds capability while keeping control
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: 'Flow: base open model to fine-tune to product, with three control dials. Original
+    artwork; dark, minimal editorial style.'
+- id: fig-00-001
+  chapter: '0'
+  topic_id: '0'
+  topic: Inference
+  type: architecture_diagram
+  figure_number: '0.1'
+  printed_page: 18
+  caption: A complete inference stack includes both runtime and infrastructure optimizations.
+  description: A full stack needs both
+  components:
+  - runtime layer
+  - infrastructure layer
+  relationships:
+  - A full stack needs both
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: 'Stacked layers: runtime (engine, kernels, techniques) under infrastructure (scaling,
+    multi-cloud); tooling as a side rail (our addition). Original artwork; dark, minimal editorial style.'
+- id: fig-00-002
+  chapter: '0'
+  topic_id: '0'
+  topic: Inference
+  type: flowchart
+  figure_number: '0.2'
+  printed_page: 20
+  caption: Runtime performance optimizations like speculation, diagrammed here, improve inference latency.
+  description: Speculation lowers latency
+  components:
+  - draft tokens
+  - target model
+  - accept/reject
+  relationships:
+  - Speculation lowers latency
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Token strip showing draft, verify, accept. Original artwork; dark, minimal editorial
+    style.
+- id: fig-00-003
+  chapter: '0'
+  topic_id: '0'
+  topic: Inference
+  type: architecture_diagram
+  figure_number: '0.3'
+  printed_page: 21
+  caption: Serving model inference at scale requires unifying capacity across multiple cloud service providers.
+  description: Capacity unified across providers
+  components:
+  - multiple cloud providers
+  - unified capacity pool
+  relationships:
+  - Capacity unified across providers
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Several cloud boxes feeding one global pool with router. Original artwork; dark, minimal
+    editorial style.
+- id: fig-01-001
+  chapter: '1'
+  topic_id: '1'
+  topic: Prerequisites
+  type: illustration
+  figure_number: '1.1'
+  printed_page: 25
+  caption: Just like elite athletes, inference services must be specialized for the demands of their workloads.
+  description: Specialisation per demand (analogy)
+  components:
+  - athlete archetypes
+  - workloads
+  relationships:
+  - Specialisation per demand (analogy)
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Three workload profile cards (chat, batch, code completion) replacing the athlete
+    analogy. Original artwork; dark, minimal editorial style.
+- id: fig-01-002
+  chapter: '1'
+  topic_id: 1.3.2
+  topic: Fine-Tuning for Domain-Specific Quality
+  type: comparison
+  figure_number: '1.2'
+  printed_page: 33
+  caption: Fine-tuning a model changes the values of the model weights while keeping the same overall
+    architecture.
+  description: Weights change, structure does not
+  components:
+  - base weights
+  - fine-tuned weights
+  - same architecture
+  relationships:
+  - Weights change, structure does not
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Identical network outlines with recoloured weights. Original artwork; dark, minimal
+    editorial style.
+- id: fig-01-003
+  chapter: '1'
+  topic_id: 1.3.3
+  topic: Distillation
+  type: architecture_diagram
+  figure_number: '1.3'
+  printed_page: 34
+  caption: Distillation preserves the behavior of a large model in a smaller, more efficient model.
+  description: Behaviour transfers to a smaller model
+  components:
+  - teacher model
+  - student model
+  - probability distributions
+  relationships:
+  - Behaviour transfers to a smaller model
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Large to small model with a distribution bar chart passed between them. Original artwork;
+    dark, minimal editorial style.
+- id: fig-01-004
+  chapter: '1'
+  topic_id: '1.4'
+  topic: Measuring Latency and Throughput
+  type: diagram
+  figure_number: '1.4'
+  printed_page: 36
+  caption: TTFT is the time it takes to generate the first token, while TPS measures how quickly subsequent
+    tokens are generated.
+  description: TTFT then TPS
+  components:
+  - request
+  - first token
+  - subsequent tokens
+  - time axis
+  relationships:
+  - TTFT then TPS
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Timeline with TTFT span and evenly ticked token stream. Original artwork; dark, minimal
+    editorial style.
+- id: fig-01-005
+  chapter: '1'
+  topic_id: 1.4.1
+  topic: Latency Percentiles
+  type: chart
+  figure_number: '1.5'
+  printed_page: 36
+  caption: Mean latency is generally higher than P50 latency due to outliers in the right-skewed distribution
+    of inference times.
+  description: Right skew puts mean above median
+  components:
+  - latency distribution
+  - P50
+  - mean
+  relationships:
+  - Right skew puts mean above median
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Right-skewed histogram with P50, mean, P90, P99 markers. Original artwork; dark, minimal
+    editorial style.
+- id: fig-02-001
+  chapter: '2'
+  topic_id: '2.1'
+  topic: Neural Networks
+  type: architecture_diagram
+  figure_number: '2.1'
+  printed_page: 43
+  caption: Multi-layer neural networks have one input layer, many hidden layers, and one output layer.
+  description: Layered feed-forward flow
+  components:
+  - input layer
+  - hidden layers
+  - output layer
+  relationships:
+  - Layered feed-forward flow
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Node-and-edge network with a highlighted hidden state vector. Original artwork; dark,
+    minimal editorial style.
+- id: fig-02-002
+  chapter: '2'
+  topic_id: 2.1.1
+  topic: Linear Layers and Matmul
+  type: diagram
+  figure_number: '2.2'
+  printed_page: 44
+  caption: In a matmul, the output vector y is the product of an input vector x and a weights matrix W
+    plus a bias vector b.
+  description: y from matmul plus bias
+  components:
+  - input x
+  - weights W
+  - bias b
+  - output y
+  relationships:
+  - y from matmul plus bias
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Animated matrix-vector multiply with shapes labelled. Original artwork; dark, minimal
+    editorial style.
+- id: fig-02-003
+  chapter: '2'
+  topic_id: 2.1.2
+  topic: Activation Functions
+  type: diagram
+  figure_number: '2.3'
+  printed_page: 45
+  caption: Two matmul equations representing separate layers collapse due to composition of linearity.
+  description: Linear layers collapse
+  components:
+  - two linear layers
+  - single equivalent matrix
+  relationships:
+  - Linear layers collapse
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: W2(W1x) morphing into (W2W1)x. Original artwork; dark, minimal editorial style.
+- id: fig-02-004
+  chapter: '2'
+  topic_id: 2.1.2
+  topic: Activation Functions
+  type: chart
+  figure_number: '2.4'
+  printed_page: 46
+  caption: Activation functions like ReLU are used to break linearity in multi-layer neural networks.
+  description: Nonlinearity between layers
+  components:
+  - activation function curves
+  relationships:
+  - Nonlinearity between layers
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Small multiples of ReLU, SiLU/Swish, SwiGLU note. Original artwork; dark, minimal
+    editorial style.
+- id: fig-02-005
+  chapter: '2'
+  topic_id: '2.2'
+  topic: LLM Inference Mechanics
+  type: diagram
+  figure_number: '2.5'
+  printed_page: 46
+  caption: Subword tokenization uses one token per common word and punctuation mark, but it splits less
+    common words into multiple tokens.
+  description: Rare words split into subwords
+  components:
+  - sentence
+  - token boundaries
+  relationships:
+  - Rare words split into subwords
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Sentence with coloured token chips (use a real tokenizer). Original artwork; dark,
+    minimal editorial style.
+- id: fig-02-006
+  chapter: '2'
+  topic_id: '2.2'
+  topic: LLM Inference Mechanics
+  type: flowchart
+  figure_number: '2.6'
+  printed_page: 48
+  caption: A decode pass generates a logit for each token in the model’s vocabulary, then normalizes logits
+    to percentages.
+  description: Logits become probabilities
+  components:
+  - decode pass
+  - logits per vocabulary token
+  - normalisation
+  relationships:
+  - Logits become probabilities
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Vector of logits to softmax to probability bars to sample. Original artwork; dark,
+    minimal editorial style.
+- id: fig-02-007
+  chapter: '2'
+  topic_id: 2.2.2
+  topic: Transformer Blocks
+  type: architecture_diagram
+  figure_number: '2.7'
+  printed_page: 51
+  caption: Transformer block diagram, adapted from “Attention Is All You Need” (Vaswani et al., 2017).
+  description: Sublayer order within a block
+  components:
+  - attention
+  - feed-forward
+  - normalisation
+  relationships:
+  - Sublayer order within a block
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Single block with residual paths; verify ordering against the book and the 2017 paper.
+    Original artwork; dark, minimal editorial style.
+- id: fig-02-008
+  chapter: '2'
+  topic_id: 2.2.3
+  topic: Attention
+  type: equation
+  figure_number: '2.8'
+  printed_page: 52
+  caption: 'The attention equation, adapted from “FlashAttention: Fast and Memory-Efficient Exact Attention
+    with IO-Awareness” (Dao et al., 2022).'
+  description: Scaled dot-product attention
+  components:
+  - Q
+  - K
+  - V
+  - softmax
+  relationships:
+  - Scaled dot-product attention
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Typeset equation with hoverable terms. Original artwork; dark, minimal editorial style.
+- id: fig-02-009
+  chapter: '2'
+  topic_id: 2.2.4
+  topic: Mixture of Experts Models
+  type: architecture_diagram
+  figure_number: '2.9'
+  printed_page: 54
+  caption: Mixture of Experts architecture includes both sharding and replicating to take advantage of
+    multi-GPU inference.
+  description: Experts are sharded and some parts replicated
+  components:
+  - experts
+  - router
+  - GPUs
+  relationships:
+  - Experts are sharded and some parts replicated
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Router on every GPU, experts partitioned. Original artwork; dark, minimal editorial
+    style.
+- id: fig-02-010
+  chapter: '2'
+  topic_id: '2.3'
+  topic: Image Generation Inference Mechanics
+  type: flowchart
+  figure_number: '2.10'
+  printed_page: 56
+  caption: Diffusion-based models iteratively generate an image from noise, generally over 30 to 50 steps.
+  description: Iterative refinement over 30-50 steps
+  components:
+  - noise latent
+  - denoising steps
+  - image
+  relationships:
+  - Iterative refinement over 30-50 steps
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Step slider from noise to image (own assets). Original artwork; dark, minimal editorial
+    style.
+- id: fig-02-011
+  chapter: '2'
+  topic_id: 2.3.1
+  topic: Image Generation Model Architecture
+  type: architecture_diagram
+  figure_number: '2.11'
+  printed_page: 57
+  caption: 'SDXL architecture pipeline, adapted from “SDXL: Improving Latent Diffusion Models for High-Resolution
+    Image Synthesis” (Podell et al., 2023).'
+  description: SDXL pipeline order
+  components:
+  - text encoder
+  - base model
+  - refiner
+  - VAE
+  relationships:
+  - SDXL pipeline order
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Left-to-right pipeline with latent vs pixel space shading. Original artwork; dark,
+    minimal editorial style.
+- id: fig-02-012
+  chapter: '2'
+  topic_id: 2.4.1
+  topic: Ops:Byte Ratio and Arithmetic Intensity
+  type: equation
+  figure_number: '2.12'
+  printed_page: 62
+  caption: The equation for arithmetic intensity.
+  description: Arithmetic intensity definition
+  components:
+  - work
+  - memory traffic
+  relationships:
+  - Arithmetic intensity definition
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: 'Fraction: operations / bytes. Original artwork; dark, minimal editorial style.'
+- id: fig-02-013
+  chapter: '2'
+  topic_id: 2.4.1
+  topic: Ops:Byte Ratio and Arithmetic Intensity
+  type: chart
+  figure_number: '2.13'
+  printed_page: 63
+  caption: A roofline chart shows the switch from memory to compute bottleneck based on arithmetic intensity.
+  description: Crossover from memory to compute bound
+  components:
+  - bandwidth slope
+  - compute ceiling
+  - arithmetic intensity
+  relationships:
+  - Crossover from memory to compute bound
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Interactive roofline, log-log, H100 preset. Original artwork; dark, minimal editorial
+    style.
+- id: fig-02-014
+  chapter: '2'
+  topic_id: 2.4.2
+  topic: LLM Inference Bottlenecks
+  type: code
+  figure_number: '2.14'
+  printed_page: 64
+  caption: 'Standard attention implementation, adapted from “FlashAttention: Fast and Memory-Efficient
+    Exact Attention with IO-Awareness” (Dao et al., 2022).'
+  description: Unoptimized attention in three steps
+  components:
+  - attention steps S, P, O
+  relationships:
+  - Unoptimized attention in three steps
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: 'Original pseudocode: scores, softmax, output. Original artwork; dark, minimal editorial
+    style.'
+- id: fig-02-015
+  chapter: '2'
+  topic_id: 2.4.2
+  topic: LLM Inference Bottlenecks
+  type: table
+  figure_number: '2.15'
+  printed_page: 65
+  caption: Memory movement (reads and writes) and compute work for the attention implementation in Figure
+    2.14.
+  description: Per-step memory and work
+  components:
+  - reads
+  - compute
+  - writes per step
+  relationships:
+  - Per-step memory and work
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Three-row table computed live from N and d. Original artwork; dark, minimal editorial
+    style.
+- id: fig-02-016
+  chapter: '2'
+  topic_id: 2.4.2
+  topic: LLM Inference Bottlenecks
+  type: equation
+  figure_number: '2.16'
+  printed_page: 65
+  caption: The total memory movement for a kernel is the sum of all reads and writes across the three
+    steps.
+  description: Total memory movement
+  components:
+  - reads
+  - writes
+  relationships:
+  - Total memory movement
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Summation derived from the table. Original artwork; dark, minimal editorial style.
+- id: fig-02-017
+  chapter: '2'
+  topic_id: 2.4.2
+  topic: LLM Inference Bottlenecks
+  type: equation
+  figure_number: '2.17'
+  printed_page: 66
+  caption: The total compute for the kernel is the sum of operations across the three steps.
+  description: Total compute
+  components:
+  - per-step operations
+  relationships:
+  - Total compute
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Summation derived from the table. Original artwork; dark, minimal editorial style.
+- id: fig-02-018
+  chapter: '2'
+  topic_id: 2.4.2
+  topic: LLM Inference Bottlenecks
+  type: equation
+  figure_number: '2.18'
+  printed_page: 66
+  caption: The arithmetic intensity of a kernel is the total work (number of compute operations) divided
+    by the memory movement For this example, the arithmetic intensity of 62 is much lower than the H100
+    GPU’s ops:byte ratio of 295. The exact numbers vary by model,
+  description: Intensity of the example kernel
+  components:
+  - total work
+  - memory traffic
+  relationships:
+  - Intensity of the example kernel
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Ratio with result compared to ops:byte. Original artwork; dark, minimal editorial
+    style.
+- id: fig-03-001a
+  chapter: '3'
+  topic_id: 3.1.1
+  topic: Compute
+  type: diagram
+  figure_number: '3.1'
+  printed_page: 75
+  caption: Matrix Multiply and Accumulate (MMA) multiples matrix A by matrix B, adds matrix C, and stores
+    the result as matrix D.
+  description: D = A x B + C
+  components:
+  - matrix A
+  - B
+  - C
+  - D
+  relationships:
+  - D = A x B + C
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Animated MMA on small matrices. Original artwork; dark, minimal editorial style.
+- id: fig-03-002
+  chapter: '3'
+  topic_id: 3.1.2
+  topic: Memory and Caches
+  type: architecture_diagram
+  figure_number: '3.2'
+  printed_page: 77
+  caption: A GPU has multiple SMs, each of which has multiple Tensor Cores. L1 cache sits within SMs and
+    L2 cache is shared.
+  description: L1 inside SM, L2 shared
+  components:
+  - SMs
+  - Tensor Cores
+  - L1
+  - L2
+  relationships:
+  - L1 inside SM, L2 shared
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: GPU die map with zoomable SM. Original artwork; dark, minimal editorial style.
+- id: fig-03-001b
+  chapter: '3'
+  topic_id: '3.2'
+  topic: GPU Architecture Generations
+  type: timeline
+  figure_number: '3.1'
+  printed_page: 78
+  caption: NVIDIA GPU architecture names from 2017 through all announced future architectures.
+  description: Generation succession through announced designs
+  components:
+  - architecture names by year since 2017
+  relationships:
+  - Generation succession through announced designs
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Timeline Volta-to-Feynman style; verify every name and year externally, only post-2017
+    names in text are confirmed. Original artwork; dark, minimal editorial style.
+- id: fig-03-003
+  chapter: '3'
+  topic_id: 3.2.5
+  topic: Grace and Vera CPUs
+  type: comparison
+  figure_number: '3.3'
+  printed_page: 82
+  caption: Grace CPUs have a higher-bandwidth interconnect to the GPU than standard CPUs do.
+  description: Grace link is much faster
+  components:
+  - Grace CPU link
+  - standard CPU link
+  - GPU
+  relationships:
+  - Grace link is much faster
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Two pipes of different width (900 GB/s vs PCIe). Original artwork; dark, minimal editorial
+    style.
+- id: fig-03-004
+  chapter: '3'
+  topic_id: 3.3.1
+  topic: Multi-GPU Instances
+  type: architecture_diagram
+  figure_number: '3.4'
+  printed_page: 85
+  caption: NVLink, NVSwitch, and Infiniband work together to enable GPU-to-GPU communication.
+  description: Intra-node vs inter-node paths
+  components:
+  - GPUs
+  - NVLink
+  - NVSwitch
+  - InfiniBand
+  - nodes
+  relationships:
+  - Intra-node vs inter-node paths
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Two 8-GPU nodes with line thickness by bandwidth. Original artwork; dark, minimal
+    editorial style.
+- id: fig-03-005
+  chapter: '3'
+  topic_id: 3.3.2
+  topic: Multi-Instance GPUs
+  type: diagram
+  figure_number: '3.5'
+  printed_page: 86
+  caption: An H100 has eight memory slices and seven compute slices for assembling multi-instance GPU
+    instances.
+  description: Slices combine into MIG instances
+  components:
+  - eight memory slices
+  - seven compute slices
+  relationships:
+  - Slices combine into MIG instances
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Drag-to-allocate slice grid. Original artwork; dark, minimal editorial style.
+- id: fig-04-001
+  chapter: '4'
+  topic_id: '4.1'
+  topic: CUDA
+  type: code
+  figure_number: '4.1'
+  printed_page: 97
+  caption: Example CUDA kernel doubles each value in an array.
+  description: Parallel element-wise work
+  components:
+  - CUDA kernel doubling an array
+  relationships:
+  - Parallel element-wise work
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Write our own minimal kernel with thread highlighting. Original artwork; dark, minimal
+    editorial style.
+- id: fig-04-002
+  chapter: '4'
+  topic_id: 4.1.3
+  topic: Reducing Memory Accesses with Kernel Fusion
+  type: flowchart
+  figure_number: '4.2'
+  printed_page: 101
+  caption: Kernel fusion reduces reads and writes between memory and compute within a GPU.
+  description: Fusion removes round trips
+  components:
+  - memory
+  - compute
+  - separate vs fused kernels
+  relationships:
+  - Fusion removes round trips
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Before/after bouncing-data animation. Original artwork; dark, minimal editorial style.
+- id: fig-04-003
+  chapter: '4'
+  topic_id: 4.2.1
+  topic: PyTorch
+  type: code
+  figure_number: '4.3'
+  printed_page: 102
+  caption: A basic neural network in PyTorch, adapted from the PyTorch documentation.
+  description: Linear layers and ReLU
+  components:
+  - PyTorch network definition
+  relationships:
+  - Linear layers and ReLU
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Our own small module. Original artwork; dark, minimal editorial style.
+- id: fig-04-004
+  chapter: '4'
+  topic_id: 4.3.1
+  topic: vLLM
+  type: code
+  figure_number: '4.4'
+  printed_page: 107
+  caption: vLLM inference example on eight GPUs.
+  description: Flag-based configuration
+  components:
+  - vllm serve command
+  - 8 GPUs
+  relationships:
+  - Flag-based configuration
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Annotated command from current vLLM docs. Original artwork; dark, minimal editorial
+    style.
+- id: fig-04-005
+  chapter: '4'
+  topic_id: 4.3.2
+  topic: SGLang
+  type: code
+  figure_number: '4.5'
+  printed_page: 108
+  caption: SGLang inference example on eight GPUs.
+  description: Flag-based configuration
+  components:
+  - SGLang launch command
+  - 8 GPUs
+  relationships:
+  - Flag-based configuration
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Annotated command from current SGLang docs. Original artwork; dark, minimal editorial
+    style.
+- id: fig-04-006
+  chapter: '4'
+  topic_id: 4.3.3
+  topic: TensorRT-LLM
+  type: code
+  figure_number: '4.6'
+  printed_page: 110
+  caption: TensorRT-LLM inference example on eight GPUs.
+  description: Flags plus config.yaml
+  components:
+  - TensorRT-LLM command
+  - 8 GPUs
+  relationships:
+  - Flags plus config.yaml
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Annotated command and config from current docs. Original artwork; dark, minimal editorial
+    style.
+- id: fig-04-007
+  chapter: '4'
+  topic_id: 4.5.3
+  topic: Profiling Performance
+  type: screenshot
+  figure_number: '4.7'
+  printed_page: 114
+  caption: A kernel profiler shows you how long each operation within a kernel takes to execute, revealing
+    bottlenecks.
+  description: Per-operation timing exposes bottleneck
+  components:
+  - kernel profiler timeline
+  relationships:
+  - Per-operation timing exposes bottleneck
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Capture our own profiler trace. Original artwork; dark, minimal editorial style.
+- id: fig-05-001
+  chapter: '5'
+  topic_id: 5.1.1
+  topic: Number Formats
+  type: diagram
+  figure_number: '5.1'
+  printed_page: 123
+  caption: Floating-point number formats have both exponent and mantissa bits along with the sign bit.
+  description: Bit layout per format
+  components:
+  - sign
+  - exponent
+  - mantissa
+  relationships:
+  - Bit layout per format
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Toggleable bit fields FP32 to FP4. Original artwork; dark, minimal editorial style.
+- id: fig-05-002
+  chapter: '5'
+  topic_id: 5.1.2
+  topic: Quantization Approaches
+  type: chart
+  figure_number: '5.2'
+  printed_page: 127
+  caption: Quantization risk is low for weights and activations, moderate for KV cache, and high for attention.
+  description: Quantization risk rises
+  components:
+  - weights
+  - activations
+  - KV cache
+  - attention
+  relationships:
+  - Quantization risk rises
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Risk ladder. Original artwork; dark, minimal editorial style.
+- id: fig-05-003
+  chapter: '5'
+  topic_id: '5.2'
+  topic: Speculative Decoding
+  type: flowchart
+  figure_number: '5.3'
+  printed_page: 130
+  caption: Speculative decoding from draft token generation and validation to prefix acceptance with subsequent
+    token generation.
+  description: One speculative round
+  components:
+  - draft
+  - validate
+  - prefix accept
+  - extra token
+  relationships:
+  - One speculative round
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Step-through with accept/reject. Original artwork; dark, minimal editorial style.
+- id: fig-05-004
+  chapter: '5'
+  topic_id: 5.2.2
+  topic: Medusa
+  type: architecture_diagram
+  figure_number: '5.4'
+  printed_page: 133
+  caption: Medusa heads each generate a draft token on top of the token generated by the target model.
+  description: Each head drafts a further token
+  components:
+  - target model
+  - Medusa heads
+  relationships:
+  - Each head drafts a further token
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Model trunk with fan of heads. Original artwork; dark, minimal editorial style.
+- id: fig-05-005
+  chapter: '5'
+  topic_id: 5.2.3
+  topic: EAGLE
+  type: architecture_diagram
+  figure_number: '5.5'
+  printed_page: 134
+  caption: EAGLE speculative models take hidden states as input and produce draft tokens as output.
+  description: Hidden states feed drafter
+  components:
+  - hidden states
+  - EAGLE model
+  - draft tokens
+  relationships:
+  - Hidden states feed drafter
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Target layers tapping into small model. Original artwork; dark, minimal editorial
+    style.
+- id: fig-05-006
+  chapter: '5'
+  topic_id: 5.2.4
+  topic: N-gram Speculation and Lookahead Decoding
+  type: diagram
+  figure_number: '5.6'
+  printed_page: 135
+  caption: An n-gram dictionary matches prefixes to likely suffixes and is especially useful for constrained
+    languages like code.
+  description: Lookup proposes suffix
+  components:
+  - n-gram dictionary
+  - prefix
+  - suffix
+  relationships:
+  - Lookup proposes suffix
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Live dictionary built from a code snippet. Original artwork; dark, minimal editorial
+    style.
+- id: fig-05-007
+  chapter: '5'
+  topic_id: 5.3.1
+  topic: Prefix Caching and KV Cache Re-Use
+  type: diagram
+  figure_number: '5.7'
+  printed_page: 136
+  caption: A pair of four-token sequences with two-token matching prefixes.
+  description: Cache hit on prefix
+  components:
+  - two 4-token prompts
+  - shared 2-token prefix
+  relationships:
+  - Cache hit on prefix
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Token rows with matched chips lit. Original artwork; dark, minimal editorial style.
+- id: fig-05-008
+  chapter: '5'
+  topic_id: 5.3.1
+  topic: Prefix Caching and KV Cache Re-Use
+  type: diagram
+  figure_number: '5.8'
+  printed_page: 138
+  caption: A pair of four-token sequences with no prefix match, the first tokens are different so it doesn’t
+    matter that the next three are the same.
+  description: No prefix hit
+  components:
+  - two prompts differing at first token
+  relationships:
+  - No prefix hit
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Same widget, zero hit. Original artwork; dark, minimal editorial style.
+- id: fig-05-009
+  chapter: '5'
+  topic_id: 5.3.2
+  topic: Where to Store the KV Cache
+  type: code
+  figure_number: '5.9'
+  printed_page: 139
+  caption: Allocating free GPU memory to the KV cache is an essential configuration decision when running
+    inference engines.
+  description: Fraction of free VRAM to KV
+  components:
+  - TensorRT-LLM KV memory fraction setting
+  relationships:
+  - Fraction of free VRAM to KV
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Our own snippet plus memory bar; verify option name. Original artwork; dark, minimal
+    editorial style.
+- id: fig-05-010
+  chapter: '5'
+  topic_id: 5.3.3
+  topic: Cache-Aware Routing
+  type: flowchart
+  figure_number: '5.10'
+  printed_page: 140
+  caption: Cache-aware routing allocates traffic based on KV cache rather than simply dividing requests
+    evenly across replicas.
+  description: Route by cache not only load
+  components:
+  - router
+  - replicas
+  - cached prefixes
+  relationships:
+  - Route by cache not only load
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Requests animating to matching replica. Original artwork; dark, minimal editorial
+    style.
+- id: fig-05-011
+  chapter: '5'
+  topic_id: '5.4'
+  topic: Model Parallelism
+  type: chart
+  figure_number: '5.11'
+  printed_page: 142
+  caption: After figuring out how much VRAM inference requires, round up to the next available instance
+    size to determine minimum GPU count.
+  description: Round up to next instance
+  components:
+  - VRAM requirement
+  - instance sizes
+  relationships:
+  - Round up to next instance
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Stacked VRAM bar against 1/2/4/8 GPU marks. Original artwork; dark, minimal editorial
+    style.
+- id: fig-05-012
+  chapter: '5'
+  topic_id: 5.4.1
+  topic: Tensor Parallelism for Lower Latency
+  type: architecture_diagram
+  figure_number: '5.12'
+  printed_page: 144
+  caption: Tensor Parallelism splits weights across GPUs, effectively sharing VRAM resources to run large
+    models fast.
+  description: TP shares each layer
+  components:
+  - split weights
+  - GPUs
+  relationships:
+  - TP shares each layer
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Layer sliced across GPUs. Original artwork; dark, minimal editorial style.
+- id: fig-05-013
+  chapter: '5'
+  topic_id: 5.4.1
+  topic: Tensor Parallelism for Lower Latency
+  type: architecture_diagram
+  figure_number: '5.13'
+  printed_page: 144
+  caption: For Mixture of Experts models, each expert runs across multiple GPUs with Tensor Parallelism.
+  description: Each expert split with TP
+  components:
+  - experts
+  - TP
+  - GPUs
+  relationships:
+  - Each expert split with TP
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Expert tiles striped across GPUs. Original artwork; dark, minimal editorial style.
+- id: fig-05-014
+  chapter: '5'
+  topic_id: 5.4.2
+  topic: Expert Parallelism for Higher Throughput
+  type: architecture_diagram
+  figure_number: '5.14'
+  printed_page: 145
+  caption: Expert Parallelism runs each expert within a single GPU, with GPUs each hosting multiple experts.
+  description: Each expert on one GPU
+  components:
+  - whole experts
+  - GPUs
+  relationships:
+  - Each expert on one GPU
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Expert tiles grouped per GPU. Original artwork; dark, minimal editorial style.
+- id: fig-05-015
+  chapter: '5'
+  topic_id: 5.4.2
+  topic: Expert Parallelism for Higher Throughput
+  type: architecture_diagram
+  figure_number: '5.15'
+  printed_page: 146
+  caption: This deployment uses TP for attention and EP for the sparse MoE layer.
+  description: Hybrid layout
+  components:
+  - TP attention
+  - EP MoE layer
+  relationships:
+  - Hybrid layout
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Two-stage layer view. Original artwork; dark, minimal editorial style.
+- id: fig-05-016
+  chapter: '5'
+  topic_id: 5.4.3
+  topic: Multi-Node Inference
+  type: architecture_diagram
+  figure_number: '5.16'
+  printed_page: 147
+  caption: InfiniBand enables multi-node inference across more than eight GPUs via high-bandwidth node-to-node
+    interconnect.
+  description: Inter-node layout beyond 8 GPUs
+  components:
+  - two nodes
+  - InfiniBand
+  relationships:
+  - Inter-node layout beyond 8 GPUs
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Node pair with TP inside, PP or EP across. Original artwork; dark, minimal editorial
+    style.
+- id: fig-05-017
+  chapter: '5'
+  topic_id: 5.5.1
+  topic: How Disaggregation Works
+  type: flowchart
+  figure_number: '5.17'
+  printed_page: 149
+  caption: Disaggregation assigns prefill workers to generate the first token and decode workers to generate
+    subsequent tokens.
+  description: Prefill gives first token, decode continues
+  components:
+  - request
+  - prefill workers
+  - KV transfer
+  - decode workers
+  relationships:
+  - Prefill gives first token, decode continues
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Swimlane with conditional-routing branch. Original artwork; dark, minimal editorial
+    style.
+- id: fig-06-001
+  chapter: '6'
+  topic_id: '6.1'
+  topic: Vision Language Models
+  type: diagram
+  figure_number: '6.1'
+  printed_page: 156
+  caption: VLMs add image and video understanding to LLMs.
+  description: Vision added to LLM
+  components:
+  - image/video
+  - VLM
+  - text
+  relationships:
+  - Vision added to LLM
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Encoder to tokens to LLM. Original artwork; dark, minimal editorial style.
+- id: fig-06-002
+  chapter: '6'
+  topic_id: '6.2'
+  topic: Embedding Models
+  type: diagram
+  figure_number: '6.2'
+  printed_page: 159
+  caption: Embedding models convert unstructured input data into vectors that encode semantic meaning.
+  description: Meaning encoded as vectors
+  components:
+  - unstructured input
+  - embedding model
+  - vector
+  relationships:
+  - Meaning encoded as vectors
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: 2D vector-space toy. Original artwork; dark, minimal editorial style.
+- id: fig-06-003
+  chapter: '6'
+  topic_id: 6.2.2
+  topic: Embedding Model Inference
+  type: architecture_diagram
+  figure_number: '6.3'
+  printed_page: 161
+  caption: A high-performance embedding inference pipeline adds parallel tokenization and batch management
+    in front of an optimized inference engine.
+  description: Preprocessing ahead of engine
+  components:
+  - parallel tokenization
+  - batch manager
+  - inference engine
+  relationships:
+  - Preprocessing ahead of engine
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Pipeline with queue. Original artwork; dark, minimal editorial style.
+- id: fig-06-004
+  chapter: '6'
+  topic_id: '6.3'
+  topic: ASR Models
+  type: diagram
+  figure_number: '6.4'
+  printed_page: 162
+  caption: ASR models transcribe input audio into text.
+  description: Audio to text
+  components:
+  - audio
+  - ASR model
+  - text
+  relationships:
+  - Audio to text
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Waveform to spectrogram to tokens. Original artwork; dark, minimal editorial style.
+- id: fig-06-005
+  chapter: '6'
+  topic_id: 6.3.2
+  topic: Long File Latency Optimization
+  type: flowchart
+  figure_number: '6.5'
+  printed_page: 165
+  caption: A two-stage pipeline for long audio file transcription parallelizes chunk transcription to
+    improve end-to-end request time.
+  description: Two-stage long-file pipeline
+  components:
+  - VAD
+  - chunks
+  - parallel transcription
+  - stitching
+  relationships:
+  - Two-stage long-file pipeline
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Chunk fan-out across GPUs with RTF readout. Original artwork; dark, minimal editorial
+    style.
+- id: fig-06-006
+  chapter: '6'
+  topic_id: '6.4'
+  topic: TTS Models
+  type: diagram
+  figure_number: '6.6'
+  printed_page: 166
+  caption: Text to speech models synthesize input text into audio.
+  description: Text to speech
+  components:
+  - text
+  - TTS model
+  - audio
+  relationships:
+  - Text to speech
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: LLM to audio tokens to decoder to waveform. Original artwork; dark, minimal editorial
+    style.
+- id: fig-06-007
+  chapter: '6'
+  topic_id: 6.4.2
+  topic: Speech-to-Speech Models
+  type: flowchart
+  figure_number: '6.7'
+  printed_page: 169
+  caption: "Most voice-based applications use a cascading approach with a multi\x02model pipeline."
+  description: Cascading voice pipeline
+  components:
+  - ASR
+  - LLM
+  - TTS
+  - auxiliary models
+  relationships:
+  - Cascading voice pipeline
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Latency-budget waterfall. Original artwork; dark, minimal editorial style.
+- id: fig-06-008
+  chapter: '6'
+  topic_id: '6.5'
+  topic: Image Generation Models
+  type: diagram
+  figure_number: '6.8'
+  printed_page: 169
+  caption: Image generation models may accept both text and reference images to create new output images.
+  description: Multimodal conditioning
+  components:
+  - text
+  - reference image
+  - model
+  - output
+  relationships:
+  - Multimodal conditioning
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Inputs merging into denoiser. Original artwork; dark, minimal editorial style.
+- id: fig-06-009
+  chapter: '6'
+  topic_id: 6.5.2
+  topic: One Weird Trick for Faster Image Generation
+  type: illustration
+  figure_number: '6.9'
+  printed_page: 172
+  caption: Recall that diffusion is a step-by-step process and that the general outline of the image is
+    established in early steps.
+  description: Structure forms early
+  components:
+  - denoising steps
+  - image outline
+  relationships:
+  - Structure forms early
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Step strip from our own generated images. Original artwork; dark, minimal editorial
+    style.
+- id: fig-06-010
+  chapter: '6'
+  topic_id: '6.6'
+  topic: Video Generation Models
+  type: diagram
+  figure_number: '6.10'
+  printed_page: 173
+  caption: Video generation models take text prompts and may take keyframes or other image, audio, and
+    video input.
+  description: Multiple conditioning inputs
+  components:
+  - prompt
+  - keyframes
+  - image/audio/video
+  - output video
+  relationships:
+  - Multiple conditioning inputs
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Input chips into video pipeline. Original artwork; dark, minimal editorial style.
+- id: fig-06-011
+  chapter: '6'
+  topic_id: 6.6.2
+  topic: Context Parallelism
+  type: architecture_diagram
+  figure_number: '6.11'
+  printed_page: 176
+  caption: Context Parallelism replicates model weights but shares latent space to compute attention during
+    video model inference.
+  description: Context split, weights copied
+  components:
+  - replicated weights
+  - GPUs
+  - shared latent/attention
+  relationships:
+  - Context split, weights copied
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: GPU ring passing partial results. Original artwork; dark, minimal editorial style.
+- id: fig-07-001
+  chapter: '7'
+  topic_id: '7.1'
+  topic: Containerization
+  type: architecture_diagram
+  figure_number: '7.1'
+  printed_page: 181
+  caption: Docker containers are composed of layers, from a base image up to an ephemeral, writable top
+    layer.
+  description: Layer stack
+  components:
+  - base image
+  - added layers
+  - writable container layer
+  relationships:
+  - Layer stack
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Expandable layer stack. Original artwork; dark, minimal editorial style.
+- id: fig-07-002
+  chapter: '7'
+  topic_id: 7.1.1
+  topic: Dependency Management
+  type: code
+  figure_number: '7.2'
+  printed_page: 182
+  caption: Requirements should be pinned to exact versions to prevent future changes from breaking inference
+    containers.
+  description: Exact versions
+  components:
+  - pinned requirements
+  relationships:
+  - Exact versions
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Our own requirements file. Original artwork; dark, minimal editorial style.
+- id: fig-07-003
+  chapter: '7'
+  topic_id: '7.2'
+  topic: Autoscaling
+  type: chart
+  figure_number: '7.3'
+  printed_page: 184
+  caption: Without autoscaling, inference systems waste resources during traffic lulls and miss SLAs during
+    traffic spikes.
+  description: Waste in lulls, SLA misses in spikes
+  components:
+  - traffic
+  - fixed capacity
+  relationships:
+  - Waste in lulls, SLA misses in spikes
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Demand curve against flat capacity with shaded areas. Original artwork; dark, minimal
+    editorial style.
+- id: fig-07-004
+  chapter: '7'
+  topic_id: '7.2'
+  topic: Autoscaling
+  type: chart
+  figure_number: '7.4'
+  printed_page: 184
+  caption: A strong autoscaling system for inference matches resources to demand.
+  description: Capacity follows demand
+  components:
+  - traffic
+  - scaled capacity
+  relationships:
+  - Capacity follows demand
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Same chart with replica steps. Original artwork; dark, minimal editorial style.
+- id: fig-07-005
+  chapter: '7'
+  topic_id: '7.2'
+  topic: Autoscaling
+  type: architecture_diagram
+  figure_number: '7.5'
+  printed_page: 185
+  caption: Kubernetes clusters have a single control plane that orchestrates multiple workers.
+  description: One control plane, many workers
+  components:
+  - control plane
+  - workers
+  relationships:
+  - One control plane, many workers
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Cluster diagram. Original artwork; dark, minimal editorial style.
+- id: fig-07-006
+  chapter: '7'
+  topic_id: 7.2.1
+  topic: Concurrency and Batch Sizing
+  type: diagram
+  figure_number: '7.6'
+  printed_page: 187
+  caption: Static batching sets a fixed batch size and waits for the batch to fill before beginning inference,
+    leading to long wait times for early requests.
+  description: Static batch waits to fill
+  components:
+  - batch slots
+  - arrivals
+  - wait time
+  relationships:
+  - Static batch waits to fill
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Request Gantt. Original artwork; dark, minimal editorial style.
+- id: fig-07-007
+  chapter: '7'
+  topic_id: 7.2.1
+  topic: Concurrency and Batch Sizing
+  type: diagram
+  figure_number: '7.7'
+  printed_page: 187
+  caption: Dynamic batching adds a cutoff time after which a batch is run whether or not it is full.
+  description: Runs on full or timeout
+  components:
+  - batch slots
+  - timer
+  relationships:
+  - Runs on full or timeout
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Request Gantt with deadline. Original artwork; dark, minimal editorial style.
+- id: fig-07-008
+  chapter: '7'
+  topic_id: 7.2.1
+  topic: Concurrency and Batch Sizing
+  type: diagram
+  figure_number: '7.8'
+  printed_page: 188
+  caption: Continuous batching operates at the token level, switching in new requests as old requests
+    finish.
+  description: Finished requests replaced immediately
+  components:
+  - token-level slots
+  relationships:
+  - Finished requests replaced immediately
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Request Gantt with per-token cells. Original artwork; dark, minimal editorial style.
+- id: fig-07-009
+  chapter: '7'
+  topic_id: 7.2.2
+  topic: Cold Starts
+  type: timeline
+  figure_number: '7.9'
+  printed_page: 189
+  caption: Each step in the cold start process adds to the overall timeline.
+  description: Sequential cold-start stages
+  components:
+  - GPU procurement
+  - image load
+  - model load
+  - engine start
+  relationships:
+  - Sequential cold-start stages
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Adjustable-duration waterfall. Original artwork; dark, minimal editorial style.
+- id: fig-07-010
+  chapter: '7'
+  topic_id: 7.2.5
+  topic: Independent Component Scaling
+  type: architecture_diagram
+  figure_number: '7.10'
+  printed_page: 193
+  caption: Independent component scaling gives each model access to appropriate resources and individual
+    scaling.
+  description: Components scale alone
+  components:
+  - per-model scaling
+  - different hardware
+  relationships:
+  - Components scale alone
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Pipeline with per-stage replica stacks. Original artwork; dark, minimal editorial
+    style.
+- id: fig-07-011
+  chapter: '7'
+  topic_id: '7.3'
+  topic: Multi-Cloud Capacity Management
+  type: architecture_diagram
+  figure_number: '7.11'
+  printed_page: 194
+  caption: A multi-cloud approach extends the idea of control and workload planes to a multi-cluster,
+    multi-region system.
+  description: Planes across clusters
+  components:
+  - global control plane
+  - workload planes
+  - regions
+  relationships:
+  - Planes across clusters
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: World map with control links. Original artwork; dark, minimal editorial style.
+- id: fig-07-012
+  chapter: '7'
+  topic_id: 7.3.3
+  topic: Building for Reliability
+  type: chart
+  figure_number: '7.12'
+  printed_page: 197
+  caption: Root cause of failures when training Llama 3, adapted from “The Llama 3 Herd of Models” (Grattafiori
+    et al., 2024).
+  description: Hardware dominates
+  components:
+  - root causes of Llama 3 training failures
+  relationships:
+  - Hardware dominates
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Recreate only from the cited Llama 3 paper data, with attribution. Original artwork;
+    dark, minimal editorial style.
+- id: fig-07-013
+  chapter: '7'
+  topic_id: 7.4.1
+  topic: Zero-Downtime Deployment
+  type: diagram
+  figure_number: '7.13'
+  printed_page: 200
+  caption: Iteratively shifting traffic over to the new deployment prevents multiple issues during inference
+    service updates.
+  description: Canary ramp
+  components:
+  - old deployment
+  - new deployment
+  - traffic share
+  relationships:
+  - Canary ramp
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Traffic split slider over time. Original artwork; dark, minimal editorial style.
+- id: fig-07-014
+  chapter: '7'
+  topic_id: 7.4.2
+  topic: Cost Estimation
+  type: equation
+  figure_number: '7.14'
+  printed_page: 202
+  caption: An equation for estimating the total cost of using per-token APIs in a product.
+  description: Total per-token API cost
+  components:
+  - tokens
+  - price per million tokens
+  relationships:
+  - Total per-token API cost
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Cost formula (figure unreadable; rebuild from p.201 prose). Original artwork; dark,
+    minimal editorial style.
+- id: fig-07-015
+  chapter: '7'
+  topic_id: 7.4.2
+  topic: Cost Estimation
+  type: equation
+  figure_number: '7.15'
+  printed_page: 202
+  caption: An equation for estimating the total cost of using dedicated deployments in a product.
+  description: Total dedicated cost
+  components:
+  - dedicated deployment cost terms
+  relationships:
+  - Total dedicated cost
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Figure unreadable; verify terms in the PDF before drawing. Original artwork; dark,
+    minimal editorial style.
+- id: fig-07-016
+  chapter: '7'
+  topic_id: '7.5'
+  topic: Client Code
+  type: chart
+  figure_number: '7.16'
+  printed_page: 204
+  caption: On-server inference time is just a fraction of the end-to-end latency for a given request.
+  description: Inference is a fraction of end-to-end
+  components:
+  - on-server time
+  - other latency
+  relationships:
+  - Inference is a fraction of end-to-end
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Latency waterfall. Original artwork; dark, minimal editorial style.
+- id: fig-07-017
+  chapter: '7'
+  topic_id: 7.5.3
+  topic: Streaming and Protocol Support
+  type: diagram
+  figure_number: '7.17'
+  printed_page: 206
+  caption: One-time HTTP requests and responses are a good fit for use cases like text chat, but not for
+    continuous streaming.
+  description: One-shot exchange
+  components:
+  - HTTP request
+  - response
+  relationships:
+  - One-shot exchange
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Sequence diagram. Original artwork; dark, minimal editorial style.
+- id: fig-07-018
+  chapter: '7'
+  topic_id: 7.5.3
+  topic: Streaming and Protocol Support
+  type: diagram
+  figure_number: '7.18'
+  printed_page: 206
+  caption: WebSockets establish a continuous connection for unstructured data like audio streams.
+  description: Bidirectional unstructured
+  components:
+  - persistent connection
+  - audio stream
+  relationships:
+  - Bidirectional unstructured
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Sequence diagram. Original artwork; dark, minimal editorial style.
+- id: fig-07-019
+  chapter: '7'
+  topic_id: 7.5.3
+  topic: Streaming and Protocol Support
+  type: diagram
+  figure_number: '7.19'
+  printed_page: 207
+  caption: "gRPC establishes a continuous connection for well-defined service-to\x02service communication."
+  description: Bidirectional structured
+  components:
+  - persistent connection
+  - schema messages
+  relationships:
+  - Bidirectional structured
+  labels: []
+  labels_status: needs_manual_review
+  basis: caption_and_surrounding_text
+  original_inspected: false
+  extraction_status: needs_manual_review
+  recreation_required: true
+  recreation_brief: Sequence diagram with schema check. Original artwork; dark, minimal editorial style.
