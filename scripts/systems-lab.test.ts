@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 function blocksFor(tokens: number, block: number) { return Math.ceil(tokens / block); }
-function sharedBlocksSaved(requests: number, prefixTokens: number, block: number) { return Math.max(0, (requests - 1) * blocksFor(prefixTokens, block)); }
+function sharedBlocksSaved(requests: number, prefixTokens: number, block: number) { return Math.max(0, (requests - 1) * Math.floor(prefixTokens / block)); }
 function acceptedDraftTokens(probability: number, draftTokens: number) { return probability * draftTokens; }
 function queuedRequests(arrivals: number, slots: number) { return Math.max(0, arrivals - slots); }
 function rooflineBound(peakTflops: number, bandwidthGBs: number, intensity: number) { return Math.min(peakTflops, bandwidthGBs * intensity / 1000); }
@@ -14,3 +14,5 @@ test('continuous batching queue is zero below available slots', () => assert.equ
 test('continuous batching reports excess arrivals as queued', () => assert.equal(queuedRequests(12, 8), 4));
 test('roofline bound cannot exceed compute peak', () => assert.equal(rooflineBound(300, 3000, 200), 300));
 test('roofline bound can be memory limited', () => assert.equal(rooflineBound(300, 1000, 100), 100));
+
+test('prefix sharing only reuses complete matching blocks', () => assert.equal(sharedBlocksSaved(4, 31, 16), 0));
