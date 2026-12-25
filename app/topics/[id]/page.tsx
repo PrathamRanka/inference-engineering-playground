@@ -13,12 +13,14 @@ export default async function TopicPage({ params }: { params: Promise<{id:string
   if (!topic) notFound();
   const related = equations.filter(item => item.topic_id === id);
   const children = allTopics.filter(item => item.parentId === id);
+  const labForTopic = id.startsWith('2.4') || id === '2.5' ? 'roofline' : id.startsWith('2.2') ? 'attention' : id.startsWith('3.1') || id === '5.4' ? 'vram' : id.startsWith('5.3') ? 'prefix-cache' : id.startsWith('5.1') ? 'quantization' : id.startsWith('7.2') ? 'autoscaling' : id.startsWith('4.1') ? 'kernel-fusion' : id.startsWith('5.5') ? 'disaggregation' : id.startsWith('6.') ? 'multimodal' : null;
   return <main><SiteHeader/><article className="platform-shell topic-page">
     <div className="platform-crumb"><Link href={`/chapters/${topic.chapterSlug}`}><ArrowLeft size={13}/> {topic.chapterTitle}</Link><span>TOPIC {topic.id}</span></div>
     <div className="platform-kicker">CHAPTER {topic.chapterNumber} · PAGES {topic.pages || '—'}</div>
     <h1>{topic.title}</h1>
     {topic.whyItMatters && <p className="platform-lead">{topic.whyItMatters}</p>}
     <div className="topic-actions"><TopicProgressButton topicId={topic.id}/><Link href="/search">SEARCH RELATED CONCEPTS <ArrowUpRight size={13}/></Link></div>
+    {labForTopic && <section className="platform-section"><h2>Try it in a playground</h2><Link className="platform-lab-link" href={'/playgrounds/labs?lab='+labForTopic}><FlaskConical size={15}/> OPEN RELATED LAB <ArrowUpRight size={13}/></Link></section>}
     {topic.mechanisms.length > 0 && <section className="platform-section"><h2>Core mechanisms</h2><ul className="mechanism-list">{topic.mechanisms.map((item,i)=><li key={i}>{item}</li>)}</ul></section>}
     {topic.concepts.length > 0 && <section className="platform-section"><h2>Key concepts</h2><div className="concept-grid">{topic.concepts.map(item=><article className="concept-card" key={item.id}><h3>{item.name}</h3><p>{item.summary}</p></article>)}</div></section>}
     {topic.examples.length > 0 && <section className="platform-section"><h2>Examples</h2>{topic.examples.map((item,i)=><article className="platform-list-row" key={i}><b>{item.concept ?? 'Example'}</b><p>{item.description}</p>{item.outcome && <small>{item.outcome}</small>}</article>)}</section>}
