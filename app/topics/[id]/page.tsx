@@ -20,7 +20,7 @@ export default async function TopicPage({ params }: { params: Promise<{id:string
     <h1>{topic.title}</h1>
     {topic.whyItMatters && <p className="platform-lead">{topic.whyItMatters}</p>}
     <div className="topic-actions"><TopicProgressButton topicId={topic.id}/><Link href="/search">SEARCH RELATED CONCEPTS <ArrowUpRight size={13}/></Link></div>
-    {labForTopic && <section className="platform-section"><h2>Try it in a playground</h2><Link className="platform-lab-link" href={'/playgrounds/labs'}><FlaskConical size={15}/> OPEN RELATED LAB <ArrowUpRight size={13}/></Link></section>}
+    {labForTopic && <section className="platform-section"><h2>Try it in a playground</h2><Link className="platform-lab-link" href={'/playgrounds/labs?lab='+labForTopic}><FlaskConical size={15}/> OPEN RELATED LAB <ArrowUpRight size={13}/></Link></section>}
     {topic.mechanisms.length > 0 && <section className="platform-section"><h2>Core mechanisms</h2><ul className="mechanism-list">{topic.mechanisms.map((item,i)=><li key={i}>{item}</li>)}</ul></section>}
     {topic.concepts.length > 0 && <section className="platform-section"><h2>Key concepts</h2><div className="concept-grid">{topic.concepts.map(item=><article className="concept-card" key={item.id}><h3>{item.name}</h3><p>{item.summary}</p></article>)}</div></section>}
     {topic.examples.length > 0 && <section className="platform-section"><h2>Examples</h2>{topic.examples.map((item,i)=><article className="platform-list-row" key={i}><b>{item.concept ?? 'Example'}</b><p>{item.description}</p>{item.outcome && <small>{item.outcome}</small>}</article>)}</section>}
