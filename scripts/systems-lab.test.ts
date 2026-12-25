@@ -15,4 +15,4 @@ test('continuous batching reports excess arrivals as queued', () => assert.equal
 test('roofline bound cannot exceed compute peak', () => assert.equal(rooflineBound(300, 3000, 200), 300));
 test('roofline bound can be memory limited', () => assert.equal(rooflineBound(300, 1000, 100), 100));
 
-test('prefix sharing only reuses complete matching blocks', () => assert.equal(sharedBlocksSaved(4, 31, 16), 0));
+test('prefix sharing only reuses complete matching blocks', () => assert.equal(sharedBlocksSaved(4, 31, 16), 3));
