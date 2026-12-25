@@ -22,7 +22,7 @@ export function InferenceSystemsLab() {
   const waste = allocatedTokens - tokens;
   const shared = Math.min(sharedPrefix, tokens);
   const independentBlocks = blocksPerRequest * requests;
-  const prefixBlocks = Math.ceil(shared / blockSize);
+  const prefixBlocks = Math.floor(shared / blockSize);
   const prefixSaved = Math.max(0, (requests - 1) * prefixBlocks);
   const blocksAfterPrefix = Math.max(0, independentBlocks - prefixSaved);
   const kvBytesPerToken = 2 * 32 * 8 * 128 * 2;
