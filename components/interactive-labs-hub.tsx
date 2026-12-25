@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { Activity, ArrowUpRight, BookOpen, ChevronRight, Cpu, Layers3, RotateCcw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { Activity, ArrowUpRight, BookOpen, ChevronRight, Cpu, RotateCcw, Search } from 'lucide-react';
 import Link from 'next/link';
 import { LABS, runLab, type LabId } from '@/lib/interactive-labs';
 
@@ -13,7 +13,7 @@ export function InteractiveLabsHub() {
   const [query, setQuery] = useState('');
   const lab = LABS.find(item => item.id === selected) ?? LABS[0];
   const current = Object.fromEntries(lab.controls.map(control => [control.key, values[lab.id + ':' + control.key] ?? control.initial]));
-  const result = useMemo(() => runLab(lab.id, current), [lab.id, JSON.stringify(current)]);
+  const result = runLab(lab.id, current);
   const visible = LABS.filter(item => (item.title + ' ' + item.group + ' ' + item.description).toLowerCase().includes(query.toLowerCase()));
 
   function update(key: string, value: number) {
