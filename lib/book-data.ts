@@ -94,7 +94,6 @@ export const chapters: Chapter[] = chapterIndex.map((entry) => {
   const raw = parse(fs.readFileSync(chapterPath, 'utf8')) as RawRecord;
   const chapter = (raw.chapter ?? {}) as RawRecord;
   const introduction = (chapter.introduction ?? {}) as RawRecord;
-  const sourcePages = (chapter.source_pages ?? {}) as RawRecord;
 
   return {
     number: entry.id.padStart(2, '0'),
